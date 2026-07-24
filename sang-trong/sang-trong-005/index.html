@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thiệp Cưới - Võ Đình BF & Bùi Thị BG</title>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Libre Baskerville', serif; background: linear-gradient(180deg, #FDF5E6, #DEB887); min-height: 100vh; color: #5D4037; }
+        .book-header { background: linear-gradient(135deg, #8B4513, #A0522D); padding: 90px 20px; text-align: center; border: 8px solid #DEB887; }
+        .book-open { font-size: 55px; margin-bottom: 18px; }
+        .book-title { font-size: 50px; color: #FDF5E6; margin-bottom: 12px; font-style: italic; }
+        .book-couple { font-size: 34px; color: #FFF8DC; margin: 22px 0; }
+        .book-date { background: #FDF5E6; color: #8B4513; padding: 14px 40px; border-radius: 3px; display: inline-block; font-weight: 700; font-size: 18px; border: 2px solid #DEB887; }
+        .container { max-width: 800px; margin: 0 auto; padding: 55px 20px; }
+        .section-title { font-size: 34px; text-align: center; color: #8B4513; margin-bottom: 42px; border-bottom: 3px double #8B4513; padding-bottom: 15px; }
+        .couple-book { display: grid; grid-template-columns: 1fr 1fr; gap: 35px; margin-bottom: 42px; }
+        .person-book { background: #FDF5E6; border-radius: 5px; padding: 28px; text-align: center; border: 2px solid #8B4513; }
+        .person-book .emoji { font-size: 65px; margin-bottom: 14px; }
+        .person-book .name { font-size: 24px; color: #8B4513; margin-bottom: 9px; }
+        .person-book .role { background: #8B4513; color: #FDF5E6; padding: 6px 18px; display: inline-block; margin-bottom: 14px; }
+        .person-book .parents { font-size: 12px; color: #666; line-height: 1.8; }
+        .heart-book { font-size: 45px; color: #8B4513; align-self: center; }
+        .event-book { background: #FDF5E6; color: #8B4513; padding: 36px; margin-bottom: 32px; border: 2px solid #8B4513; text-align: center; }
+        .event-book .icon { font-size: 48px; margin-bottom: 15px; }
+        .event-book .title { font-size: 26px; margin-bottom: 13px; }
+        .event-book .info { margin: 7px 0; }
+        .btn-book { display: inline-block; margin-top: 17px; padding: 11px 26px; background: #8B4513; color: #FDF5E6; text-decoration: none; font-weight: 700; }
+        .gallery-book { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; margin-bottom: 36px; }
+        .gallery-book .item { aspect-ratio: 1; background: #DEB887; display: flex; align-items: center; justify-content: center; font-size: 35px; border: 1px solid #8B4513; }
+        .gallery-book .item:first-child { grid-row: span 2; }
+        .form-book { background: #FDF5E6; padding: 36px; margin-bottom: 36px; border: 2px solid #8B4513; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; color: #8B4513; font-weight: 600; margin-bottom: 7px; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 11px; border: 1px solid #8B4513; font-size: 13px; background: #fff; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: #A0522D; }
+        .btn-submit-book { width: 100%; padding: 14px; background: #8B4513; color: #FDF5E6; border: none; font-size: 14px; font-weight: 700; cursor: pointer; }
+        .countdown-book { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; margin-bottom: 36px; }
+        .countdown-book .item { background: #FDF5E6; padding: 14px; text-align: center; border: 1px solid #8B4513; }
+        .countdown-book .num { font-size: 26px; font-weight: 700; color: #8B4513; display: block; }
+        .countdown-book .label { font-size: 9px; color: #666; }
+        .footer-book { background: #8B4513; color: #FDF5E6; text-align: center; padding: 46px 20px; border-top: 8px solid #DEB887; }
+        .footer-book .heart { font-size: 44px; margin-bottom: 13px; }
+        .footer-book .thanks { font-size: 14px; margin-bottom: 13px; }
+        .footer-book .sig { font-size: 36px; margin-bottom: 23px; }
+        .share { display: flex; justify-content: center; gap: 9px; flex-wrap: wrap; }
+        .share button { padding: 9px 20px; border: none; font-size: 11px; cursor: pointer; }
+        .btn-zalo { background: #0068FF; color: #fff; }
+        .btn-fb { background: #1877F2; color: #fff; }
+        .btn-copy { background: #FDF5E6; color: #8B4513; }
+        .music-btn { position: fixed; bottom: 30px; right: 30px; width: 50px; height: 50px; border-radius: 50%; background: #8B4513; border: none; cursor: pointer; z-index: 1000; }
+        .music-btn i { color: #FDF5E6; font-size: 19px; }
+        @media (max-width: 768px) { .couple-book { grid-template-columns: 1fr; } .gallery-book { grid-template-columns: repeat(2, 1fr); } .gallery-book .item:first-child { grid-row: span 1; } .countdown-book { grid-template-columns: repeat(2, 1fr); } }
+    </style>
+</head>
+<body>
+    <header class="book-header">
+        <div class="book-open">📖</div>
+        <h1 class="book-title">Our Love Story</h1>
+        <p class="book-couple">Võ Đình BF & Bùi Thị BG</p>
+        <p class="book-date">29.03.2029</p>
+    </header>
+    <div class="container">
+        <h2 class="section-title">Cô Dâu & Chú Rể</h2>
+        <div class="couple-book">
+            <div class="person-book">
+                <div class="emoji">🤵</div>
+                <h3 class="name">VÕ ĐÌNH BF</h3>
+                <span class="role">Chú Rể</span>
+                <p class="parents">Con ông: Võ Đình DN<br>Và bà: Bùi Thị DO</p>
+            </div>
+            <div class="heart-book">💕</div>
+            <div class="person-book">
+                <div class="emoji">👰</div>
+                <h3 class="name">BÙI THỊ BG</h3>
+                <span class="role">Cô Dâu</span>
+                <p class="parents">Con ông: Bùi Văn DP<br>Và bà: Võ Thị DQ</p>
+            </div>
+        </div>
+        <h2 class="section-title">Thông Tin Tiệc Cưới</h2>
+        <div class="event-book">
+            <div class="icon">📚</div>
+            <h3 class="title">Thư Viện Tình Yêu</h3>
+            <p class="info">⏰ 10:30 - 14:00</p>
+            <p class="info">📅 29.03.2029</p>
+            <p class="info">📍 Thư Viện Cổ</p>
+            <a href="#" class="btn-book">📍 Chỉ Đường</a>
+        </div>
+        <h2 class="section-title">Khoảnh Khắc</h2>
+        <div class="gallery-book">
+            <div class="item">💕</div>
+            <div class="item">💑</div>
+            <div class="item">💍</div>
+            <div class="item">🌹</div>
+            <div class="item">💖</div>
+        </div>
+        <h2 class="section-title">Xác Nhận Tham Dự</h2>
+        <form class="form-book" id="rsvpForm">
+            <div class="form-group"><label>Họ và tên</label><input type="text" placeholder="Nhập họ tên" required></div>
+            <div class="form-group"><label>Số điện thoại</label><input type="tel" placeholder="Nhập số điện thoại" required></div>
+            <div class="form-group"><label>Số người</label><select><option>1 người</option><option>2 người</option><option>3 người</option><option>4 người</option></select></div>
+            <div class="form-group"><label>Lời chúc</label><textarea rows="3" placeholder="Viết lời chúc..."></textarea></div>
+            <button type="submit" class="btn-submit-book">💌 Gửi Xác Nhận</button>
+        </form>
+        <h2 class="section-title">Đếm Ngược</h2>
+        <div class="countdown-book">
+            <div class="item"><span class="num" id="days">00</span><span class="label">Ngày</span></div>
+            <div class="item"><span class="num" id="hours">00</span><span class="label">Giờ</span></div>
+            <div class="item"><span class="num" id="minutes">00</span><span class="label">Phút</span></div>
+            <div class="item"><span class="num" id="seconds">00</span><span class="label">Giây</span></div>
+        </div>
+    </div>
+    <footer class="footer-book">
+        <div class="heart">📖</div>
+        <p class="thanks">Trân trọng cảm ơn và kính mời!</p>
+        <p class="sig">BF & BG</p>
+        <div class="share">
+            <button class="btn-zalo" onclick="shareToZalo()"><i class="fab fa-zalo"></i> Chia Sẻ</button>
+            <button class="btn-fb" onclick="shareToFacebook()"><i class="fab fa-facebook"></i> Chia Sẻ</button>
+            <button class="btn-copy" onclick="copyLink()"><i class="fas fa-link"></i> Copy Link</button>
+        </div>
+    </footer>
+    <button class="music-btn" onclick="toggleMusic()"><i class="fas fa-music"></i></button>
+    <audio id="weddingMusic" loop><source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg"></audio>
+    <script>
+        const weddingDate = new Date('2029-03-29T10:30:00');
+        function updateCountdown() {
+            const now = new Date();
+            const diff = weddingDate - now;
+            if (diff <= 0) return;
+            document.getElementById('days').textContent = Math.floor(diff / (1000*60*60*24));
+            document.getElementById('hours').textContent = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+            document.getElementById('minutes').textContent = Math.floor((diff % (1000*60*60)) / (1000*60));
+            document.getElementById('seconds').textContent = Math.floor((diff % (1000*60)) / 1000);
+        }
+        setInterval(updateCountdown, 1000);
+        let playing = false;
+        const audio = document.getElementById('weddingMusic');
+        function toggleMusic() { playing ? audio.pause() : audio.play(); playing = !playing; }
+        function shareToZalo() { window.open(`https://zalo.me/share?url=${encodeURIComponent(window.location.href)}`, '_blank'); }
+        function shareToFacebook() { window.open(`https://facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`, '_blank'); }
+        function copyLink() { navigator.clipboard.writeText(window.location.href).then(() => alert('✓ Đã copy link!')); }
+        document.getElementById('rsvpForm').addEventListener('submit', e => {
+            e.preventDefault();
+            alert('✓ Đã gửi xác nhận tham dự Võ Đình BF & Bùi Thị BG!');
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bảng Giá - Thiệp Cưới Quang Trung</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #f5f0eb 0%, #e8dcc8 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            overflow: hidden;
+        }
+        
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #8B1538 0%, #6B0F2A 100%);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            position: relative;
+        }
+        
+        .header::before {
+            content: '💒';
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 40px;
+        }
+        
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            margin-top: 30px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        /* Contact Section */
+        .contact-section {
+            padding: 20px;
+            background: #f8f9fa;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .contact-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: transform 0.3s;
+            width: 100%;
+            max-width: 350px;
+            justify-content: center;
+        }
+        
+        .contact-btn:hover {
+            transform: translateY(-3px);
+        }
+        
+        .zalo-btn {
+            background: #0068FF;
+            color: white;
+        }
+        
+        .tiktok-btn {
+            background: #000;
+            color: white;
+        }
+        
+        /* Content Sections */
+        .section {
+            padding: 25px 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            color: #8B1538;
+            text-align: center;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: #8B1538;
+            margin: 10px auto 0;
+        }
+        
+        /* Features Box */
+        .features-box {
+            background: #FFF3CD;
+            border: 2px solid #8B1538;
+            border-radius: 15px;
+            padding: 20px;
+        }
+        
+        .features-box h3 {
+            color: #8B1538;
+            font-size: 16px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .features-list {
+            list-style: none;
+        }
+        
+        .features-list li {
+            padding: 8px 0;
+            border-bottom: 1px dashed #ddd;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        
+        .features-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .features-list li::before {
+            content: '✓';
+            color: #28A745;
+            font-weight: bold;
+        }
+        
+        /* Pricing Packages */
+        .pricing-package {
+            background: linear-gradient(135deg, #8B1538 0%, #6B0F2A 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            transition: transform 0.3s;
+        }
+        
+        .pricing-package:hover {
+            transform: translateY(-5px);
+        }
+        
+        .pricing-package h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+        
+        .pricing-package .price {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .pricing-package p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        /* Additional Features */
+        .additional-box {
+            background: #E7F3FF;
+            border: 2px solid #0066CC;
+            border-radius: 15px;
+            padding: 20px;
+        }
+        
+        .additional-box h3 {
+            color: #0066CC;
+            font-size: 16px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .additional-list {
+            list-style: none;
+        }
+        
+        .additional-list li {
+            padding: 8px 0;
+            border-bottom: 1px dashed #ddd;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .additional-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .price-tag {
+            color: #8B1538;
+            font-weight: bold;
+        }
+        
+        /* Notes Section */
+        .notes-box {
+            background: #D4EDDA;
+            border: 2px solid #28A745;
+            border-radius: 15px;
+            padding: 20px;
+        }
+        
+        .notes-box h3 {
+            color: #28A745;
+            font-size: 16px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .notes-list {
+            list-style: none;
+            counter-reset: note-counter;
+        }
+        
+        .notes-list li {
+            padding: 8px 0 8px 30px;
+            border-bottom: 1px dashed #ddd;
+            position: relative;
+        }
+        
+        .notes-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .notes-list li::before {
+            counter-increment: note-counter;
+            content: counter(note-counter);
+            position: absolute;
+            left: 0;
+            top: 8px;
+            width: 22px;
+            height: 22px;
+            background: #28A745;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 22px;
+            font-size: 12px;
+        }
+        
+        /* FAQ Section */
+        .faq-item {
+            margin-bottom: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+        }
+        
+        .faq-question {
+            font-weight: 600;
+            color: #8B1538;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        
+        .faq-question::before {
+            content: '❓';
+        }
+        
+        .faq-answer {
+            color: #666;
+            line-height: 1.6;
+            padding-left: 30px;
+        }
+        
+        .faq-answer strong {
+            color: #8B1538;
+        }
+        
+        /* QR Section */
+        .qr-section {
+            background: linear-gradient(135deg, #8B1538 0%, #6B0F2A 100%);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+        }
+        
+        .qr-section h3 {
+            margin-bottom: 20px;
+        }
+        
+        .qr-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #0068FF;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+        
+        .qr-code {
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+        
+        .qr-code img {
+            width: 200px;
+            height: 200px;
+        }
+        
+        .qr-placeholder {
+            width: 200px;
+            height: 200px;
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: #0068FF;
+        }
+        
+        .thank-you {
+            font-style: italic;
+            opacity: 0.9;
+            margin-top: 20px;
+        }
+        
+        /* Footer */
+        .footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .footer a {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        /* Back Button */
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: white;
+            color: #8B1538;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 24px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+            z-index: 1000;
+        }
+        
+        .back-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 20px;
+            }
+            
+            .section-title {
+                font-size: 18px;
+            }
+            
+            .pricing-package .price {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-btn">
+        <i class="fas fa-arrow-left"></i>
+    </a>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>THIỆP CƯỚI QUANG TRUNG</h1>
+            <p>Giải pháp thiệp cưới hiện đại, tiết kiệm</p>
+        </div>
+
+        <!-- Contact Section -->
+        <div class="contact-section">
+            <a href="https://zalo.me/0902803100" class="contact-btn zalo-btn">
+                <i class="fab fa-zalo"></i>
+                Zalo: 0902803100 (Click để copy)
+            </a>
+            <a href="#" class="contact-btn tiktok-btn">
+                <i class="fab fa-tiktok"></i>
+                Thiệp Cưới Quang Trung
+            </a>
+        </div>
+
+        <!-- Features Section -->
+        <div class="section">
+            <h2 class="section-title">TÍNH NĂNG</h2>
+            <div class="features-box">
+                <h3>TÍNH NĂNG MẶC ĐỊNH TRONG GÓI</h3>
+                <ul class="features-list">
+                    <li>Đây đầy đủ thông tin như thiệp cưới truyền thống</li>
+                    <li>Xác nhận tham dự đầy đủ cưới hỏi, theo cặp / lẻ</li>
+                    <li>check nền google sheet</li>
+                    <li>Thống kê tự động code (QR code)</li>
+                    <li>Căn bản google map</li>
+                    <li>Nhạc nền thiệp cưới</li>
+                    <li>Thời gian lưu trữ 12 tháng</li>
+                    <li>Không giới hạn lượt xem - gửi thiệp cưới</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Pricing Section -->
+        <div class="section">
+            <h2 class="section-title">BẢNG GIÁ</h2>
+            
+            <div class="pricing-package">
+                <h3>GÓI 1 - 150.000 VNĐ</h3>
+                <p>1 Thiệp cho Nhà Trai hoặc Nhà Gái</p>
+            </div>
+            
+            <div class="pricing-package">
+                <h3>GÓI 2 - 240.000 VNĐ</h3>
+                <p>1 Thiệp dùng chung cho Nhà Trai & Nhà Gái</p>
+            </div>
+            
+            <div class="pricing-package">
+                <h3>GÓI 3 - 298.000 VNĐ</h3>
+                <p>Combo 2 Thiệp - 1 thiệp Nhà Trai & 1 thiệp Nhà Gái</p>
+            </div>
+        </div>
+
+        <!-- Additional Features Section -->
+        <div class="section">
+            <h2 class="section-title">TÍNH NĂNG BỔ SUNG (TÙY CHỌN)</h2>
+            <div class="additional-box">
+                <h3>CÁC TÍNH NĂNG THÊM</h3>
+                <ul class="additional-list">
+                    <li>
+                        <span>Đổi nền ứng dụng khách mời trên thiệp online</span>
+                        <span class="price-tag">+100.000 VNĐ</span>
+                    </li>
+                    <li>
+                        <span>Thay nhạc nền thiệp cưới</span>
+                        <span class="price-tag">-20.000 VNĐ</span>
+                    </li>
+                    <li>
+                        <span>Áo động logo trong thiệp</span>
+                        <span class="price-tag">+50.000 VNĐ</span>
+                    </li>
+                    <li>
+                        <li>
+                        <span>Thiệp động (bay ngày giờ, ...)</span>
+                        <span class="price-tag">+30.000 VNĐ</span>
+                    </li>
+                    <li>
+                        <span>Làm gấp lấy ngay sau 1h</span>
+                        <span class="price-tag">+50.000 VNĐ</span>
+                    </li>
+                    <li>
+                        <span>Tùy chỉnh theo yêu cầu, màu nền ứng dụng khác</span>
+                        <span class="price-tag">+20.000 - 50.000 VNĐ</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Notes Section -->
+        <div class="section">
+            <h2 class="section-title">LƯU Ý</h2>
+            <div class="notes-box">
+                <h3>ĐIỀU KHOẢN & LƯU Ý</h3>
+                <ul class="notes-list">
+                    <li>Trả thiệp trong 24h</li>
+                    <li>Không chịu trách nhiệm, nhận thiệp mới thành công</li>
+                    <li>Quý khách đặt làm thiệp cưới online:
+                        <br>- Chọn gói, chọn mẫu
+                        <br>- Cung cấp đầy đủ thông tin
+                        <br>- Nhận thiệp demo
+                        <br>- Nhận thiệp bản chính thức
+                        <br>- Thanh toán
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- FAQ Section -->
+        <div class="section">
+            <h2 class="section-title">GIẢI ĐÁP THẮC MẮC</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question">Sự khác nhau giữa các gói 1, 2, 3?</div>
+                <div class="faq-answer">
+                    <strong>Gói 1:</strong> 1 link thiệp chỉ hướng đến một nơi, có thể dùng cho nhà gái, link google map của nhà trai hoặc nhà gái.<br><br>
+                    <strong>Gói 2:</strong> 1 link thiệp tập hợp thông tin của cả hai bên (nhà trai & nhà gái) và có cả nhà trai và nhà gái trong 1 link.<br><br>
+                    <strong>Gói 3:</strong> 2 link thiệp riêng cho nhà trai và nhà gái trong một khách hàng đặt biệt thông tin đầy đủ cho cả 2 bên, có thể dùng link google map cho từng nơi.
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">Thiệp mẫu tại sao không có Lễ Vu Quy, Lễ Tân Hôn...?</div>
+                <div class="faq-answer">
+                    Thiệp mẫu chỉ để demo hình thức và bố cục, các nội dung thông tin chi tiết bạn có thể tùy chỉnh theo yêu cầu của mình.
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">Thiệp mẫu có thể dùng được không?</div>
+                <div class="faq-answer">
+                    KHÔNG - Các mẫu chỉ để demo, bạn cần đặt làm thiệp riêng theo thông tin của mình.
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">Địa điểm & thời gian?</div>
+                <div class="faq-answer">
+                    <strong>Nhà trai:</strong> ghi địa điểm của nhà trai & nhà gái<br>
+                    <strong>Nhà gái:</strong> ghi địa điểm của nhà gái<br>
+                    <strong>Lễ cưới:</strong> ghi địa điểm tổ chức, giờ đón dâu
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">Đổi tên riêng trong khách mời?</div>
+                <div class="faq-answer">
+                    Bạn có thể đổi tên khách mời vào phần cài đặt trên website - không giới hạn
+                </div>
+            </div>
+        </div>
+
+        <!-- QR Section -->
+        <div class="qr-section">
+            <h3>ĐẶT LÀM THIỆP CƯỚI ONLINE</h3>
+            <a href="https://zalo.me/0902803100" class="qr-btn">
+                <i class="fab fa-zalo"></i>
+                ZALO: 0902803100 (Nhấn để copy)
+            </a>
+            <div class="qr-code">
+                <div class="qr-placeholder">
+                    <i class="fab fa-zalo"></i>
+                </div>
+            </div>
+            <p class="thank-you">- TRÂN TRỌNG CẢM ƠN QUÝ KHÁCH -</p>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <span>THIỆP CƯỚI QUANG TRUNG</span>
+            <a href="https://zalo.me/0902803100">
+                <i class="fab fa-zalo"></i> Zalo
+            </a>
+            <a href="#">
+                <i class="fab fa-tiktok"></i> TikTok
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Copy zalo number on click
+        document.querySelector('.zalo-btn').addEventListener('click', function(e) {
+            e.preventDefault();
+            navigator.clipboard.writeText('0902803100');
+            alert('Đã copy số Zalo: 0902803100');
+        });
+
+        document.querySelector('.qr-btn').addEventListener('click', function(e) {
+            e.preventDefault();
+            navigator.clipboard.writeText('0902803100');
+            alert('Đã copy số Zalo: 0902803100');
+        });
+    </script>
+</body>
+</html>

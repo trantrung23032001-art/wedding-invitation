@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thiệp Cưới - Võ Đình BR & Bùi Thị BS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Nunito', sans-serif; background: linear-gradient(180deg, #1A237E, #283593); min-height: 100vh; color: #E8EAF6; }
+        .space-header { background: linear-gradient(135deg, #0D47A1, #1565C0); padding: 90px 20px; text-align: center; position: relative; overflow: hidden; }
+        .space-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }
+        .space-planet { position: absolute; border-radius: 50%; }
+        .space-rocket { font-size: 55px; margin-bottom: 18px; animation: launch 2s infinite; }
+        @keyframes launch { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+        .space-title { font-size: 50px; color: #fff; margin-bottom: 12px; }
+        .space-couple { font-size: 36px; color: #BBDEFB; margin: 22px 0; }
+        .space-date { background: #fff; color: #0D47A1; padding: 14px 40px; border-radius: 25px; display: inline-block; font-weight: 700; font-size: 18px; }
+        .container { max-width: 800px; margin: 0 auto; padding: 55px 20px; }
+        .section-title { font-size: 34px; text-align: center; color: #64B5F6; margin-bottom: 42px; }
+        .couple-space { display: flex; align-items: center; justify-content: center; gap: 35px; margin-bottom: 42px; flex-wrap: wrap; }
+        .person-space { background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); border-radius: 20px; padding: 28px; text-align: center; flex: 1; min-width: 240px; border: 2px solid #42A5F5; }
+        .person-space .emoji { font-size: 65px; margin-bottom: 14px; }
+        .person-space .name { font-size: 24px; color: #64B5F6; margin-bottom: 9px; }
+        .person-space .role { background: linear-gradient(135deg, #1976D2, #42A5F5); color: #fff; padding: 6px 18px; border-radius: 15px; display: inline-block; margin-bottom: 14px; }
+        .person-space .parents { font-size: 12px; color: #BBDEFB; line-height: 1.8; }
+        .heart-space { font-size: 45px; color: #42A5F5; animation: orbit 3s linear infinite; }
+        @keyframes orbit { 0% { transform: rotate(0deg) scale(1); } 100% { transform: rotate(360deg) scale(1); } }
+        .event-space { background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); border-radius: 20px; padding: 36px; text-align: center; margin-bottom: 32px; border: 2px solid #42A5F5; }
+        .event-space .icon { font-size: 48px; margin-bottom: 15px; }
+        .event-space .title { font-size: 26px; margin-bottom: 13px; }
+        .event-space .info { margin: 7px 0; }
+        .btn-space { display: inline-block; margin-top: 17px; padding: 11px 26px; background: #42A5F5; color: #fff; border-radius: 20px; text-decoration: none; font-weight: 700; }
+        .gallery-space { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; margin-bottom: 36px; }
+        .gallery-space .item { aspect-ratio: 1; background: rgba(255,255,255,0.1); border-radius: 15px; display: flex; align-items: center; justify-content: center; font-size: 35px; border: 1px solid #42A5F5; }
+        .gallery-space .item:first-child { grid-row: span 2; }
+        .form-space { background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); border-radius: 20px; padding: 36px; margin-bottom: 36px; border: 2px solid #42A5F5; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; color: #64B5F6; font-weight: 600; margin-bottom: 7px; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 11px; border: 1px solid #42A5F5; border-radius: 12px; font-size: 13px; background: rgba(255,255,255,0.1); color: #fff; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: #64B5F6; }
+        .btn-submit-space { width: 100%; padding: 14px; background: linear-gradient(135deg, #1976D2, #42A5F5); color: #fff; border: none; border-radius: 18px; font-size: 14px; font-weight: 700; cursor: pointer; }
+        .countdown-space { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; margin-bottom: 36px; }
+        .countdown-space .item { background: rgba(255,255,255,0.1); border-radius: 15px; padding: 14px; text-align: center; border: 1px solid #42A5F5; }
+        .countdown-space .num { font-size: 26px; font-weight: 700; color: #64B5F6; display: block; }
+        .countdown-space .label { font-size: 9px; color: #BBDEFB; }
+        .footer-space { background: linear-gradient(135deg, #0D47A1, #1565C0); color: #fff; text-align: center; padding: 46px 20px; }
+        .footer-space .heart { font-size: 44px; margin-bottom: 13px; }
+        .footer-space .thanks { font-size: 14px; margin-bottom: 13px; }
+        .footer-space .sig { font-size: 36px; margin-bottom: 23px; }
+        .share { display: flex; justify-content: center; gap: 9px; flex-wrap: wrap; }
+        .share button { padding: 9px 20px; border: none; border-radius: 18px; font-size: 11px; cursor: pointer; }
+        .btn-zalo { background: #0068FF; color: #fff; }
+        .btn-fb { background: #1877F2; color: #fff; }
+        .btn-copy { background: #fff; color: #0D47A1; }
+        .music-btn { position: fixed; bottom: 30px; right: 30px; width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, #1976D2, #42A5F5); border: none; cursor: pointer; z-index: 1000; }
+        .music-btn i { color: #fff; font-size: 19px; }
+        @media (max-width: 768px) { .couple-space { flex-direction: column; } .gallery-space { grid-template-columns: repeat(2, 1fr); } .gallery-space .item:first-child { grid-row: span 1; } .countdown-space { grid-template-columns: repeat(2, 1fr); } }
+    </style>
+</head>
+<body>
+    <header class="space-header">
+        <div class="space-bg">
+            <div class="space-planet" style="top:10%;left:5%;width:40px;height:40px;background:#FF7043"></div>
+            <div class="space-planet" style="top:30%;right:10%;width:60px;height:60px;background:#AB47BC"></div>
+            <div class="space-planet" style="bottom:20%;left:15%;width:30px;height:30px;background:#26C6DA"></div>
+        </div>
+        <div class="space-rocket">🚀</div>
+        <h1 class="space-title">Space Love</h1>
+        <p class="space-couple">Võ Đình BR & Bùi Thị BS</p>
+        <p class="space-date">10.05.2029</p>
+    </header>
+    <div class="container">
+        <h2 class="section-title">Cô Dâu & Chú Rể</h2>
+        <div class="couple-space">
+            <div class="person-space">
+                <div class="emoji">👨‍🚀</div>
+                <h3 class="name">VÕ ĐÌNH BR</h3>
+                <span class="role">Chỉ Huy Trưởng</span>
+                <p class="parents">Con ông: Võ Đình EL<br>Và bà: Bùi Thị EM</p>
+            </div>
+            <div class="heart-space">💙</div>
+            <div class="person-space">
+                <div class="emoji">👩‍🚀</div>
+                <h3 class="name">BÙI THỊ BS</h3>
+                <span class="role">Chỉ Huy Phó</span>
+                <p class="parents">Con ông: Bùi Văn EN<br>Và bà: Võ Thị EO</p>
+            </div>
+        </div>
+        <h2 class="section-title">Thông Tin Tiệc Cưới</h2>
+        <div class="event-space">
+            <div class="icon">🌍</div>
+            <h3 class="title">Trạm Vũ Trụ Tình Yêu</h3>
+            <p class="info">⏰ 10:30 - 14:00</p>
+            <p class="info">📅 10.05.2029</p>
+            <p class="info">📍 Hành Tinh Hạnh Phúc</p>
+            <a href="#" class="btn-space">📍 Chỉ Đường</a>
+        </div>
+        <h2 class="section-title">Khoảnh Khắc</h2>
+        <div class="gallery-space">
+            <div class="item">💕</div>
+            <div class="item">💑</div>
+            <div class="item">💍</div>
+            <div class="item">🌹</div>
+            <div class="item">💖</div>
+        </div>
+        <h2 class="section-title">Xác Nhận Tham Dự</h2>
+        <form class="form-space" id="rsvpForm">
+            <div class="form-group"><label>Họ và tên</label><input type="text" placeholder="Nhập họ tên" required></div>
+            <div class="form-group"><label>Số điện thoại</label><input type="tel" placeholder="Nhập số điện thoại" required></div>
+            <div class="form-group"><label>Số người</label><select><option>1 người</option><option>2 người</option><option>3 người</option><option>4 người</option></select></div>
+            <div class="form-group"><label>Lời chúc</label><textarea rows="3" placeholder="Viết lời chúc..."></textarea></div>
+            <button type="submit" class="btn-submit-space">💌 Gửi Xác Nhận</button>
+        </form>
+        <h2 class="section-title">Đếm Ngược</h2>
+        <div class="countdown-space">
+            <div class="item"><span class="num" id="days">00</span><span class="label">Ngày</span></div>
+            <div class="item"><span class="num" id="hours">00</span><span class="label">Giờ</span></div>
+            <div class="item"><span class="num" id="minutes">00</span><span class="label">Phút</span></div>
+            <div class="item"><span class="num" id="seconds">00</span><span class="label">Giây</span></div>
+        </div>
+    </div>
+    <footer class="footer-space">
+        <div class="heart">⭐</div>
+        <p class="thanks">Trân trọng cảm ơn và kính mời!</p>
+        <p class="sig">BR & BS</p>
+        <div class="share">
+            <button class="btn-zalo" onclick="shareToZalo()"><i class="fab fa-zalo"></i> Chia Sẻ</button>
+            <button class="btn-fb" onclick="shareToFacebook()"><i class="fab fa-facebook"></i> Chia Sẻ</button>
+            <button class="btn-copy" onclick="copyLink()"><i class="fas fa-link"></i> Copy Link</button>
+        </div>
+    </footer>
+    <button class="music-btn" onclick="toggleMusic()"><i class="fas fa-music"></i></button>
+    <audio id="weddingMusic" loop><source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg"></audio>
+    <script>
+        const weddingDate = new Date('2029-05-10T10:30:00');
+        function updateCountdown() {
+            const now = new Date();
+            const diff = weddingDate - now;
+            if (diff <= 0) return;
+            document.getElementById('days').textContent = Math.floor(diff / (1000*60*60*24));
+            document.getElementById('hours').textContent = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+            document.getElementById('minutes').textContent = Math.floor((diff % (1000*60*60)) / (1000*60));
+            document.getElementById('seconds').textContent = Math.floor((diff % (1000*60)) / 1000);
+        }
+        setInterval(updateCountdown, 1000);
+        let playing = false;
+        const audio = document.getElementById('weddingMusic');
+        function toggleMusic() { playing ? audio.pause() : audio.play(); playing = !playing; }
+        function shareToZalo() { window.open(`https://zalo.me/share?url=${encodeURIComponent(window.location.href)}`, '_blank'); }
+        function shareToFacebook() { window.open(`https://facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`, '_blank'); }
+        function copyLink() { navigator.clipboard.writeText(window.location.href).then(() => alert('✓ Đã copy link!')); }
+        document.getElementById('rsvpForm').addEventListener('submit', e => {
+            e.preventDefault();
+            alert('✓ Đã gửi xác nhận tham dự Võ Đình BR & Bùi Thị BS!');
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>

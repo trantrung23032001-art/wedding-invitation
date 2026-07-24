@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thiệp Cưới - Đặng Minh AF & Trần Thị AG</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Playfair Display', serif; background: linear-gradient(180deg, #FF9A56, #FF6A88); min-height: 100vh; color: #fff; }
+        .autumn-header { background: linear-gradient(135deg, #FF6B35, #F7C59F); padding: 90px 20px; text-align: center; }
+        .autumn-leaf { font-size: 55px; margin-bottom: 18px; animation: fall 3s infinite; }
+        @keyframes fall { 0%, 100% { transform: rotate(0deg) translateY(0); } 50% { transform: rotate(180deg) translateY(10px); } }
+        .autumn-title { font-size: 52px; color: #fff; margin-bottom: 12px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+        .autumn-couple { font-size: 36px; color: #FFF8E7; margin: 22px 0; }
+        .autumn-date { background: #fff; color: #D2691E; padding: 14px 40px; border-radius: 25px; display: inline-block; font-weight: 700; font-size: 19px; }
+        .container { max-width: 800px; margin: 0 auto; padding: 55px 20px; }
+        .section-title { font-size: 34px; text-align: center; color: #fff; margin-bottom: 42px; }
+        .couple-autumn { display: flex; align-items: center; justify-content: center; gap: 40px; margin-bottom: 42px; flex-wrap: wrap; }
+        .person-autumn { background: rgba(255,255,255,0.95); border-radius: 24px; padding: 32px; text-align: center; flex: 1; min-width: 240px; color: #5D4037; }
+        .person-autumn .emoji { font-size: 68px; margin-bottom: 16px; }
+        .person-autumn .name { font-size: 26px; color: #D2691E; margin-bottom: 11px; }
+        .person-autumn .role { background: #FF6B35; color: #fff; padding: 7px 22px; border-radius: 18px; display: inline-block; margin-bottom: 16px; }
+        .person-autumn .parents { font-size: 13px; color: #666; line-height: 1.9; }
+        .heart-autumn { font-size: 50px; color: #FF6B35; }
+        .event-autumn { background: linear-gradient(135deg, #FF6B35, #F7C59F); color: #fff; border-radius: 24px; padding: 40px; text-align: center; margin-bottom: 35px; }
+        .event-autumn .icon { font-size: 52px; margin-bottom: 18px; }
+        .event-autumn .title { font-size: 28px; margin-bottom: 16px; }
+        .event-autumn .info { margin: 9px 0; }
+        .btn-autumn { display: inline-block; margin-top: 20px; padding: 13px 30px; background: #fff; color: #D2691E; border-radius: 24px; text-decoration: none; font-weight: 700; }
+        .gallery-autumn { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; margin-bottom: 40px; }
+        .gallery-autumn .item { aspect-ratio: 1; background: rgba(255,255,255,0.3); border-radius: 18px; display: flex; align-items: center; justify-content: center; font-size: 38px; }
+        .gallery-autumn .item:first-child { grid-row: span 2; }
+        .form-autumn { background: rgba(255,255,255,0.95); border-radius: 24px; padding: 40px; margin-bottom: 40px; color: #5D4037; }
+        .form-group { margin-bottom: 18px; }
+        .form-group label { display: block; color: #D2691E; font-weight: 600; margin-bottom: 9px; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 13px; border: 2px solid #F7C59F; border-radius: 16px; font-size: 14px; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: #FF6B35; }
+        .btn-submit-autumn { width: 100%; padding: 16px; background: linear-gradient(135deg, #FF6B35, #F7C59F); color: #fff; border: none; border-radius: 20px; font-size: 15px; font-weight: 700; cursor: pointer; }
+        .countdown-autumn { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; margin-bottom: 40px; }
+        .countdown-autumn .item { background: rgba(255,255,255,0.3); border-radius: 17px; padding: 16px; text-align: center; }
+        .countdown-autumn .num { font-size: 30px; font-weight: 700; color: #fff; display: block; }
+        .countdown-autumn .label { font-size: 11px; color: #FFF8E7; }
+        .footer-autumn { background: linear-gradient(135deg, #FF6B35, #F7C59F); color: #fff; text-align: center; padding: 50px 20px; }
+        .footer-autumn .heart { font-size: 48px; margin-bottom: 15px; }
+        .footer-autumn .thanks { font-size: 16px; margin-bottom: 15px; }
+        .footer-autumn .sig { font-size: 40px; margin-bottom: 26px; }
+        .share { display: flex; justify-content: center; gap: 11px; flex-wrap: wrap; }
+        .share button { padding: 11px 24px; border: none; border-radius: 20px; font-size: 13px; cursor: pointer; }
+        .btn-zalo { background: #0068FF; color: #fff; }
+        .btn-fb { background: #1877F2; color: #fff; }
+        .btn-copy { background: #fff; color: #FF6B35; }
+        .music-btn { position: fixed; bottom: 30px; right: 30px; width: 54px; height: 54px; border-radius: 50%; background: #FF6B35; border: none; cursor: pointer; z-index: 1000; }
+        .music-btn i { color: #fff; font-size: 21px; }
+        @media (max-width: 768px) { .couple-autumn { flex-direction: column; } .gallery-autumn { grid-template-columns: repeat(2, 1fr); } .gallery-autumn .item:first-child { grid-row: span 1; } .countdown-autumn { grid-template-columns: repeat(2, 1fr); } }
+    </style>
+</head>
+<body>
+    <header class="autumn-header">
+        <div class="autumn-leaf">🍂</div>
+        <h1 class="autumn-title">Autumn Wedding</h1>
+        <p class="autumn-couple">Đặng Minh AF & Trần Thị AG</p>
+        <p class="autumn-date">28.10.2027</p>
+    </header>
+    <div class="container">
+        <h2 class="section-title">Cô Dâu & Chú Rể</h2>
+        <div class="couple-autumn">
+            <div class="person-autumn">
+                <div class="emoji">🤵</div>
+                <h3 class="name">ĐẶNG MINH AF</h3>
+                <span class="role">Chú Rể</span>
+                <p class="parents">Con ông: Đặng Minh BN<br>Và bà: Trần Thị BO</p>
+            </div>
+            <div class="heart-autumn">🧡</div>
+            <div class="person-autumn">
+                <div class="emoji">👰</div>
+                <h3 class="name">TRẦN THỊ AG</h3>
+                <span class="role">Cô Dâu</span>
+                <p class="parents">Con ông: Trần Văn BP<br>Và bà: Đặng Thị BQ</p>
+            </div>
+        </div>
+        <h2 class="section-title">Thông Tin Tiệc Cưới</h2>
+        <div class="event-autumn">
+            <div class="icon">🍁</div>
+            <h3 class="title">Mùa Thu Vàng</h3>
+            <p class="info">⏰ 10:30 - 14:00</p>
+            <p class="info">📅 28.10.2027</p>
+            <p class="info">📍 Công Viên Mùa Thu</p>
+            <a href="#" class="btn-autumn">📍 Chỉ Đường</a>
+        </div>
+        <h2 class="section-title">Khoảnh Khắc</h2>
+        <div class="gallery-autumn">
+            <div class="item">💕</div>
+            <div class="item">💑</div>
+            <div class="item">💍</div>
+            <div class="item">🌹</div>
+            <div class="item">💖</div>
+        </div>
+        <h2 class="section-title">Xác Nhận Tham Dự</h2>
+        <form class="form-autumn" id="rsvpForm">
+            <div class="form-group"><label>Họ và tên</label><input type="text" placeholder="Nhập họ tên" required></div>
+            <div class="form-group"><label>Số điện thoại</label><input type="tel" placeholder="Nhập số điện thoại" required></div>
+            <div class="form-group"><label>Số người</label><select><option>1 người</option><option>2 người</option><option>3 người</option><option>4 người</option></select></div>
+            <div class="form-group"><label>Lời chúc</label><textarea rows="3" placeholder="Viết lời chúc..."></textarea></div>
+            <button type="submit" class="btn-submit-autumn">💌 Gửi Xác Nhận</button>
+        </form>
+        <h2 class="section-title">Đếm Ngược</h2>
+        <div class="countdown-autumn">
+            <div class="item"><span class="num" id="days">00</span><span class="label">Ngày</span></div>
+            <div class="item"><span class="num" id="hours">00</span><span class="label">Giờ</span></div>
+            <div class="item"><span class="num" id="minutes">00</span><span class="label">Phút</span></div>
+            <div class="item"><span class="num" id="seconds">00</span><span class="label">Giây</span></div>
+        </div>
+    </div>
+    <footer class="footer-autumn">
+        <div class="heart">🍁</div>
+        <p class="thanks">Trân trọng cảm ơn và kính mời!</p>
+        <p class="sig">AF & AG</p>
+        <div class="share">
+            <button class="btn-zalo" onclick="shareToZalo()"><i class="fab fa-zalo"></i> Chia Sẻ</button>
+            <button class="btn-fb" onclick="shareToFacebook()"><i class="fab fa-facebook"></i> Chia Sẻ</button>
+            <button class="btn-copy" onclick="copyLink()"><i class="fas fa-link"></i> Copy Link</button>
+        </div>
+    </footer>
+    <button class="music-btn" onclick="toggleMusic()"><i class="fas fa-music"></i></button>
+    <audio id="weddingMusic" loop><source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg"></audio>
+    <script>
+        const weddingDate = new Date('2027-10-28T10:30:00');
+        function updateCountdown() {
+            const now = new Date();
+            const diff = weddingDate - now;
+            if (diff <= 0) return;
+            document.getElementById('days').textContent = Math.floor(diff / (1000*60*60*24));
+            document.getElementById('hours').textContent = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+            document.getElementById('minutes').textContent = Math.floor((diff % (1000*60*60)) / (1000*60));
+            document.getElementById('seconds').textContent = Math.floor((diff % (1000*60)) / 1000);
+        }
+        setInterval(updateCountdown, 1000);
+        let playing = false;
+        const audio = document.getElementById('weddingMusic');
+        function toggleMusic() { playing ? audio.pause() : audio.play(); playing = !playing; }
+        function shareToZalo() { window.open(`https://zalo.me/share?url=${encodeURIComponent(window.location.href)}`, '_blank'); }
+        function shareToFacebook() { window.open(`https://facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`, '_blank'); }
+        function copyLink() { navigator.clipboard.writeText(window.location.href).then(() => alert('✓ Đã copy link!')); }
+        document.getElementById('rsvpForm').addEventListener('submit', e => {
+            e.preventDefault();
+            alert('✓ Đã gửi xác nhận tham dự Đặng Minh AF & Trần Thị AG!');
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>

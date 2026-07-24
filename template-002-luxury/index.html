@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thiệp Cưới - Lê Minh C & Phạm Thị D</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&family=Cinzel:wght@400;700&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- GSAP for door animation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Montserrat',sans-serif;background:#f8f9fa;overflow-x:hidden}
+        
+        /* Welcome Screen - Luxury Wooden Door with Glass */
+        .welcome-screen{
+            position:fixed;
+            top:0;
+            left:0;
+            width:100%;
+            height:100vh;
+            z-index:9999;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            overflow:hidden;
+            background: linear-gradient(180deg, #2a1810 0%, #4a3728 50%, #2a1810 100%);
+        }
+        
+        /* Door frame - ornate border */
+        .door-frame{
+            position:absolute;
+            top:0;
+            left:0;
+            width:100%;
+            height:100%;
+            background: 
+                linear-gradient(90deg, #8B7355 0%, #D4C4A8 10%, #8B7355 20%, #654321 50%, #8B7355 80%, #D4C4A8 90%, #8B7355 100%);
+            box-shadow: 
+                inset 0 0 100px rgba(0,0,0,0.8),
+                0 10px 40px rgba(0,0,0,0.5);
+        }
+        
+        /* Decorative header */
+        .door-header{
+            position:absolute;
+            top:0;
+            left:50%;
+            transform:translateX(-50%);
+            width:60%;
+            height:12%;
+            background: linear-gradient(180deg, #D4C4A8 0%, #8B7355 50%, #654321 100%);
+            border-radius: 0 0 20px 20px;
+            box-shadow: 
+                0 5px 20px rgba(0,0,0,0.5),
+                inset 0 -5px 20px rgba(0,0,0,0.3);
+            z-index:20;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            overflow:hidden;
+        }
+        
+        .door-header::before{
+            content:'';
+            position:absolute;
+            top:10px;
+            left:50%;
+            transform:translateX(-50%);
+            width:80%;
+            height:70%;
+            background: 
+                radial-gradient(circle at 50% 30%, rgba(255,215,0,0.3) 0%, transparent 50%),
+                repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(139,115,85,0.3) 10px, rgba(139,115,85,0.3) 20px);
+            border-radius: 10px;
+        }
+        
+        .header-text{
+            font-family:'Cinzel',serif;
+            font-size:clamp(14px, 2vw, 24px);
+            color:#4a3728;
+            text-transform:uppercase;
+            letter-spacing:8px;
+            z-index:25;
+            text-shadow: 0 2px 4px rgba(255,255,255,0.5);
+        }
+        
+        /* Main door container */
+        .door-container{
+            position:absolute;
+            top:12%;
+            width:100%;
+            height:88%;
+            display:flex;
+            justify-content:center;
+        }
+        
+        /* Door wings */
+        .door-wing{
+            position:relative;
+            width:50%;
+            height:100%;
+            background: 
+                /* Wood grain */
+                repeating-linear-gradient(90deg,
+                    #8B7355 0px,
+                    #9C8466 2px,
+                    #8B7355 4px,
+                    #7A6244 6px,
+                    #8B7355 8px),
+                /* Base wood color */
+                linear-gradient(180deg, #A08060 0%, #8B7355 30%, #7A6244 70%, #654321 100%);
+            box-shadow: 
+                inset 0 0 60px rgba(0,0,0,0.5),
+                5px 0 30px rgba(0,0,0,0.4);
+            transition:transform 2.5s cubic-bezier(0.4,0,0.2,1);
+            overflow:hidden;
+        }
+        
+        .door-wing-left{
+            border-right: none;
+            transform-origin: left center;
+        }
+        
+        .door-wing-right{
+            border-left: none;
+            transform-origin: right center;
+        }
+        
+        /* Center mullion */
+        .door-mullion{
+            position:absolute;
+            top:0;
+            left:50%;
+            transform:translateX(-50%);
+            width:60px;
+            height:100%;
+            background: linear-gradient(90deg,
+                #4a3728 0%,
+                #654321 20%,
+                #8B7355 50%,
+                #654321 80%,
+                #4a3728 100%);
+            box-shadow: 
+                inset 3px 0 15px rgba(0,0,0,0.5),
+                inset -3px 0 15px rgba(0,0,0,0.5);
+            z-index:30;
+        }
+        
+        /* Glass panel with decorative ironwork */
+        .glass-panel{
+            position:absolute;
+            top:8%;
+            width:60%;
+            height:65%;
+            background: 
+                /* Frosted glass effect */
+                radial-gradient(ellipse at 30% 30%, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0.1) 50%, rgba(200,180,140,0.3) 100%),
+                /* Glass tint */
+                linear-gradient(180deg, rgba(232,216,180,0.5) 0%, rgba(200,180,140,0.4) 100%);
+            border: 8px solid #654321;
+            border-radius: 100px 100px 20px 20px;
+            box-shadow: 
+                inset 0 0 40px rgba(0,0,0,0.4),
+                inset 0 0 80px rgba(139,115,85,0.3),
+                0 5px 20px rgba(0,0,0,0.3);
+            overflow:hidden;
+            z-index:10;
+        }
+        
+        .door-wing-left .glass-panel{
+            right:8%;
+        }
+        
+        .door-wing-right .glass-panel{
+            left:8%;
+        }
+        
+        /* Decorative ironwork pattern (SVG) */
+        .ironwork{
+            position:absolute;
+            top:0;
+            left:0;
+            width:100%;
+            height:100%;
+            opacity:0.8;
+        }
+        
+        /* Lower panel with carving */
+        .lower-panel{
+            position:absolute;
+            bottom:8%;
+            width:60%;
+            height:25%;
+            background: 
+                linear-gradient(180deg, #8B7355 0%, #7A6244 50%, #654321 100%);
+            border: 6px solid #4a3728;
+            border-radius: 10px;
+            box-shadow: 
+                inset 0 0 30px rgba(0,0,0,0.5),
+                0 3px 10px rgba(0,0,0,0.3);
+            z-index:10;
+            overflow:hidden;
+        }
+        
+        .door-wing-left .lower-panel{
+            right:8%;
+        }
+        
+        .door-wing-right .lower-panel{
+            left:8%;
+        }
+        
+        /* Carved decoration in lower panel */
+        .lower-panel::before{
+            content:'';
+            position:absolute;
+            top:50%;
+            left:50%;
+            transform:translate(-50%, -50%);
+            width:70%;
+            height:60%;
+            background: 
+                radial-gradient(ellipse at center, transparent 0%, rgba(0,0,0,0.2) 100%),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 60'%3E%3Cpath d='M50 5 Q60 20 50 30 Q40 20 50 5' fill='none' stroke='%234a3728' stroke-width='2'/%3E%3Cpath d='M30 30 Q50 45 70 30' fill='none' stroke='%234a3728' stroke-width='2'/%3E%3Ccircle cx='50' cy='30' r='5' fill='%234a3728'/%3E%3C/svg%3E");
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            opacity:0.6;
+        }
+        
+        /* Long vertical brass handles */
+        .door-handle{
+            position:absolute;
+            width:20px;
+            height:180px;
+            background: linear-gradient(90deg,
+                #8B6914 0%,
+                #DAA520 20%,
+                #FFD700 40%,
+                #FFD700 60%,
+                #DAA520 80%,
+                #8B6914 100%);
+            border-radius: 10px;
+            box-shadow: 
+                3px 5px 15px rgba(0,0,0,0.5),
+                inset -2px 0 10px rgba(0,0,0,0.3),
+                inset 2px 0 10px rgba(255,255,255,0.4);
+            z-index:35;
+        }
+        
+        .door-handle::before,
+        .door-handle::after{
+            content:'';
+            position:absolute;
+            left:50%;
+            transform:translateX(-50%);
+            width:28px;
+            height:28px;
+            background: radial-gradient(circle at 30% 30%, #FFE44D 0%, #DAA520 50%, #8B6914 100%);
+            border-radius: 50%;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+        }
+        
+        .door-handle::before{
+            top:-15px;
+        }
+        
+        .door-handle::after{
+            bottom:-15px;
+        }
+        
+        .door-wing-left .door-handle{
+            right:12%;
+            top:50%;
+            transform:translateY(-50%);
+        }
+        
+        .door-wing-right .door-handle{
+            left:12%;
+            top:50%;
+            transform:translateY(-50%);
+        }
+        
+        /* Door opening animations */
+        .door-wing-left.open{
+            transform: perspective(3000px) rotateY(-105deg) translateX(-15%);
+        }
+        
+        .door-wing-right.open{
+            transform: perspective(3000px) rotateY(105deg) translateX(15%);
+        }
+        
+        /* Click hint */
+        .click-hint{
+            position:absolute;
+            bottom:40px;
+            left:50%;
+            transform:translateX(-50%);
+            color:rgba(212,196,168,0.6);
+            font-size:14px;
+            letter-spacing:4px;
+            text-transform:uppercase;
+            animation:fadeInOut 2s infinite;
+            z-index:100;
+            cursor:pointer;
+            font-family:'Cinzel',serif;
+        }
+        
+        @keyframes fadeInOut{
+            0%,100%{opacity:0.3;}
+            50%{opacity:1;}
+        }
+        
+        /* Hide main content initially */
+        body.welcome-opened .hero,
+        body.welcome-opened .container,
+        body.welcome-opened .footer-modern{
+            opacity:0;
+            visibility:hidden;
+            transform:translateY(30px);
+            transition:all 1.5s cubic-bezier(0.4,0,0.2,1);
+        }
+        
+        body.welcome-opened.show-content .hero,
+        body.welcome-opened.show-content .container,
+        body.welcome-opened.show-content .footer-modern{
+            opacity:1;
+            visibility:visible;
+            transform:translateY(0);
+        }
+        
+        /* Petals animation */
+        .petals-container{
+            position:fixed;
+            top:0;
+            left:0;
+            width:100%;
+            height:100%;
+            pointer-events:none;
+            z-index:1;
+            overflow:hidden;
+            opacity:0;
+            transition:opacity 1s ease;
+        }
+        
+        .petals-container.visible{opacity:1;}
+        
+        .petal{
+            position:absolute;
+            font-size:18px;
+            color:rgba(255,255,255,0.4);
+            animation:petalFloat 15s infinite linear;
+        }
+        
+        @keyframes petalFloat{
+            0%{transform:translateY(-100px) rotate(0deg) translateX(-100px);opacity:0;}
+            10%{opacity:1;}
+            90%{opacity:1;}
+            100%{transform:translateY(100vh) rotate(720deg) translateX(100px);opacity:0;}
+        }
+        
+        /* Template 002 - White Silver Modern */
+        .hero{height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#fff 0%,#e8e8e8 100%);position:relative}
+        .hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:100px;background:linear-gradient(transparent,#f8f9fa)}
+        .hero-content{text-align:center;z-index:1}
+        .initials{font-family:'Cinzel',serif;font-size:120px;font-weight:700;background:linear-gradient(135deg,#C0C0C0,#fff,#C0C0C0);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:20px;letter-spacing:10px}
+        .hero-title{font-size:18px;letter-spacing:8px;text-transform:uppercase;color:#999;margin-bottom:30px}
+        .hero-date{display:inline-block;padding:20px 50px;border:2px solid #C0C0C0;font-size:16px;letter-spacing:3px;color:#666}
+        
+        .container{max-width:900px;margin:0 auto;padding:100px 20px}
+        .section-head{font-family:'Cinzel',serif;font-size:42px;text-align:center;color:#333;margin-bottom:80px;position:relative}
+        .section-head::after{content:'';display:block;width:60px;height:2px;background:#C0C0C0;margin:30px auto}
+        
+        .couple-modern{display:flex;justify-content:space-between;align-items:center;margin-bottom:100px;gap:50px}
+        .couple-item{flex:1;text-align:center}
+        .couple-img{width:180px;height:180px;border-radius:50%;margin:0 auto 30px;overflow:hidden;border:3px solid #e0e0e0}
+        .couple-img img{width:100%;height:100%;object-fit:cover}
+        .couple-img.placeholder{background:#f0f0f0;display:flex;align-items:center;justify-content:center;font-size:60px}
+        .couple-name{font-family:'Cinzel',serif;font-size:32px;color:#333;margin-bottom:10px}
+        .couple-role{font-size:14px;color:#999;text-transform:uppercase;letter-spacing:2px;margin-bottom:20px}
+        .couple-parents{font-size:14px;color:#666;line-height:2}
+        .couple-divider{font-size:60px;color:#e0e0e0}
+        
+        .timeline{position:relative;max-width:600px;margin:0 auto 100px}
+        .timeline::before{content:'';position:absolute;left:50%;transform:translateX(-50%);width:2px;height:100%;background:#e0e0e0}
+        .timeline-item{display:flex;justify-content:flex-end;padding-right:50px;position:relative;margin-bottom:60px}
+        .timeline-item:nth-child(even){justify-content:flex-start;padding-right:0;padding-left:50px}
+        .timeline-dot{position:absolute;left:50%;transform:translateX(-50%);width:20px;height:20px;background:#fff;border:3px solid #C0C0C0;border-radius:50%;top:0}
+        .timeline-content{background:#fff;padding:30px;border-radius:10px;box-shadow:0 5px 30px rgba(0,0,0,0.08);max-width:300px}
+        .timeline-icon{font-size:40px;margin-bottom:15px}
+        .timeline-title{font-family:'Cinzel',serif;font-size:20px;margin-bottom:10px}
+        .timeline-time{color:#999;font-size:14px;margin-bottom:5px}
+        .timeline-date{color:#666;font-size:14px}
+        
+        .gallery-modern{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:100px}
+        .gallery-modern .item{aspect-ratio:1;background:#e0e0e0;display:flex;align-items:center;justify-content:center;font-size:30px;cursor:pointer;transition:all 0.3s}
+        .gallery-modern .item:hover{transform:scale(1.05);background:#C0C0C0}
+        .gallery-modern .item:first-child{grid-column:span 2;grid-row:span 2;background:#C0C0C0}
+        
+        .rsvp-modern{background:#fff;padding:60px;border-radius:20px;box-shadow:0 10px 50px rgba(0,0,0,0.05);margin-bottom:100px}
+        .rsvp-modern .form-row{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-bottom:25px}
+        .rsvp-modern label{display:block;font-size:12px;text-transform:uppercase;letter-spacing:1px;color:#999;margin-bottom:8px}
+        .rsvp-modern input,.rsvp-modern select,.rsvp-modern textarea{width:100%;padding:15px;border:1px solid #e0e0e0;font-family:'Montserrat',sans-serif;font-size:14px;transition:border 0.3s}
+        .rsvp-modern input:focus,.rsvp-modern select:focus,.rsvp-modern textarea:focus{outline:none;border-color:#C0C0C0}
+        .rsvp-modern textarea{resize:vertical;min-height:100px}
+        .rsvp-modern button{width:100%;padding:20px;background:#333;color:#fff;border:none;font-size:14px;text-transform:uppercase;letter-spacing:2px;cursor:pointer;transition:background 0.3s}
+        .rsvp-modern button:hover{background:#C0C0C0}
+        
+        .countdown-modern{display:flex;justify-content:center;gap:30px;margin-bottom:100px}
+        .countdown-modern .item{text-align:center;padding:40px;background:#fff;border-radius:10px;box-shadow:0 5px 20px rgba(0,0,0,0.05);min-width:100px}
+        .countdown-modern .num{font-family:'Cinzel',serif;font-size:48px;color:#333;display:block}
+        .countdown-modern .label{font-size:12px;text-transform:uppercase;letter-spacing:2px;color:#999;margin-top:10px}
+        
+        .footer-modern{background:#333;color:#fff;text-align:center;padding:80px 20px}
+        .footer-modern .thanks{font-size:18px;margin-bottom:30px;font-weight:300}
+        .footer-modern .sig{font-family:'Cinzel',serif;font-size:48px;margin-bottom:40px;color:#C0C0C0}
+        .footer-modern .share{display:flex;justify-content:center;gap:15px}
+        .footer-modern .share button{padding:15px 30px;border:none;border-radius:50px;font-size:14px;cursor:pointer;transition:transform 0.3s}
+        .footer-modern .share button:hover{transform:translateY(-3px)}
+        .footer-modern .btn-zalo{background:#0068FF;color:#fff}
+        .footer-modern .btn-fb{background:#1877F2;color:#fff}
+        .footer-modern .btn-copy{background:#C0C0C0;color:#333}
+        
+        .music-fab{position:fixed;bottom:30px;right:30px;width:50px;height:50px;border-radius:50%;background:#333;border:none;cursor:pointer;z-index:1000;box-shadow:0 5px 20px rgba(0,0,0,0.2)}
+        .music-fab i{color:#fff;font-size:20px}
+        
+        /* Confetti Canvas */
+        #confetti-canvas{
+            position:fixed;
+            top:0;
+            left:0;
+            width:100%;
+            height:100%;
+            pointer-events:none;
+            z-index:10000;
+        }
+        
+        @media(max-width:768px){
+            .initials{font-size:60px}
+            .couple-modern{flex-direction:column}
+            .timeline::before{left:20px}
+            .timeline-item,.timeline-item:nth-child(even){justify-content:flex-start;padding-left:50px;padding-right:0}
+            .timeline-dot{left:20px}
+            .gallery-modern{grid-template-columns:repeat(2,1fr)}
+            .gallery-modern .item:first-child{grid-column:span 2;grid-row:span 1}
+            .rsvp-modern .form-row{grid-template-columns:1fr}
+            .countdown-modern{flex-wrap:wrap}
+        }
+    </style>
+</head>
+<body>
+    <!-- Welcome Screen - Luxury Wooden Door with Glass -->
+    <div class="welcome-screen" id="welcomeScreen">
+        <div class="door-frame"></div>
+        <div class="door-header">
+        </div>
+        <div class="door-container">
+            <div class="door-wing door-wing-left" id="doorLeft">
+                <div class="glass-panel">
+                    <!-- Decorative ironwork SVG -->
+                    <svg class="ironwork" viewBox="0 0 200 400" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Main scrollwork pattern -->
+                        <path d="M100 20 Q120 60 100 100 Q80 60 100 20" fill="none" stroke="#4a3728" stroke-width="3" opacity="0.7"/>
+                        <path d="M100 100 Q130 150 100 200 Q70 150 100 100" fill="none" stroke="#4a3728" stroke-width="3" opacity="0.7"/>
+                        <path d="M100 200 Q120 250 100 300 Q80 250 100 200" fill="none" stroke="#4a3728" stroke-width="3" opacity="0.7"/>
+                        <path d="M100 300 Q130 350 100 380 Q70 350 100 300" fill="none" stroke="#4a3728" stroke-width="3" opacity="0.7"/>
+                        
+                        <!-- Side scrolls left -->
+                        <path d="M60 80 Q40 100 60 120 Q80 100 60 80" fill="none" stroke="#4a3728" stroke-width="2.5" opacity="0.6"/>
+                        <path d="M60 180 Q35 200 60 220 Q85 200 60 180" fill="none" stroke="#4a3728" stroke-width="2.5" opacity="0.6"/>
+                        <path d="M60 280 Q40 300 60 320 Q80 300 60 280" fill="none" stroke="#4a3728" stroke-width="2.5" opacity="0.6"/>
+                        
+                        <!-- Side scrolls right -->
+                        <path d="M140 80 Q160 100 140 120 Q120 100 140 80" fill="none" stroke="#4a3728" stroke-width="2.5" opacity="0.6"/>
+                        <path d="M140 180 Q165 200 140 220 Q115 200 140 180" fill="none" stroke="#4a3728" stroke-width="2.5" opacity="0.6"/>
+                        <path d="M140 280 Q160 300 140 320 Q120 300 140 280" fill="none" stroke="#4a3728" stroke-width="2.5" opacity="0.6"/>
+                        
+                        <!-- Center circles -->
+                        <circle cx="100" cy="50" r="8" fill="none" stroke="#4a3728" stroke-width="2" opacity="0.7"/>
+                        <circle cx="100" cy="150" r="10" fill="none" stroke="#4a3728" stroke-width="2" opacity="0.7"/>
+                        <circle cx="100" cy="250" r="10" fill="none" stroke="#4a3728" stroke-width="2" opacity="0.7"/>
+                        <circle cx="100" cy="350" r="8" fill="none" stroke="#4a3728" stroke-width="2" opacity="0.7"/>
+                        
+                        <!-- Decorative flourishes -->
+                        <path d="M100 20 L100 380" fill="none" stroke="#4a3728" stroke-width="1.5" opacity="0.4"/>
+                        <path d="M50 50 Q100 80 150 50" fill="none" stroke="#4a3728" stroke-width="1.5" opacity="0.4"/>
+                        <path d="M50 350 Q100 320 150 350" fill="none" stroke="#4a3728" stroke-width="1.5" opacity="0.4"/>
+                    </svg>
+                </div>
+                <div class="lower-panel"></div>
+                <div class="door-handle"></div>
+            </div>
+            <div class="door-wing door-wing-right" id="doorRight">
+                <div class="glass-panel">
+                    <!-- Decorative ironwork SVG (mirrored) -->
+                    <svg class="ironwork" viewBox="0 0 200 400" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Main scrollwork pattern -->
+                        <path d="M100 20 Q120 60 100 100 Q80 60 100 20" fill="none" stroke="#4a3728" stroke-width="3" opacity="0.7"/>
+                        <path d="M100 100 Q130 150 100 200 Q70 150 100 100" fill="none" stroke="#4a3728" stroke-width="3" opacity="0.7"/>
+                        <path d="M100 200 Q120 250 100 300 Q80 250 100 200" fill="none" stroke="#4a3728" stroke-width="3" opacity="0.7"/>
+                        <path d="M100 300 Q130 350 100 380 Q70 350 100 300" fill="none" stroke="#4a3728" stroke-width="3" opacity="0.7"/>
+                        
+                        <!-- Side scrolls left -->
+                        <path d="M60 80 Q40 100 60 120 Q80 100 60 80" fill="none" stroke="#4a3728" stroke-width="2.5" opacity="0.6"/>
+                        <path d="M60 180 Q35 200 60 220 Q85 200 60 180" fill="none" stroke="#4a3728" stroke-width="2.5" opacity="0.6"/>
+                        <path d="M60 280 Q40 300 60 320 Q80 300 60 280" fill="none" stroke="#4a3728" stroke-width="2.5" opacity="0.6"/>
+                        
+                        <!-- Side scrolls right -->
+                        <path d="M140 80 Q160 100 140 120 Q120 100 140 80" fill="none" stroke="#4a3728" stroke-width="2.5" opacity="0.6"/>
+                        <path d="M140 180 Q165 200 140 220 Q115 200 140 180" fill="none" stroke="#4a3728" stroke-width="2.5" opacity="0.6"/>
+                        <path d="M140 280 Q160 300 140 320 Q120 300 140 280" fill="none" stroke="#4a3728" stroke-width="2.5" opacity="0.6"/>
+                        
+                        <!-- Center circles -->
+                        <circle cx="100" cy="50" r="8" fill="none" stroke="#4a3728" stroke-width="2" opacity="0.7"/>
+                        <circle cx="100" cy="150" r="10" fill="none" stroke="#4a3728" stroke-width="2" opacity="0.7"/>
+                        <circle cx="100" cy="250" r="10" fill="none" stroke="#4a3728" stroke-width="2" opacity="0.7"/>
+                        <circle cx="100" cy="350" r="8" fill="none" stroke="#4a3728" stroke-width="2" opacity="0.7"/>
+                        
+                        <!-- Decorative flourishes -->
+                        <path d="M100 20 L100 380" fill="none" stroke="#4a3728" stroke-width="1.5" opacity="0.4"/>
+                        <path d="M50 50 Q100 80 150 50" fill="none" stroke="#4a3728" stroke-width="1.5" opacity="0.4"/>
+                        <path d="M50 350 Q100 320 150 350" fill="none" stroke="#4a3728" stroke-width="1.5" opacity="0.4"/>
+                    </svg>
+                </div>
+                <div class="lower-panel"></div>
+                <div class="door-handle"></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Petals Container -->
+    <div class="petals-container" id="petalsContainer"></div>
+    
+    <!-- Confetti Canvas -->
+    <canvas id="confetti-canvas"></canvas>
+    
+    <section class="hero">
+        <div class="hero-content">
+            <div class="initials">C & D</div>
+            <p class="hero-title">Wedding Invitation</p>
+            <p class="hero-date">20 . 02 . 2026</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <h2 class="section-head">The Happy Couple</h2>
+        <div class="couple-modern">
+            <div class="couple-item">
+                <div class="couple-img placeholder">🤵</div>
+                <h3 class="couple-name">LÊ MINH C</h3>
+                <p class="couple-role">The Groom</p>
+                <div class="couple-parents">Son of Mr. Lê Văn X<br>And Mrs. Phạm Thị Y</div>
+            </div>
+            <div class="couple-divider">✕</div>
+            <div class="couple-item">
+                <div class="couple-img placeholder">👰</div>
+                <h3 class="couple-name">PHẠM THỊ D</h3>
+                <p class="couple-role">The Bride</p>
+                <div class="couple-parents">Daughter of Mr. Phạm Văn A<br>And Mrs. Đỗ Thị B</div>
+            </div>
+        </div>
+
+        <h2 class="section-head">Wedding Timeline</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-icon">🎊</div>
+                    <h4 class="timeline-title">Engagement Ceremony</h4>
+                    <p class="timeline-time">08:00 - 10:00</p>
+                    <p class="timeline-date">Saturday, 20.02.2026</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-icon">🥂</div>
+                    <h4 class="timeline-title">Wedding Ceremony</h4>
+                    <p class="timeline-time">10:30 - 14:00</p>
+                    <p class="timeline-date">Saturday, 20.02.2026</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-icon">📍</div>
+                    <h4 class="timeline-title">White Palace</h4>
+                    <p class="timeline-time">194 Hoàng Văn Thụ, Phú Nhuận</p>
+                    <p class="timeline-date">TP. Hồ Chí Minh</p>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-head">Our Moments</h2>
+        <div class="gallery-modern">
+            <div class="item">💕</div>
+            <div class="item">💑</div>
+            <div class="item">💍</div>
+            <div class="item">🌹</div>
+            <div class="item">💖</div>
+        </div>
+
+        <div class="rsvp-modern">
+            <h2 class="section-head">RSVP</h2>
+            <form id="rsvpForm">
+                <div class="form-row">
+                    <div>
+                        <label>Full Name</label>
+                        <input type="text" placeholder="Your name" required>
+                    </div>
+                    <div>
+                        <label>Phone Number</label>
+                        <input type="tel" placeholder="Your phone" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div>
+                        <label>Number of Guests</label>
+                        <select>
+                            <option>1 person</option>
+                            <option>2 persons</option>
+                            <option>3 persons</option>
+                            <option>4 persons</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Attendance</label>
+                        <select>
+                            <option value="yes">✓ Will attend</option>
+                            <option value="no">✗ Cannot attend</option>
+                        </select>
+                    </div>
+                </div>
+                <div style="margin-bottom:25px">
+                    <label>Your Wishes</label>
+                    <textarea placeholder="Write your wishes for the couple..."></textarea>
+                </div>
+                <button type="submit">Send RSVP</button>
+            </form>
+        </div>
+
+        <h2 class="section-head">Countdown</h2>
+        <div class="countdown-modern">
+            <div class="item"><span class="num" id="days">00</span><span class="label">Days</span></div>
+            <div class="item"><span class="num" id="hours">00</span><span class="label">Hours</span></div>
+            <div class="item"><span class="num" id="minutes">00</span><span class="label">Minutes</span></div>
+            <div class="item"><span class="num" id="seconds">00</span><span class="label">Seconds</span></div>
+        </div>
+    </div>
+
+    <footer class="footer-modern">
+        <p class="thanks">Thank you for your love and support</p>
+        <p class="sig">C & D</p>
+        <div class="share">
+            <button class="btn-zalo"><i class="fab fa-zalo"></i> Share</button>
+            <button class="btn-fb"><i class="fab fa-facebook"></i> Share</button>
+            <button class="btn-copy"><i class="fas fa-link"></i> Copy Link</button>
+        </div>
+    </footer>
+
+    <button class="music-fab" onclick="toggleMusic()"><i class="fas fa-music"></i></button>
+    <audio id="weddingMusic" loop><source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg"></audio>
+
+    <script>
+        // ============ WELCOME SCREEN OPENING ============
+        let welcomeOpened = false;
+        
+        // Auto open after 3 seconds
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                openWelcome();
+            }, 3000);
+        });
+        
+        function openWelcome() {
+            if (welcomeOpened) return;
+            welcomeOpened = true;
+            
+            const tl = gsap.timeline({
+                onComplete: () => {
+                    document.body.classList.add('welcome-opened');
+                    setTimeout(() => {
+                        document.getElementById('welcomeScreen').style.display = 'none';
+                        document.body.classList.add('show-content');
+                        document.getElementById('petalsContainer').classList.add('visible');
+                    }, 1000);
+                    fireConfetti();
+                    // Auto play music
+                    if (!playing) toggleMusic();
+                }
+            });
+            
+            // Open left door
+            tl.to('#doorLeft', {
+                rotateY: -105,
+                x: '-15%',
+                duration: 2.5,
+                ease: 'power2.inOut'
+            }, 'open')
+            
+            // Open right door
+            .to('#doorRight', {
+                rotateY: 105,
+                x: '15%',
+                duration: 2.5,
+                ease: 'power2.inOut'
+            }, 'open')
+            
+            // Fade out hint
+            .to('.click-hint', {
+                opacity: 0,
+                duration: 0.5
+            }, 'open+0.5');
+        }
+        
+        // Add click handler (optional - can still click to open)
+        document.getElementById('welcomeScreen').addEventListener('click', openWelcome);
+        
+        // ============ CREATE PETALS ============
+        function createPetals() {
+            const container = document.getElementById('petalsContainer');
+            const symbols = ['🌸', '💕', '✨'];
+            
+            for (let i = 0; i < 30; i++) {
+                const petal = document.createElement('div');
+                petal.className = 'petal';
+                petal.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                petal.style.left = Math.random() * 100 + '%';
+                petal.style.animationDelay = Math.random() * 15 + 's';
+                petal.style.fontSize = (14 + Math.random() * 10) + 'px';
+                container.appendChild(petal);
+            }
+        }
+        
+        // Initialize petals
+        createPetals();
+        
+        // ============ CONFETTI EFFECT ============
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        
+        const confettiParticles = [];
+        const colors = ['#C0C0C0', '#FFD700', '#FF69B4', '#FF6347', '#9370DB', '#ffffff'];
+        
+        function fireConfetti() {
+            for (let i = 0; i < 150; i++) {
+                confettiParticles.push({
+                    x: window.innerWidth / 2,
+                    y: window.innerHeight / 2,
+                    vx: (Math.random() - 0.5) * 20,
+                    vy: (Math.random() - 0.5) * 20 - 5,
+                    size: Math.random() * 8 + 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    rotation: Math.random() * 360,
+                    rotationSpeed: (Math.random() - 0.5) * 10,
+                    gravity: 0.3,
+                    drag: 0.96
+                });
+            }
+            animateConfetti();
+        }
+        
+        function animateConfetti() {
+            if (confettiParticles.length === 0) return;
+            
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            for (let i = confettiParticles.length - 1; i >= 0; i--) {
+                const p = confettiParticles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += p.gravity;
+                p.vx *= p.drag;
+                p.vy *= p.drag;
+                p.rotation += p.rotationSpeed;
+                
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.rotation * Math.PI / 180);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+                ctx.restore();
+                
+                if (p.y > canvas.height || p.x < 0 || p.x > canvas.width) {
+                    confettiParticles.splice(i, 1);
+                }
+            }
+            
+            requestAnimationFrame(animateConfetti);
+        }
+        
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+        
+        // ============ COUNTDOWN ============
+        const weddingDate = new Date('2026-02-20T10:30:00');
+        function updateCountdown() {
+            const now = new Date();
+            const diff = weddingDate - now;
+            if (diff <= 0) return;
+            document.getElementById('days').textContent = Math.floor(diff / (1000*60*60*24));
+            document.getElementById('hours').textContent = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+            document.getElementById('minutes').textContent = Math.floor((diff % (1000*60*60)) / (1000*60));
+            document.getElementById('seconds').textContent = Math.floor((diff % (1000*60)) / 1000);
+        }
+        setInterval(updateCountdown, 1000);
+        
+        let playing = false;
+        const audio = document.getElementById('weddingMusic');
+        function toggleMusic() { playing ? audio.pause() : audio.play(); playing = !playing; }
+        
+        document.getElementById('rsvpForm').addEventListener('submit', e => {
+            e.preventDefault();
+            alert('✓ RSVP sent for Lê Minh C & Phạm Thị D!');
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Slideshow Mẫu - Quang Trung Wedding</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="responsive.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 80px 0;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .samples-section {
+            padding: 60px 0;
+            background: #f8f9fa;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            text-align: center;
+            margin-bottom: 50px;
+            color: #333;
+        }
+
+        .samples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .sample-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .sample-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+        }
+
+        .sample-thumbnail {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sample-thumbnail i {
+            font-size: 60px;
+            color: white;
+            opacity: 0.8;
+        }
+
+        .sample-thumbnail .play-btn {
+            position: absolute;
+            width: 70px;
+            height: 70px;
+            background: rgba(255,255,255,0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .sample-thumbnail:hover .play-btn {
+            transform: scale(1.1);
+            background: white;
+        }
+
+        .sample-thumbnail .play-btn i {
+            font-size: 24px;
+            color: #667eea;
+            margin-left: 4px;
+        }
+
+        .sample-info {
+            padding: 25px;
+        }
+
+        .sample-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .sample-info p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .sample-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .tag {
+            padding: 5px 12px;
+            background: #f0f0f0;
+            border-radius: 15px;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .sample-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-sample {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-view {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .btn-view:hover {
+            background: #e0e0e0;
+        }
+
+        .btn-create {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-create:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        .admin-only {
+            display: none;
+        }
+
+        .admin-panel {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 40px auto;
+            max-width: 600px;
+            color: white;
+        }
+
+        .admin-panel h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .admin-panel p {
+            opacity: 0.9;
+            margin-bottom: 25px;
+        }
+
+        .admin-panel .btn-create {
+            display: inline-flex;
+            padding: 15px 40px;
+            font-size: 16px;
+            background: white;
+            color: #667eea;
+        }
+
+        .admin-panel .btn-create:hover {
+            transform: translateY(-3px);
+        }
+
+        .logout-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 10px 20px;
+            background: rgba(255,255,255,0.9);
+            color: #667eea;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            z-index: 1000;
+            display: none;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 28px;
+            color: #999;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #333;
+        }
+
+        .modal h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .modal-body {
+            text-align: center;
+        }
+
+        .modal-body i {
+            font-size: 60px;
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+
+        .modal-body p {
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .modal-actions .btn-sample {
+            min-width: 150px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" style="background: linear-gradient(135deg, #8B1538 0%, #6B0F2A 100%); padding: 25px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+        <div class="container" style="text-align: center;">
+            <div class="logo" style="display: flex; align-items: center; justify-content: center; gap: 15px; margin-bottom: 20px;">
+                <div class="logo-icon" style="width: 60px; height: 60px; background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #8B1538; font-weight: bold; font-size: 28px; border: 3px solid rgba(255,255,255,0.3);">QT</div>
+                <div class="logo-text" style="text-align: left;">
+                    <h1 style="color: white; font-size: 26px; margin: 0; font-family: 'Playfair Display', serif;">THIỆP CƯỚI QUANG TRUNG</h1>
+                    <p style="color: rgba(255,255,255,0.8); font-size: 15px; margin: 5px 0 0 0;">50 Mẫu Thiệp Cưới Thịnh Hành 2026</p>
+                </div>
+            </div>
+            <a href="index.html" class="btn-home" style="background: rgba(255,255,255,0.15); backdrop-filter: blur(10px); color: white; padding: 14px 32px; border-radius: 50px; text-decoration: none; font-weight: 500; font-size: 16px; display: inline-flex; align-items: center; gap: 10px; transition: all 0.3s ease; border: 2px solid rgba(255,255,255,0.2); box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
+                <i class="fas fa-arrow-left" style="font-size: 16px;"></i>
+                <span style="letter-spacing: 0.5px;">Về Trang Chủ</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>🎬 Video Slideshow Mẫu</h1>
+            <p>Khám phá bộ sưu tập video cưới đẹp nhất được tạo từ ảnh của bạn</p>
+        </div>
+    </section>
+
+    <!-- Admin Panel (only visible after login) -->
+    <button class="logout-btn" id="logoutBtn" onclick="logout()">
+        <i class="fas fa-sign-out-alt"></i> Đăng xuất
+    </button>
+
+    <div class="admin-panel admin-only" id="adminPanel">
+        <h2>🎨 Bạn là Admin?</h2>
+        <p>Tạo video slideshow chuyên nghiệp ngay bây giờ!</p>
+        <button class="btn-create" onclick="goToCreateVideo()">
+            <i class="fas fa-plus"></i> Tạo Video Mới
+        </button>
+    </div>
+
+    <!-- Samples Section -->
+    <section class="samples-section">
+        <div class="container">
+            <h2 class="section-title">📹 Mẫu Video Nổi Bật</h2>
+            
+            <div class="samples-grid">
+                <!-- Sample 1: Romantic -->
+                <div class="sample-card" onclick="showSampleDetail('romantic')">
+                    <div class="sample-thumbnail" style="background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);">
+                        <i class="fas fa-heart"></i>
+                        <div class="play-btn">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="sample-info">
+                        <h3>💕 Romantic Love</h3>
+                        <p>Phong cách lãng mạn với tông màu hồng pastel, hiệu ứng mờ ảo và nhạc nền ngọt ngào.</p>
+                        <div class="sample-tags">
+                            <span class="tag">Lãng mạn</span>
+                            <span class="tag">Hồng pastel</span>
+                            <span class="tag">Nhẹ nhàng</span>
+                        </div>
+                        <div class="sample-actions">
+                            <button class="btn-sample btn-view" onclick="event.stopPropagation(); showSampleDetail('romantic')">
+                                <i class="fas fa-eye"></i> Xem Demo
+                            </button>
+                            <button class="btn-sample btn-create admin-only create-btn" onclick="event.stopPropagation(); goToCreateVideo('romantic')">
+                                <i class="fas fa-magic"></i> Tạo
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sample 2: Modern -->
+                <div class="sample-card" onclick="showSampleDetail('modern')">
+                    <div class="sample-thumbnail" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        <i class="fas fa-star"></i>
+                        <div class="play-btn">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="sample-info">
+                        <h3>✨ Modern Elegance</h3>
+                        <p>Thiết kế hiện đại với transitions mượt mà, hiệu ứng zoom và typography tinh tế.</p>
+                        <div class="sample-tags">
+                            <span class="tag">Hiện đại</span>
+                            <span class="tag">Tinh tế</span>
+                            <span class="tag">Sang trọng</span>
+                        </div>
+                        <div class="sample-actions">
+                            <button class="btn-sample btn-view" onclick="event.stopPropagation(); showSampleDetail('modern')">
+                                <i class="fas fa-eye"></i> Xem Demo
+                            </button>
+                            <button class="btn-sample btn-create admin-only create-btn" onclick="event.stopPropagation(); goToCreateVideo('modern')">
+                                <i class="fas fa-magic"></i> Tạo
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sample 3: Classic -->
+                <div class="sample-card" onclick="showSampleDetail('classic')">
+                    <div class="sample-thumbnail" style="background: linear-gradient(135deg, #d4a574 0%, #9c7c5c 100%);">
+                        <i class="fas fa-crown"></i>
+                        <div class="play-btn">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="sample-info">
+                        <h3>🏛️ Classic Vintage</h3>
+                        <p>Phong cách cổ điển với màu sepia ấm áp, font chữ truyền thống và hiệu ứng film cũ.</p>
+                        <div class="sample-tags">
+                            <span class="tag">Cổ điển</span>
+                            <span class="tag">Vintage</span>
+                            <span class="tag">Ấm áp</span>
+                        </div>
+                        <div class="sample-actions">
+                            <button class="btn-sample btn-view" onclick="event.stopPropagation(); showSampleDetail('classic')">
+                                <i class="fas fa-eye"></i> Xem Demo
+                            </button>
+                            <button class="btn-sample btn-create admin-only create-btn" onclick="event.stopPropagation(); goToCreateVideo('classic')">
+                                <i class="fas fa-magic"></i> Tạo
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sample 4: Beach -->
+                <div class="sample-card" onclick="showSampleDetail('beach')">
+                    <div class="sample-thumbnail" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                        <i class="fas fa-umbrella-beach"></i>
+                        <div class="play-btn">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="sample-info">
+                        <h3>🏖️ Beach Wedding</h3>
+                        <p>Không khí biển xanh cát trắng với màu xanh dương tươi mát và hiệu ứng sóng nhẹ.</p>
+                        <div class="sample-tags">
+                            <span class="tag">Biển</span>
+                            <span class="tag">Tươi mát</span>
+                            <span class="tag">Tự nhiên</span>
+                        </div>
+                        <div class="sample-actions">
+                            <button class="btn-sample btn-view" onclick="event.stopPropagation(); showSampleDetail('beach')">
+                                <i class="fas fa-eye"></i> Xem Demo
+                            </button>
+                            <button class="btn-sample btn-create admin-only create-btn" onclick="event.stopPropagation(); goToCreateVideo('beach')">
+                                <i class="fas fa-magic"></i> Tạo
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sample 5: Garden -->
+                <div class="sample-card" onclick="showSampleDetail('garden')">
+                    <div class="sample-thumbnail" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);">
+                        <i class="fas fa-flower"></i>
+                        <div class="play-btn">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="sample-info">
+                        <h3>🌸 Garden Dream</h3>
+                        <p>Khung cảnh vườn hoa mộng mơ với màu xanh lá tươi và hiệu ứng cánh hoa rơi.</p>
+                        <div class="sample-tags">
+                            <span class="tag">Vườn hoa</span>
+                            <span class="tag">Mộng mơ</span>
+                            <span class="tag">Tươi sáng</span>
+                        </div>
+                        <div class="sample-actions">
+                            <button class="btn-sample btn-view" onclick="event.stopPropagation(); showSampleDetail('garden')">
+                                <i class="fas fa-eye"></i> Xem Demo
+                            </button>
+                            <button class="btn-sample btn-create admin-only create-btn" onclick="event.stopPropagation(); goToCreateVideo('garden')">
+                                <i class="fas fa-magic"></i> Tạo
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sample 6: Luxury -->
+                <div class="sample-card" onclick="showSampleDetail('luxury')">
+                    <div class="sample-thumbnail" style="background: linear-gradient(135deg, #f7971e 0%, #ffd200 100%);">
+                        <i class="fas fa-gem"></i>
+                        <div class="play-btn">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="sample-info">
+                        <h3>👑 Luxury Gold</h3>
+                        <p>Phong cách sang trọng với màu vàng kim lấp lánh, hiệu ứng ánh sáng và transitions cao cấp.</p>
+                        <div class="sample-tags">
+                            <span class="tag">Sang trọng</span>
+                            <span class="tag">Vàng kim</span>
+                            <span class="tag">Cao cấp</span>
+                        </div>
+                        <div class="sample-actions">
+                            <button class="btn-sample btn-view" onclick="event.stopPropagation(); showSampleDetail('luxury')">
+                                <i class="fas fa-eye"></i> Xem Demo
+                            </button>
+                            <button class="btn-sample btn-create admin-only create-btn" onclick="event.stopPropagation(); goToCreateVideo('luxury')">
+                                <i class="fas fa-magic"></i> Tạo
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sample Detail Modal -->
+    <div class="modal" id="sampleModal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle">💕 Romantic Love</h2>
+            <div class="modal-body">
+                <i class="fas fa-video" id="modalIcon" style="font-size: 80px; margin-bottom: 20px;"></i>
+                <p id="modalDesc">Video demo sẽ được hiển thị ở đây.</p>
+                <div class="modal-actions">
+                    <button class="btn-sample btn-view" onclick="closeModal()">
+                        <i class="fas fa-times"></i> Đóng
+                    </button>
+                    <button class="btn-sample btn-create admin-only" onclick="goToCreateVideo()">
+                        <i class="fas fa-magic"></i> Tạo Video Này
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <div class="logo-icon">QT</div>
+                    <h3>QUANG TRUNG WEDDING</h3>
+                </div>
+                <div class="footer-info">
+                    <p><i class="fas fa-phone"></i> Hotline: 090x.xxx.xxx</p>
+                    <p><i class="fas fa-envelope"></i> Email: contact@thiepcuoi.online</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Địa chỉ: TP. Hồ Chí Minh</p>
+                </div>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Quang Trung Online Wedding Invitation. All rights reserved.</p>
+                <p style="margin-top: 10px; font-size: 12px;">
+                    <a href="admin/login.html" style="color: rgba(255,255,255,0.5); text-decoration: none;">
+                        🔐 Admin
+                    </a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="admin/auth.js"></script>
+    <script>
+        // Prevent caching - always load fresh version
+        if (window.history && window.history.replaceState) {
+            window.history.replaceState({}, document.title, window.location.href);
+        }
+        
+        // Check authentication on page load
+        window.addEventListener('DOMContentLoaded', function() {
+            const session = localStorage.getItem('wedding_admin_session');
+            const adminPanel = document.getElementById('adminPanel');
+            const logoutBtn = document.getElementById('logoutBtn');
+            const adminOnlyBtns = document.querySelectorAll('.admin-only');
+
+            if (session) {
+                try {
+                    const sessionData = JSON.parse(session);
+                    if (sessionData.loggedIn === true) {
+                        // Show admin elements
+                        adminPanel.style.display = 'block';
+                        logoutBtn.style.display = 'block';
+                        adminOnlyBtns.forEach(btn => btn.style.display = 'flex');
+                    }
+                } catch (e) {
+                    console.error('Invalid session');
+                }
+            }
+            // No login popup - customers can view samples freely
+        });
+
+        function showSampleDetail(style) {
+            const modal = document.getElementById('sampleModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalDesc = document.getElementById('modalDesc');
+            
+            const samples = {
+                'romantic': {
+                    title: '💕 Romantic Love',
+                    desc: 'Video lãng mạn với tông màu hồng pastel, hiệu ứng mờ ảo và nhạc nền ngọt ngào. Thời lượng: 30 giây.'
+                },
+                'modern': {
+                    title: '✨ Modern Elegance',
+                    desc: 'Video hiện đại với transitions mượt mà, hiệu ứng zoom và typography tinh tế. Thời lượng: 45 giây.'
+                },
+                'classic': {
+                    title: '🏛️ Classic Vintage',
+                    desc: 'Video cổ điển với màu sepia ấm áp, font chữ truyền thống và hiệu ứng film cũ. Thời lượng: 60 giây.'
+                },
+                'beach': {
+                    title: '🏖️ Beach Wedding',
+                    desc: 'Video không khí biển với màu xanh dương tươi mát và hiệu ứng sóng nhẹ. Thời lượng: 40 giây.'
+                },
+                'garden': {
+                    title: '🌸 Garden Dream',
+                    desc: 'Video vườn hoa mộng mơ với màu xanh lá tươi và hiệu ứng cánh hoa rơi. Thời lượng: 50 giây.'
+                },
+                'luxury': {
+                    title: '👑 Luxury Gold',
+                    desc: 'Video sang trọng với màu vàng kim lấp lánh, hiệu ứng ánh sáng cao cấp. Thời lượng: 60 giây.'
+                }
+            };
+
+            if (samples[style]) {
+                modalTitle.textContent = samples[style].title;
+                modalDesc.textContent = samples[style].desc;
+            }
+
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('sampleModal').classList.remove('active');
+        }
+
+        function goToCreateVideo(style = '') {
+            // Redirect to admin slideshow creator
+            window.location.href = 'admin/slideshow.html' + (style ? '?style=' + style : '');
+        }
+
+        function logout() {
+            localStorage.removeItem('wedding_admin_session');
+            window.location.reload();
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('sampleModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>

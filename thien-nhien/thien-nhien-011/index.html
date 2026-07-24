@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thiệp Cưới - Võ Văn G & Bùi Thị H</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Quicksand',sans-serif;background:linear-gradient(180deg,#E0F7FA 0%,#B2EBF2 100%);min-height:100vh}
+        .beach-header{background:linear-gradient(135deg,#0077BE,#00BFFF);padding:100px 20px;text-align:center;position:relative;overflow:hidden}
+        .beach-header::before{content:'🌊';position:absolute;top:10%;left:5%;font-size:100px;opacity:0.3;animation:wave 3s infinite}
+        @keyframes wave{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
+        .wave-icon{font-size:60px;margin-bottom:20px}
+        .beach-title{font-family:'Pacifico',cursive;font-size:56px;color:#fff;margin-bottom:10px}
+        .beach-couple{font-size:36px;color:#fff;margin:20px 0}
+        .beach-date{background:#fff;color:#0077BE;padding:15px 40px;border-radius:30px;display:inline-block;font-weight:600;font-size:18px}
+        .container{max-width:800px;margin:0 auto;padding:60px 20px}
+        .section{font-size:32px;text-align:center;color:#0077BE;margin-bottom:40px}
+        .couple-beach{display:flex;align-items:center;justify-content:center;gap:40px;margin-bottom:40px;flex-wrap:wrap}
+        .person-beach{background:#fff;border-radius:25px;padding:30px;text-align:center;flex:1;min-width:250px;box-shadow:0 10px 30px rgba(0,119,190,0.2)}
+        .person-beach .emoji{font-size:70px;margin-bottom:15px}
+        .person-beach .name{font-size:26px;color:#0077BE;margin-bottom:10px}
+        .person-beach .role{background:#00BFFF;color:#fff;padding:8px 25px;border-radius:20px;display:inline-block;margin-bottom:15px}
+        .person-beach .parents{font-size:14px;color:#666;line-height:1.8}
+        .heart-beach{font-size:50px;color:#00BFFF}
+        .event-beach{background:linear-gradient(135deg,#0077BE,#00BFFF);color:#fff;border-radius:25px;padding:40px;text-align:center;margin-bottom:30px;box-shadow:0 10px 30px rgba(0,119,190,0.2)}
+        .event-beach .icon{font-size:50px;margin-bottom:20px}
+        .event-beach .title{font-size:26px;margin-bottom:15px}
+        .event-beach .info{margin:10px 0}
+        .btn-beach{display:inline-block;margin-top:20px;padding:12px 30px;background:#fff;color:#0077BE;border-radius:25px;text-decoration:none;font-weight:600}
+        .gallery-beach{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:40px}
+        .gallery-beach .item{aspect-ratio:1;background:linear-gradient(135deg,#0077BE,#00BFFF);border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:40px;cursor:pointer;transition:transform 0.3s}
+        .gallery-beach .item:hover{transform:scale(1.1)}
+        .gallery-beach .item:first-child{grid-row:span 2}
+        .form-beach{background:#fff;border-radius:25px;padding:40px;box-shadow:0 10px 30px rgba(0,119,190,0.2);margin-bottom:40px}
+        .form-group{margin-bottom:20px}
+        .form-group label{display:block;color:#0077BE;font-weight:600;margin-bottom:8px}
+        .form-group input,.form-group select,.form-group textarea{width:100%;padding:15px;border:2px solid #00BFFF;border-radius:15px;font-size:14px}
+        .form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:#0077BE}
+        .btn-submit-beach{width:100%;padding:18px;background:linear-gradient(135deg,#0077BE,#00BFFF);color:#fff;border:none;border-radius:25px;font-size:16px;font-weight:600;cursor:pointer}
+        .countdown-beach{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:40px}
+        .countdown-beach .item{background:#fff;border-radius:20px;padding:20px;text-align:center;box-shadow:0 5px 20px rgba(0,119,190,0.2)}
+        .countdown-beach .num{font-size:32px;font-weight:700;color:#0077BE;display:block}
+        .countdown-beach .label{font-size:12px;color:#888}
+        .footer-beach{background:linear-gradient(135deg,#0077BE,#00BFFF);color:#fff;text-align:center;padding:60px 20px}
+        .footer-beach .heart{font-size:50px;margin-bottom:20px}
+        .footer-beach .thanks{font-size:18px;margin-bottom:20px}
+        .footer-beach .sig{font-size:42px;margin-bottom:30px}
+        .share{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+        .share button{padding:12px 25px;border:none;border-radius:20px;font-size:14px;cursor:pointer}
+        .btn-zalo{background:#0068FF;color:#fff}
+        .btn-fb{background:#1877F2;color:#fff}
+        .btn-copy{background:#fff;color:#0077BE}
+        .music-btn{position:fixed;bottom:30px;right:30px;width:55px;height:55px;border-radius:50%;background:linear-gradient(135deg,#0077BE,#00BFFF);border:none;cursor:pointer;z-index:1000;box-shadow:0 5px 20px rgba(0,119,190,0.4)}
+        .music-btn i{color:#fff;font-size:22px}
+        @media(max-width:768px){.couple-beach{flex-direction:column}.gallery-beach{grid-template-columns:repeat(2,1fr)}.gallery-beach .item:first-child{grid-row:span 1}.countdown-beach{grid-template-columns:repeat(2,1fr)}}
+    </style>
+</head>
+<body>
+    <header class="beach-header">
+        <div class="wave-icon">🌊</div>
+        <h1 class="beach-title">Beach Wedding</h1>
+        <p class="beach-couple">Võ Văn G & Bùi Thị H</p>
+        <p class="beach-date">25.04.2026</p>
+    </header>
+    <div class="container">
+        <h2 class="section">Cô Dâu & Chú Rể</h2>
+        <div class="couple-beach">
+            <div class="person-beach">
+                <div class="emoji">🤵</div>
+                <h3 class="name">VÕ VĂN G</h3>
+                <span class="role">Chú Rể</span>
+                <p class="parents">Con ông: Võ Văn R<br>Và bà: Bùi Thị S</p>
+            </div>
+            <div class="heart-beach">💙</div>
+            <div class="person-beach">
+                <div class="emoji">👰</div>
+                <h3 class="name">BÙI THỊ H</h3>
+                <span class="role">Cô Dâu</span>
+                <p class="parents">Con ông: Bùi Văn T<br>Và bà: Nguyễn Thị U</p>
+            </div>
+        </div>
+        <h2 class="section">Thông Tin Tiệc Cưới</h2>
+        <div class="event-beach">
+            <div class="icon">🏖️</div>
+            <h3 class="title">Lễ Cưới Bãi Biển</h3>
+            <p class="info">⏰ 10:30 - 14:00</p>
+            <p class="info">📅 25.04.2026</p>
+            <p class="info">📍 Resort Biển Xanh</p>
+            <a href="#" class="btn-beach">📍 Chỉ Đường</a>
+        </div>
+        <h2 class="section">Khoảnh Khắc</h2>
+        <div class="gallery-beach">
+            <div class="item">💕</div>
+            <div class="item">💑</div>
+            <div class="item">💍</div>
+            <div class="item">🌹</div>
+            <div class="item">💖</div>
+        </div>
+        <h2 class="section">Xác Nhận Tham Dự</h2>
+        <form class="form-beach" id="rsvpForm">
+            <div class="form-group"><label>Họ và tên</label><input type="text" placeholder="Nhập họ tên" required></div>
+            <div class="form-group"><label>Số điện thoại</label><input type="tel" placeholder="Nhập số điện thoại" required></div>
+            <div class="form-group"><label>Số người</label><select><option>1 người</option><option>2 người</option><option>3 người</option><option>4 người</option></select></div>
+            <div class="form-group"><label>Lời chúc</label><textarea rows="3" placeholder="Viết lời chúc..."></textarea></div>
+            <button type="submit" class="btn-submit-beach">💌 Gửi Xác Nhận</button>
+        </form>
+        <h2 class="section">Đếm Ngược</h2>
+        <div class="countdown-beach">
+            <div class="item"><span class="num" id="days">00</span><span class="label">Ngày</span></div>
+            <div class="item"><span class="num" id="hours">00</span><span class="label">Giờ</span></div>
+            <div class="item"><span class="num" id="minutes">00</span><span class="label">Phút</span></div>
+            <div class="item"><span class="num" id="seconds">00</span><span class="label">Giây</span></div>
+        </div>
+    </div>
+    <footer class="footer-beach">
+        <div class="heart">💙</div>
+        <p class="thanks">Trân trọng cảm ơn và kính mời!</p>
+        <p class="sig">G & H</p>
+        <div class="share">
+            <button class="btn-zalo" onclick="shareToZalo()"><i class="fab fa-zalo"></i> Chia Sẻ</button>
+            <button class="btn-fb" onclick="shareToFacebook()"><i class="fab fa-facebook"></i> Chia Sẻ</button>
+            <button class="btn-copy" onclick="copyLink()"><i class="fas fa-link"></i> Copy Link</button>
+        </div>
+    </footer>
+    <button class="music-btn" onclick="toggleMusic()"><i class="fas fa-music"></i></button>
+    <audio id="weddingMusic" loop><source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg"></audio>
+    <script>
+        const weddingDate = new Date('2026-04-25T10:30:00');
+        function updateCountdown() {
+            const now = new Date();
+            const diff = weddingDate - now;
+            if (diff <= 0) return;
+            document.getElementById('days').textContent = Math.floor(diff / (1000*60*60*24));
+            document.getElementById('hours').textContent = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+            document.getElementById('minutes').textContent = Math.floor((diff % (1000*60*60)) / (1000*60));
+            document.getElementById('seconds').textContent = Math.floor((diff % (1000*60)) / 1000);
+        }
+        setInterval(updateCountdown, 1000);
+        let playing = false;
+        const audio = document.getElementById('weddingMusic');
+        function toggleMusic() { playing ? audio.pause() : audio.play(); playing = !playing; }
+        function shareToZalo() { window.open(`https://zalo.me/share?url=${encodeURIComponent(window.location.href)}`, '_blank'); }
+        function shareToFacebook() { window.open(`https://facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`, '_blank'); }
+        function copyLink() { navigator.clipboard.writeText(window.location.href).then(() => alert('✓ Đã copy link!')); }
+        document.getElementById('rsvpForm').addEventListener('submit', e => {
+            e.preventDefault();
+            alert('✓ Đã gửi xác nhận tham dự Võ Văn G & Bùi Thị H!');
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Template Editor - Admin</title>
+    <script src="auth.js"></script>
+    <script>
+        if (!Auth.isLoggedIn()) {
+            window.location.href = 'login.html';
+        }
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Roboto', sans-serif; background: #f5f5f5; min-height: 100vh; }
+        
+        .editor-container {
+            display: grid;
+            grid-template-columns: 450px 1fr;
+            gap: 20px;
+            padding: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .editor-panel {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            max-height: calc(100vh - 40px);
+            overflow-y: auto;
+        }
+        
+        .preview-panel {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        h1 { font-size: 24px; color: #333; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+        h2 { font-size: 16px; color: #667eea; margin: 20px 0 12px; padding-bottom: 8px; border-bottom: 2px solid #f0f0f0; }
+        
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; color: #555; font-weight: 500; font-size: 13px; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%; padding: 10px 12px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 14px;
+            transition: all 0.2s ease;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none; border-color: #667eea; box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        .form-group textarea { resize: vertical; min-height: 70px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        
+        .btn {
+            padding: 12px 20px; border: none; border-radius: 8px; font-size: 14px; font-weight: 600;
+            cursor: pointer; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px;
+        }
+        .btn-primary { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
+        .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+        .btn-secondary { background: #f0f0f0; color: #666; }
+        .btn-secondary:hover { background: #e0e0e0; }
+        .btn-success { background: #22c55e; color: white; }
+        .btn-success:hover { background: #16a34a; }
+        
+        .button-group { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+        
+        /* Phone Preview */
+        .phone-mockup {
+            width: 320px; height: 640px; border: 12px solid #333; border-radius: 30px;
+            overflow: hidden; position: relative; background: #fff;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        .phone-screen { width: 100%; height: 100%; position: relative; overflow: hidden; }
+        
+        .template-preview {
+            width: 100%; height: 100%; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; padding: 20px; text-align: center;
+        }
+        
+        .preview-couple { font-size: 24px; margin: 15px 0; font-family: 'Great Vibes', cursive; }
+        .preview-date { font-size: 16px; margin: 10px 0; padding: 8px 16px; border: 1px solid currentColor; border-radius: 4px; }
+        .preview-venue { font-size: 13px; margin-top: 15px; color: inherit; opacity: 0.8; }
+        .preview-parents { font-size: 12px; margin-top: 20px; opacity: 0.7; }
+        
+        .photo-preview {
+            width: 120px; height: 120px; border-radius: 50%; object-fit: cover;
+            margin: 10px 0; border: 3px solid rgba(255,255,255,0.5);
+        }
+        
+        .template-selector {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 15px;
+        }
+        .template-option {
+            padding: 8px; border: 2px solid #e0e0e0; border-radius: 8px; cursor: pointer;
+            text-align: center; transition: all 0.2s ease; font-size: 11px;
+        }
+        .template-option:hover { border-color: #667eea; }
+        .template-option.active { border-color: #667eea; background: rgba(102, 126, 234, 0.1); }
+        .template-option span { font-size: 20px; display: block; margin-bottom: 3px; }
+        
+        .toast {
+            position: fixed; bottom: 20px; right: 20px; background: #333; color: white;
+            padding: 15px 25px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            z-index: 9999; animation: slideIn 0.3s ease;
+        }
+        @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+        
+        .back-link {
+            display: inline-flex; align-items: center; gap: 8px; color: #667eea;
+            text-decoration: none; margin-bottom: 15px; font-size: 14px;
+        }
+        .back-link:hover { text-decoration: underline; }
+        
+        .section-note { font-size: 11px; color: #888; font-style: italic; margin-top: 3px; }
+    </style>
+</head>
+<body>
+    <div class="editor-container">
+        <!-- Editor Panel -->
+        <div class="editor-panel">
+            <a href="../index.html" class="back-link">← Quay lại Trang Chủ</a>
+            <h1>✏️ Template Editor</h1>
+            <p style="font-size: 13px; color: #666; margin-bottom: 15px;">
+                Dựa trên cấu trúc <code>template-data.js</code>
+            </p>
+
+            <!-- Template Selector -->
+            <h2>1. Chọn Theme</h2>
+            <div class="template-selector" id="templateSelector">
+                <div class="template-option active" data-theme="traditional-red" onclick="selectTheme('traditional-red')">
+                    <span>🔴</span>Traditional Red
+                </div>
+                <div class="template-option" data-theme="modern-white" onclick="selectTheme('modern-white')">
+                    <span>⚪</span>Modern White
+                </div>
+                <div class="template-option" data-theme="romantic-pink" onclick="selectTheme('romantic-pink')">
+                    <span>💕</span>Romantic Pink
+                </div>
+                <div class="template-option" data-theme="beach-blue" onclick="selectTheme('beach-blue')">
+                    <span>🌊</span>Beach Blue
+                </div>
+                <div class="template-option" data-theme="luxury-gold" onclick="selectTheme('luxury-gold')">
+                    <span>👑</span>Luxury Gold
+                </div>
+                <div class="template-option" data-theme="vintage-brown" onclick="selectTheme('vintage-brown')">
+                    <span>📷</span>Vintage
+                </div>
+                <div class="template-option" data-theme="rustic-green" onclick="selectTheme('rustic-green')">
+                    <span>🌿</span>Rustic Green
+                </div>
+                <div class="template-option" data-theme="minimalist" onclick="selectTheme('minimalist')">
+                    <span>⚫</span>Minimalist
+                </div>
+                <div class="template-option" data-theme="bohemian" onclick="selectTheme('bohemian')">
+                    <span>🌸</span>Bohemian
+                </div>
+            </div>
+
+            <!-- Basic Info -->
+            <h2>2. Thông Tin Cô Dâu Chú Rể</h2>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Tên Chú Rể (groom)</label>
+                    <input type="text" id="groom" placeholder="Lê Minh C" value="Lê Minh C" oninput="updatePreview()">
+                </div>
+                <div class="form-group">
+                    <label>Tên Cô Dâu (bride)</label>
+                    <input type="text" id="bride" placeholder="Phạm Thị D" value="Phạm Thị D" oninput="updatePreview()">
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Ngày Cưới (date)</label>
+                    <input type="text" id="date" placeholder="20.02.2026" value="20.02.2026" oninput="updatePreview()">
+                </div>
+                <div class="form-group">
+                    <label>Địa Điểm (venue)</label>
+                    <input type="text" id="venue" placeholder="Nhà Hàng White Palace" value="Nhà Hàng White Palace" oninput="updatePreview()">
+                </div>
+            </div>
+
+            <!-- Parents Info -->
+            <h2>3. Thông Tin Phụ Huynh</h2>
+            <div class="form-group">
+                <label>Cha Mẹ Chú Rể (groomParents)</label>
+                <div class="form-row">
+                    <input type="text" id="groomFather" placeholder="Cha" value="Lê Văn X" oninput="updatePreview()">
+                    <input type="text" id="groomMother" placeholder="Mẹ" value="Phạm Thị Y" oninput="updatePreview()">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Cha Mẹ Cô Dâu (brideParents)</label>
+                <div class="form-row">
+                    <input type="text" id="brideFather" placeholder="Cha" value="Phạm Văn A" oninput="updatePreview()">
+                    <input type="text" id="brideMother" placeholder="Mẹ" value="Đỗ Thị B" oninput="updatePreview()">
+                </div>
+            </div>
+
+            <!-- Message -->
+            <h2>4. Lời Chúc / Thông Điệp</h2>
+            <div class="form-group">
+                <label>Lời chúc (message)</label>
+                <textarea id="message" placeholder="Trân trọng kính mời..." oninput="updatePreview()">Trân trọng kính mời quý khách đến tham dự lễ cưới của chúng tôi</textarea>
+            </div>
+
+            <!-- Colors -->
+            <h2>5. Màu Sắc Theme</h2>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Màu nền chính</label>
+                    <input type="color" id="bgColor" value="#FFD700" oninput="updatePreview()">
+                </div>
+                <div class="form-group">
+                    <label>Màu chữ chính</label>
+                    <input type="color" id="textColor" value="#8B1538" oninput="updatePreview()">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Màu accent</label>
+                    <input type="color" id="accentColor" value="#C0C0C0" oninput="updatePreview()">
+                </div>
+                <div class="form-group">
+                    <label>Màu nền phụ</label>
+                    <input type="color" id="bgSecondary" value="#FFF8F0" oninput="updatePreview()">
+                </div>
+            </div>
+
+            <!-- Fonts -->
+            <h2>6. Font Chữ</h2>
+            <div class="form-group">
+                <label>Font tên cô dâu chú rể</label>
+                <select id="nameFont" onchange="updatePreview()">
+                    <option value="'Great Vibes', cursive">Great Vibes (Cổ điển)</option>
+                    <option value="'Cinzel', serif">Cinzel (Sang trọng)</option>
+                    <option value="'Montserrat', sans-serif">Montserrat (Hiện đại)</option>
+                    <option value="'Dancing Script', cursive">Dancing Script</option>
+                    <option value="'Playfair Display', serif">Playfair Display</option>
+                </select>
+            </div>
+
+            <!-- Photo -->
+            <h2>7. Ảnh Cưới</h2>
+            <div class="form-group">
+                <label>Upload ảnh đại diện</label>
+                <input type="file" id="photoInput" accept="image/*" onchange="loadPhoto(event)">
+                <p class="section-note">Ảnh sẽ hiển thị ở phần preview</p>
+            </div>
+
+            <!-- Actions -->
+            <div class="button-group">
+                <button class="btn btn-success" onclick="saveTemplate()">
+                    💾 Lưu Local
+                </button>
+                <button class="btn btn-primary" onclick="saveToFile()">
+                    💾 Lưu vào File
+                </button>
+                <button class="btn btn-secondary" onclick="exportTemplate()">
+                    📤 Export JSON
+                </button>
+                <button class="btn btn-secondary" onclick="resetForm()">
+                    🔄 Reset
+                </button>
+            </div>
+        </div>
+
+        <!-- Preview Panel -->
+        <div class="preview-panel">
+            <h2>📱 Preview</h2>
+            <div class="phone-mockup">
+                <div class="phone-screen">
+                    <div class="template-preview" id="templatePreview" style="background: #FFD700; color: #8B1538;">
+                        <div style="font-size: 12px; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 10px;">THIỆP MỜI</div>
+                        <img id="previewPhoto" class="photo-preview" src="" style="display: none;">
+                        <div class="preview-couple" id="previewCouple" style="font-family: 'Great Vibes', cursive;">
+                            Lê Minh C & Phạm Thị D
+                        </div>
+                        <div class="preview-date" id="previewDate">20.02.2026</div>
+                        <div class="preview-venue" id="previewVenue">📍 Nhà Hàng White Palace</div>
+                        <div class="preview-parents" id="previewParents">
+                            Con trai ông Lê Văn X - bà Phạm Thị Y<br>
+                            &<br>
+                            Con gái ông Phạm Văn A - bà Đỗ Thị B
+                        </div>
+                        <div style="margin-top: 15px; font-size: 12px; font-style: italic;" id="previewMessage">
+                            Trân trọng kính mời quý khách đến tham dự lễ cưới của chúng tôi
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentTheme = 'traditional-red';
+        let uploadedPhoto = null;
+
+        // Theme configurations - based on template-data.js themes
+        const themes = {
+            'traditional-red': { bg: '#FFD700', text: '#8B1538', accent: '#C0C0C0', bgSec: '#FFF8F0' },
+            'modern-white': { bg: '#FFFFFF', text: '#333333', accent: '#C0C0C0', bgSec: '#F5F5F5' },
+            'romantic-pink': { bg: '#FFB6C1', text: '#C71585', accent: '#FF69B4', bgSec: '#FFF0F5' },
+            'beach-blue': { bg: '#87CEEB', text: '#1E3A5F', accent: '#4682B4', bgSec: '#F0F8FF' },
+            'luxury-gold': { bg: '#1a1a1a', text: '#FFD700', accent: '#D4AF37', bgSec: '#2a2a2a' },
+            'vintage-brown': { bg: '#D4A574', text: '#5C4033', accent: '#8B7355', bgSec: '#F5E6D3' },
+            'rustic-green': { bg: '#8FBC8F', text: '#2F4F2F', accent: '#556B2F', bgSec: '#F0FFF0' },
+            'minimalist': { bg: '#FFFFFF', text: '#000000', accent: '#808080', bgSec: '#FAFAFA' },
+            'bohemian': { bg: '#DEB887', text: '#8B4513', accent: '#D2691E', bgSec: '#FFF8DC' }
+        };
+
+        function selectTheme(theme) {
+            currentTheme = theme;
+            document.querySelectorAll('.template-option').forEach(el => el.classList.remove('active'));
+            document.querySelector(`[data-theme="${theme}"]`).classList.add('active');
+
+            const config = themes[theme];
+            document.getElementById('bgColor').value = config.bg;
+            document.getElementById('textColor').value = config.text;
+            document.getElementById('accentColor').value = config.accent;
+            document.getElementById('bgSecondary').value = config.bgSec;
+            updatePreview();
+        }
+
+        function updatePreview() {
+            const groom = document.getElementById('groom').value;
+            const bride = document.getElementById('bride').value;
+            const date = document.getElementById('date').value;
+            const venue = document.getElementById('venue').value;
+            const message = document.getElementById('message').value;
+            const bgColor = document.getElementById('bgColor').value;
+            const textColor = document.getElementById('textColor').value;
+            const nameFont = document.getElementById('nameFont').value;
+            
+            const groomFather = document.getElementById('groomFather').value;
+            const groomMother = document.getElementById('groomMother').value;
+            const brideFather = document.getElementById('brideFather').value;
+            const brideMother = document.getElementById('brideMother').value;
+
+            const preview = document.getElementById('templatePreview');
+            preview.style.background = bgColor;
+            preview.style.color = textColor;
+
+            document.getElementById('previewCouple').textContent = `${groom} & ${bride}`;
+            document.getElementById('previewCouple').style.fontFamily = nameFont;
+
+            document.getElementById('previewDate').textContent = date;
+            document.getElementById('previewVenue').textContent = '📍 ' + venue;
+            
+            document.getElementById('previewParents').innerHTML = `
+                Con trai ông ${groomFather} - bà ${groomMother}<br>
+                &<br>
+                Con gái ông ${brideFather} - bà ${brideMother}
+            `;
+
+            document.getElementById('previewMessage').textContent = message;
+
+            if (uploadedPhoto) {
+                const photo = document.getElementById('previewPhoto');
+                photo.src = uploadedPhoto;
+                photo.style.display = 'block';
+            }
+        }
+
+        function loadPhoto(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    uploadedPhoto = e.target.result;
+                    updatePreview();
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Generate new template key (e.g., "mau-051")
+        function generateTemplateKey() {
+            const groom = document.getElementById('groom').value.trim();
+            const bride = document.getElementById('bride').value.trim();
+            const groomShort = groom.split(' ').pop().toLowerCase().slice(0, 3);
+            const brideShort = bride.split(' ').pop().toLowerCase().slice(0, 3);
+            return groomShort + '-' + brideShort;
+        }
+
+        // Save to file using File System Access API
+        async function saveToFile() {
+            try {
+                // Check if File System Access API is supported
+                if (!window.showSaveFilePicker) {
+                    showToast('❌ Trình duyệt không hỗ trợ! Dùng Chrome/Edge.');
+                    return;
+                }
+
+                const templateKey = generateTemplateKey();
+                const newTemplate = {
+                    groom: document.getElementById('groom').value,
+                    bride: document.getElementById('bride').value,
+                    date: document.getElementById('date').value,
+                    venue: document.getElementById('venue').value,
+                    theme: currentTheme,
+                    groomParents: [
+                        document.getElementById('groomFather').value,
+                        document.getElementById('groomMother').value
+                    ],
+                    brideParents: [
+                        document.getElementById('brideFather').value,
+                        document.getElementById('brideMother').value
+                    ]
+                };
+
+                // Open file picker
+                const handle = await window.showSaveFilePicker({
+                    suggestedName: 'template-data.js',
+                    types: [{
+                        description: 'JavaScript File',
+                        accept: { 'text/javascript': ['.js'] }
+                    }]
+                });
+
+                // Read current file content or create new
+                let fileContent = `// Template Data for 50+ Wedding Invitations\n// Generated by Template Editor\n\nconst templateData = {\n`;
+                
+                // Try to read existing file first
+                try {
+                    const file = await handle.getFile();
+                    const text = await file.text();
+                    if (text.includes('const templateData = {')) {
+                        // Parse existing content
+                        fileContent = text;
+                    }
+                } catch (e) {
+                    // New file
+                }
+
+                // Add new template to the object
+                const templateStr = `  "${templateKey}": {\n    groom: "${newTemplate.groom}",\n    bride: "${newTemplate.bride}",\n    date: "${newTemplate.date}",\n    venue: "${newTemplate.venue}",\n    theme: "${newTemplate.theme}",\n    groomParents: ["${newTemplate.groomParents[0]}", "${newTemplate.groomParents[1]}"],\n    brideParents: ["${newTemplate.brideParents[0]}", "${newTemplate.brideParents[1]}"]\n  }\n`;
+
+                // Check if file already has content with closing brace
+                if (fileContent.trim().endsWith('};')) {
+                    // Remove closing brace, add new template, then add closing brace
+                    fileContent = fileContent.trim().slice(0, -2) + ',\n' + templateStr + '};\n';
+                } else if (fileContent.trim().endsWith('}')) {
+                    fileContent = fileContent.trim().slice(0, -1) + ',\n' + templateStr + '};\n';
+                } else {
+                    fileContent += templateStr + '};\n';
+                }
+
+                // Write to file
+                const writable = await handle.createWritable();
+                await writable.write(fileContent);
+                await writable.close();
+
+                showToast('✅ Đã lưu vào file!');
+            } catch (err) {
+                if (err.name !== 'AbortError') {
+                    console.error(err);
+                    showToast('❌ Lỗi: ' + err.message);
+                }
+            }
+        }
+
+        function saveTemplate() {
+            const templateData = {
+                id: 'mau-' + Date.now(),
+                groom: document.getElementById('groom').value,
+                bride: document.getElementById('bride').value,
+                date: document.getElementById('date').value,
+                venue: document.getElementById('venue').value,
+                theme: currentTheme,
+                groomParents: [
+                    document.getElementById('groomFather').value,
+                    document.getElementById('groomMother').value
+                ],
+                brideParents: [
+                    document.getElementById('brideFather').value,
+                    document.getElementById('brideMother').value
+                ],
+                message: document.getElementById('message').value,
+                bgColor: document.getElementById('bgColor').value,
+                textColor: document.getElementById('textColor').value,
+                accentColor: document.getElementById('accentColor').value,
+                bgSecondary: document.getElementById('bgSecondary').value,
+                nameFont: document.getElementById('nameFont').value,
+                photo: uploadedPhoto,
+                createdAt: new Date().toISOString()
+            };
+
+            let savedTemplates = JSON.parse(localStorage.getItem('wedding_templates') || '[]');
+            savedTemplates.push(templateData);
+            localStorage.setItem('wedding_templates', JSON.stringify(savedTemplates));
+
+            showToast('✅ Đã lưu template!');
+        }
+
+        function exportTemplate() {
+            const templateData = {
+                [document.getElementById('groom').value.replace(/\s+/g, '-').toLowerCase() + '-' + document.getElementById('bride').value.replace(/\s+/g, '-').toLowerCase().slice(0, 3)]: {
+                    groom: document.getElementById('groom').value,
+                    bride: document.getElementById('bride').value,
+                    date: document.getElementById('date').value,
+                    venue: document.getElementById('venue').value,
+                    theme: currentTheme,
+                    groomParents: [
+                        document.getElementById('groomFather').value,
+                        document.getElementById('groomMother').value
+                    ],
+                    brideParents: [
+                        document.getElementById('brideFather').value,
+                        document.getElementById('brideMother').value
+                    ]
+                }
+            };
+
+            const blob = new Blob([JSON.stringify(templateData, null, 2)], {type: 'application/json'});
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'template-data-export.json';
+            a.click();
+            URL.revokeObjectURL(url);
+
+            showToast('✅ Đã export JSON (compatible với template-data.js)!');
+        }
+
+        function resetForm() {
+            document.getElementById('groom').value = 'Lê Minh C';
+            document.getElementById('bride').value = 'Phạm Thị D';
+            document.getElementById('date').value = '20.02.2026';
+            document.getElementById('venue').value = 'Nhà Hàng White Palace';
+            document.getElementById('groomFather').value = 'Lê Văn X';
+            document.getElementById('groomMother').value = 'Phạm Thị Y';
+            document.getElementById('brideFather').value = 'Phạm Văn A';
+            document.getElementById('brideMother').value = 'Đỗ Thị B';
+            document.getElementById('message').value = 'Trân trọng kính mời quý khách đến tham dự lễ cưới của chúng tôi';
+            uploadedPhoto = null;
+            document.getElementById('photoInput').value = '';
+            selectTheme('traditional-red');
+            updatePreview();
+        }
+
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        // Initialize
+        selectTheme('traditional-red');
+    </script>
+</body>
+</html>

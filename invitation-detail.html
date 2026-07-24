@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thiệp Cưới - <span id="dynamicTitle">Cô Dâu & Chú Rể</span></title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="invitation-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Great+Vibes&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="invitation-body">
+    <!-- Music Button Fixed -->
+    <div class="music-fixed">
+        <button id="musicToggle" onclick="toggleMusic()">
+            <i class="fas fa-music"></i>
+        </button>
+    </div>
+
+    <!-- Header Invitation -->
+    <header class="invitation-header" id="invitationHeader">
+        <div class="header-overlay"></div>
+        <div class="header-content">
+            <div class="wedding-ring">
+                <i class="fas fa-rings-wedding"></i>
+                <span class="ring-decoration">💍</span>
+            </div>
+            <p class="invitation-text">THIỆP MỜI LỄ CƯỚI</p>
+            <h1 class="couple-names-preview">
+                <span class="groom-name" id="groomName">Nguyễn Văn A</span>
+                <span class="and-symbol">&</span>
+                <span class="bride-name" id="brideName">Trần Thị B</span>
+            </h1>
+            <p class="wedding-date-preview" id="weddingDate">15.01.2026</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="invitation-main">
+        <!-- Section 1: Welcome -->
+        <section class="section welcome-section">
+            <div class="container">
+                <div class="welcome-card">
+                    <div class="bismillah">
+                        <p>بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</p>
+                        <p class="vietnamese">Nhân danh Allah, Đấng Rất Mực Độ Lượng, Đấng Cực Mực Khoan Dung</p>
+                    </div>
+                    <div class="quran-verse">
+                        <p class="arabic">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَة</p>
+                        <p class="translation">"Và trong các dấu hiệu của Ngài là Ngài đã tạo ra cho các ngươi những người vợ từ bản thân các ngươi, để các ngươi tìm thấy sự bình yên nơi họ, và Ngài đặt giữa các ngươi tình yêu thương và lòng thương xót."</p>
+                        <p class="reference">(Surah Ar-Rum 30:21)</p>
+                    </div>
+                    <div class="welcome-text">
+                        <p>Với tất cả tình yêu thương và trân trọng,</p>
+                        <p>Chúng tôi xin kính mời quý khách tham dự lễ cưới của:</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Couple Info -->
+        <section class="section couple-section">
+            <div class="container">
+                <div class="couple-card">
+                    <div class="groom-info">
+                        <div class="avatar-placeholder groom">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h2 class="person-name" id="groomFullName">NGUYỄN VĂN A</h2>
+                        <p class="person-role">Chú Rể</p>
+                        <div class="parents-info">
+                            <p>Con ông: <strong>Nguyễn Văn C</strong></p>
+                            <p>Và bà: <strong>Lê Thị D</strong></p>
+                        </div>
+                    </div>
+                    <div class="heart-divider">
+                        <span class="heart">❤️</span>
+                    </div>
+                    <div class="bride-info">
+                        <div class="avatar-placeholder bride">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h2 class="person-name" id="brideFullName">TRẦN THỊ B</h2>
+                        <p class="person-role">Cô Dâu</p>
+                        <div class="parents-info">
+                            <p>Con ông: <strong>Trần Văn E</strong></p>
+                            <p>Và bà: <strong>Phạm Thị F</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Event Details -->
+        <section class="section event-section">
+            <div class="container">
+                <h2 class="section-heading">THỜI GIAN & ĐỊA ĐIỂM</h2>
+                <div class="event-cards">
+                    <div class="event-card">
+                        <div class="event-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3>LỄ ĐÍNH HÔN</h3>
+                        <p class="event-time"><i class="far fa-clock"></i> 08:00 - 10:00</p>
+                        <p class="event-date" id="engagementDate"><i class="far fa-calendar-alt"></i> Thứ Bảy, 15.01.2026</p>
+                    </div>
+                    <div class="event-card main">
+                        <div class="event-icon">
+                            <i class="fas fa-glass-cheers"></i>
+                        </div>
+                        <h3>LỄ CƯỚI CHÍNH</h3>
+                        <p class="event-time"><i class="far fa-clock"></i> 10:30 - 14:00</p>
+                        <p class="event-date" id="weddingDateDetail"><i class="far fa-calendar-alt"></i> Thứ Bảy, 15.01.2026</p>
+                        <div class="event-location">
+                            <p><i class="fas fa-map-marker-alt"></i> <span id="venueName">Trung Tâm Tiệc Cưới Kim Ngọc</span></p>
+                            <p>123 Đường ABC, Quận 1, TP. Hồ Chí Minh</p>
+                        </div>
+                        <a href="https://maps.google.com" target="_blank" class="btn-map">
+                            <i class="fas fa-map-marked-alt"></i> Chỉ Đường
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Photo Gallery -->
+        <section class="section gallery-section">
+            <div class="container">
+                <h2 class="section-heading">KỶ NIỆM ĐÁNG NHỚ</h2>
+                <div class="gallery-grid">
+                    <div class="gallery-item large">
+                        <div class="photo-placeholder" id="photo1">
+                            <i class="fas fa-heart"></i>
+                            <p>Ảnh 1</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <div class="photo-placeholder" id="photo2">
+                            <i class="fas fa-heart"></i>
+                            <p>Ảnh 2</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <div class="photo-placeholder" id="photo3">
+                            <i class="fas fa-heart"></i>
+                            <p>Ảnh 3</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <div class="photo-placeholder" id="photo4">
+                            <i class="fas fa-heart"></i>
+                            <p>Ảnh 4</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <div class="photo-placeholder" id="photo5">
+                            <i class="fas fa-heart"></i>
+                            <p>Ảnh 5</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: RSVP Form -->
+        <section class="section rsvp-section">
+            <div class="container">
+                <h2 class="section-heading">XÁC NHẬN THAM DỰ</h2>
+                <div class="rsvp-card">
+                    <form id="rsvpForm" class="rsvp-form">
+                        <div class="form-group">
+                            <label for="guestName"><i class="fas fa-user"></i> Họ và tên</label>
+                            <input type="text" id="guestName" placeholder="Nhập họ tên của bạn" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="guestPhone"><i class="fas fa-phone"></i> Số điện thoại</label>
+                            <input type="tel" id="guestPhone" placeholder="Nhập số điện thoại" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="guestCount"><i class="fas fa-users"></i> Số người tham dự</label>
+                            <select id="guestCount">
+                                <option value="1">1 người</option>
+                                <option value="2">2 người</option>
+                                <option value="3">3 người</option>
+                                <option value="4">4 người</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="attendance"><i class="fas fa-check-circle"></i> Tham dự</label>
+                            <select id="attendance">
+                                <option value="yes">✓ Sẽ tham dự</option>
+                                <option value="no">✗ Không thể tham dự</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message"><i class="fas fa-comment"></i> Lời chúc</label>
+                            <textarea id="message" rows="3" placeholder="Viết lời chúc cho cô dâu chú rể..."></textarea>
+                        </div>
+                        <button type="submit" class="btn-submit">
+                            <i class="fas fa-paper-plane"></i> Gửi Xác Nhận
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Gift/Wishing -->
+        <section class="section gift-section">
+            <div class="container">
+                <h2 class="section-heading">LỜI CHÚC & QUÀ TẶNG</h2>
+                <div class="gift-info">
+                    <div class="gift-card">
+                        <i class="fas fa-gift"></i>
+                        <h3>Quà Tặng</h3>
+                        <p>Nếu quý khách muốn gửi quà, vui lòng liên hệ:</p>
+                        <p><strong>Hotline:</strong> 090x.xxx.xxx</p>
+                    </div>
+                    <div class="gift-card">
+                        <i class="fas fa-envelope"></i>
+                        <h3>Phong Bì</h3>
+                        <p>Bạn có thể gửi phong bì qua:</p>
+                        <p><strong>Ngân hàng:</strong> Vietcombank</p>
+                        <p><strong>STK:</strong> 0123456789</p>
+                        <p><strong>Chủ TK:</strong> <span id="bankAccount">Nguyễn Văn A</span></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 7: Countdown -->
+        <section class="section countdown-section">
+            <div class="container">
+                <h2 class="section-heading">ĐẾM NGƯỢC NGÀY TRỌNG ĐẠI</h2>
+                <div class="countdown-timer">
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="days">00</span>
+                        <span class="countdown-label">Ngày</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="hours">00</span>
+                        <span class="countdown-label">Giờ</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="minutes">00</span>
+                        <span class="countdown-label">Phút</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="seconds">00</span>
+                        <span class="countdown-label">Giây</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="invitation-footer">
+        <div class="container">
+            <div class="footer-decoration">
+                <span class="heart">💕</span>
+            </div>
+            <p class="thank-you">Trân trọng cảm ơn và kính mời!</p>
+            <div class="couple-signature">
+                <p><strong id="footerCouple">A & B</strong></p>
+            </div>
+            <p class="created-by">Tạo bởi <strong>Kim Ngọc Wedding Invitation</strong></p>
+            <div class="share-buttons">
+                <button class="btn-share" onclick="shareToZalo()">
+                    <i class="fab fa-zalo"></i> Chia Sẻ
+                </button>
+                <button class="btn-share" onclick="shareToFacebook()">
+                    <i class="fab fa-facebook"></i> Chia Sẻ
+                </button>
+                <button class="btn-share" onclick="copyLink()">
+                    <i class="fas fa-link"></i> Copy Link
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Audio Element -->
+    <audio id="weddingMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="invitation-script.js"></script>
+</body>
+</html>

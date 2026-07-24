@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thiệp Cưới - Đặng Quốc T & Lý Hồng U</title>
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Sans+MS&family=Arial&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Comic Sans MS',cursive;background:linear-gradient(180deg,#FFB6C1,#98FB98);min-height:100vh}
+        .garden-header{background:linear-gradient(135deg,#FF69B4,#32CD32);padding:90px 20px;text-align:center;border-radius:0 0 50% 50%/30px}
+        .garden-flower{font-size:55px;margin-bottom:15px;animation:sway 2s infinite}
+        @keyframes sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+        .garden-title{font-size:50px;color:#fff;margin-bottom:10px;text-shadow:2px 2px 4px rgba(0,0,0,0.3)}
+        .garden-couple{font-size:34px;color:#FFF8DC;margin:20px 0}
+        .garden-date{background:#FFF8DC;color:#FF69B4;padding:12px 35px;border-radius:25px;display:inline-block;font-weight:600;border:3px solid #fff}
+        .container{max-width:780px;margin:0 auto;padding:50px 20px}
+        .section-title{font-size:32px;text-align:center;color:#FF69B4;margin-bottom:40px;text-shadow:1px 1px 2px rgba(0,0,0,0.1)}
+        .couple-garden{display:flex;align-items:center;justify-content:center;gap:35px;margin-bottom:40px;flex-wrap:wrap}
+        .person-garden{background:#fff;border-radius:30px;padding:28px;text-align:center;flex:1;min-width:230px;box-shadow:0 8px 25px rgba(255,105,180,0.3);border:3px solid #FFB6C1}
+        .person-garden .emoji{font-size:65px;margin-bottom:14px}
+        .person-garden .name{font-size:25px;color:#FF69B4;margin-bottom:10px}
+        .person-garden .role{background:linear-gradient(135deg,#FF69B4,#32CD32);color:#fff;padding:6px 20px;border-radius:20px;display:inline-block;margin-bottom:14px}
+        .person-garden .parents{font-size:13px;color:#666;line-height:1.8}
+        .heart-garden{font-size:48px;color:#FF69B4;animation:pulse 1.5s infinite}
+        @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+        .event-garden{background:linear-gradient(135deg,#FF69B4,#32CD32);color:#fff;border-radius:30px;padding:38px;text-align:center;margin-bottom:32px;box-shadow:0 10px 30px rgba(255,105,180,0.3)}
+        .event-garden .icon{font-size:48px;margin-bottom:16px}
+        .event-garden .title{font-size:26px;margin-bottom:14px}
+        .event-garden .info{margin:8px 0}
+        .btn-garden{display:inline-block;margin-top:18px;padding:12px 28px;background:#fff;color:#FF69B4;border-radius:25px;text-decoration:none;font-weight:600}
+        .gallery-garden{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:38px}
+        .gallery-garden .item{aspect-ratio:1;background:linear-gradient(135deg,#FF69B4,#32CD32);border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:36px;cursor:pointer;transition:transform 0.3s}
+        .gallery-garden .item:hover{transform:scale(1.1) rotate(5deg)}
+        .gallery-garden .item:first-child{grid-row:span 2}
+        .form-garden{background:#fff;border-radius:30px;padding:38px;box-shadow:0 10px 35px rgba(255,105,180,0.2);margin-bottom:38px;border:3px solid #FFB6C1}
+        .form-group{margin-bottom:18px}
+        .form-group label{display:block;color:#FF69B4;font-weight:600;margin-bottom:8px}
+        .form-group input,.form-group select,.form-group textarea{width:100%;padding:13px;border:2px solid #FFB6C1;border-radius:18px;font-size:13px}
+        .form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:#FF69B4}
+        .btn-submit-garden{width:100%;padding:16px;background:linear-gradient(135deg,#FF69B4,#32CD32);color:#fff;border:none;border-radius:25px;font-size:14px;font-weight:600;cursor:pointer}
+        .countdown-garden{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:38px}
+        .countdown-garden .item{background:#fff;border-radius:18px;padding:16px;text-align:center;box-shadow:0 5px 18px rgba(255,105,180,0.2)}
+        .countdown-garden .num{font-size:28px;font-weight:700;color:#FF69B4;display:block}
+        .countdown-garden .label{font-size:11px;color:#888}
+        .footer-garden{background:linear-gradient(135deg,#FF69B4,#32CD32);color:#fff;text-align:center;padding:50px 20px;border-radius:50% 50% 0 0/30px}
+        .footer-garden .heart{font-size:46px;margin-bottom:14px}
+        .footer-garden .thanks{font-size:16px;margin-bottom:14px}
+        .footer-garden .sig{font-size:38px;margin-bottom:25px}
+        .share{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+        .share button{padding:10px 22px;border:none;border-radius:20px;font-size:13px;cursor:pointer}
+        .btn-zalo{background:#0068FF;color:#fff}
+        .btn-fb{background:#1877F2;color:#fff}
+        .btn-copy{background:#fff;color:#FF69B4}
+        .music-btn{position:fixed;bottom:30px;right:30px;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#FF69B4,#32CD32);border:none;cursor:pointer;z-index:1000;box-shadow:0 5px 18px rgba(255,105,180,0.4)}
+        .music-btn i{color:#fff;font-size:20px}
+        @media(max-width:768px){.couple-garden{flex-direction:column}.gallery-garden{grid-template-columns:repeat(2,1fr)}.gallery-garden .item:first-child{grid-row:span 1}.countdown-garden{grid-template-columns:repeat(2,1fr)}}
+    </style>
+</head>
+<body>
+    <header class="garden-header">
+        <div class="garden-flower">🌸</div>
+        <h1 class="garden-title">Garden Wedding</h1>
+        <p class="garden-couple">Đặng Quốc T & Lý Hồng U</p>
+        <p class="garden-date">12.10.2026</p>
+    </header>
+    <div class="container">
+        <h2 class="section-title">Cô Dâu & Chú Rể</h2>
+        <div class="couple-garden">
+            <div class="person-garden">
+                <div class="emoji">🤵</div>
+                <h3 class="name">ĐẶNG QUỐC T</h3>
+                <span class="role">Chú Rể</span>
+                <p class="parents">Con ông: Đặng Quốc AP<br>Và bà: Lý Thị AQ</p>
+            </div>
+            <div class="heart-garden">💕</div>
+            <div class="person-garden">
+                <div class="emoji">👰</div>
+                <h3 class="name">LÝ HỒNG U</h3>
+                <span class="role">Cô Dâu</span>
+                <p class="parents">Con ông: Lý Văn AR<br>Và bà: Đặng Thị AS</p>
+            </div>
+        </div>
+        <h2 class="section-title">Thông Tin Tiệc Cưới</h2>
+        <div class="event-garden">
+            <div class="icon">🌻</div>
+            <h3 class="title">Vườn Hoa Thành Phố</h3>
+            <p class="info">⏰ 10:30 - 14:00</p>
+            <p class="info">📅 12.10.2026</p>
+            <p class="info">📍 Vườn Hoa Thành Phố</p>
+            <a href="#" class="btn-garden">📍 Chỉ Đường</a>
+        </div>
+        <h2 class="section-title">Khoảnh Khắc</h2>
+        <div class="gallery-garden">
+            <div class="item">💕</div>
+            <div class="item">💑</div>
+            <div class="item">💍</div>
+            <div class="item">🌹</div>
+            <div class="item">💖</div>
+        </div>
+        <h2 class="section-title">Xác Nhận Tham Dự</h2>
+        <form class="form-garden" id="rsvpForm">
+            <div class="form-group"><label>Họ và tên</label><input type="text" placeholder="Nhập họ tên" required></div>
+            <div class="form-group"><label>Số điện thoại</label><input type="tel" placeholder="Nhập số điện thoại" required></div>
+            <div class="form-group"><label>Số người</label><select><option>1 người</option><option>2 người</option><option>3 người</option><option>4 người</option></select></div>
+            <div class="form-group"><label>Lời chúc</label><textarea rows="3" placeholder="Viết lời chúc..."></textarea></div>
+            <button type="submit" class="btn-submit-garden">💌 Gửi Xác Nhận</button>
+        </form>
+        <h2 class="section-title">Đếm Ngược</h2>
+        <div class="countdown-garden">
+            <div class="item"><span class="num" id="days">00</span><span class="label">Ngày</span></div>
+            <div class="item"><span class="num" id="hours">00</span><span class="label">Giờ</span></div>
+            <div class="item"><span class="num" id="minutes">00</span><span class="label">Phút</span></div>
+            <div class="item"><span class="num" id="seconds">00</span><span class="label">Giây</span></div>
+        </div>
+    </div>
+    <footer class="footer-garden">
+        <div class="heart">🌻</div>
+        <p class="thanks">Trân trọng cảm ơn và kính mời!</p>
+        <p class="sig">T & U</p>
+        <div class="share">
+            <button class="btn-zalo" onclick="shareToZalo()"><i class="fab fa-zalo"></i> Chia Sẻ</button>
+            <button class="btn-fb" onclick="shareToFacebook()"><i class="fab fa-facebook"></i> Chia Sẻ</button>
+            <button class="btn-copy" onclick="copyLink()"><i class="fas fa-link"></i> Copy Link</button>
+        </div>
+    </footer>
+    <button class="music-btn" onclick="toggleMusic()"><i class="fas fa-music"></i></button>
+    <audio id="weddingMusic" loop><source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg"></audio>
+    <script>
+        const weddingDate = new Date('2026-10-12T10:30:00');
+        function updateCountdown() {
+            const now = new Date();
+            const diff = weddingDate - now;
+            if (diff <= 0) return;
+            document.getElementById('days').textContent = Math.floor(diff / (1000*60*60*24));
+            document.getElementById('hours').textContent = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+            document.getElementById('minutes').textContent = Math.floor((diff % (1000*60*60)) / (1000*60));
+            document.getElementById('seconds').textContent = Math.floor((diff % (1000*60)) / 1000);
+        }
+        setInterval(updateCountdown, 1000);
+        let playing = false;
+        const audio = document.getElementById('weddingMusic');
+        function toggleMusic() { playing ? audio.pause() : audio.play(); playing = !playing; }
+        function shareToZalo() { window.open(`https://zalo.me/share?url=${encodeURIComponent(window.location.href)}`, '_blank'); }
+        function shareToFacebook() { window.open(`https://facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`, '_blank'); }
+        function copyLink() { navigator.clipboard.writeText(window.location.href).then(() => alert('✓ Đã copy link!')); }
+        document.getElementById('rsvpForm').addEventListener('submit', e => {
+            e.preventDefault();
+            alert('✓ Đã gửi xác nhận tham dự Đặng Quốc T & Lý Hồng U!');
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>

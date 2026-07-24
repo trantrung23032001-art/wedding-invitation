@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thiệp Cưới - Hoàng Văn AX & Đặng Thị AY</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Quicksand', sans-serif; background: linear-gradient(180deg, #FFB347, #FFCC33); min-height: 100vh; color: #5D4037; }
+        .retro-header { background: linear-gradient(135deg, #FF6B6B, #FFD93D); padding: 90px 20px; text-align: center; border-radius: 0 0 50% 50%/10%; }
+        .retro-disco { font-size: 55px; margin-bottom: 18px; animation: spin 4s linear infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .retro-title { font-size: 50px; color: #fff; margin-bottom: 12px; text-shadow: 3px 3px 0 #FF6B6B; }
+        .retro-couple { font-size: 36px; color: #FFF8E7; margin: 22px 0; }
+        .retro-date { background: #fff; color: #FF6B6B; padding: 14px 40px; border-radius: 25px; display: inline-block; font-weight: 700; font-size: 18px; border: 3px dashed #FFD93D; }
+        .container { max-width: 800px; margin: 0 auto; padding: 55px 20px; }
+        .section-title { font-size: 34px; text-align: center; color: #FF6B6B; margin-bottom: 42px; }
+        .couple-retro { display: flex; align-items: center; justify-content: center; gap: 40px; margin-bottom: 42px; flex-wrap: wrap; }
+        .person-retro { background: #fff; border-radius: 20px; padding: 30px; text-align: center; flex: 1; min-width: 240px; box-shadow: 5px 5px 0 #FFD93D; border: 3px solid #FF6B6B; }
+        .person-retro .emoji { font-size: 65px; margin-bottom: 15px; }
+        .person-retro .name { font-size: 24px; color: #FF6B6B; margin-bottom: 10px; }
+        .person-retro .role { background: linear-gradient(135deg, #FF6B6B, #FFD93D); color: #fff; padding: 6px 20px; border-radius: 15px; display: inline-block; margin-bottom: 15px; }
+        .person-retro .parents { font-size: 12px; color: #666; line-height: 1.8; }
+        .heart-retro { font-size: 48px; color: #FFD93D; }
+        .event-retro { background: linear-gradient(135deg, #FF6B6B, #FFD93D); color: #fff; border-radius: 20px; padding: 38px; text-align: center; margin-bottom: 33px; border: 3px solid #fff; }
+        .event-retro .icon { font-size: 50px; margin-bottom: 16px; }
+        .event-retro .title { font-size: 26px; margin-bottom: 14px; }
+        .event-retro .info { margin: 8px 0; }
+        .btn-retro { display: inline-block; margin-top: 18px; padding: 12px 28px; background: #fff; color: #FF6B6B; border-radius: 22px; text-decoration: none; font-weight: 700; border: 2px solid #FF6B6B; }
+        .gallery-retro { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 38px; }
+        .gallery-retro .item { aspect-ratio: 1; background: #fff; border: 2px solid #FF6B6B; border-radius: 15px; display: flex; align-items: center; justify-content: center; font-size: 36px; }
+        .gallery-retro .item:first-child { grid-row: span 2; }
+        .form-retro { background: #fff; border: 3px solid #FF6B6B; border-radius: 20px; padding: 38px; margin-bottom: 38px; }
+        .form-group { margin-bottom: 16px; }
+        .form-group label { display: block; color: #FF6B6B; font-weight: 600; margin-bottom: 8px; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px; border: 2px solid #FFD93D; border-radius: 12px; font-size: 13px; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: #FF6B6B; }
+        .btn-submit-retro { width: 100%; padding: 15px; background: linear-gradient(135deg, #FF6B6B, #FFD93D); color: #fff; border: none; border-radius: 18px; font-size: 14px; font-weight: 700; cursor: pointer; }
+        .countdown-retro { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 38px; }
+        .countdown-retro .item { background: #fff; border: 2px solid #FF6B6B; border-radius: 15px; padding: 15px; text-align: center; }
+        .countdown-retro .num { font-size: 28px; font-weight: 700; color: #FF6B6B; display: block; }
+        .countdown-retro .label { font-size: 10px; color: #666; }
+        .footer-retro { background: linear-gradient(135deg, #FF6B6B, #FFD93D); color: #fff; text-align: center; padding: 48px 20px; border-radius: 50% 50% 0 0/20% 20% 0 0; }
+        .footer-retro .heart { font-size: 46px; margin-bottom: 14px; }
+        .footer-retro .thanks { font-size: 15px; margin-bottom: 14px; }
+        .footer-retro .sig { font-size: 38px; margin-bottom: 24px; }
+        .share { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+        .share button { padding: 10px 22px; border: 2px solid #fff; border-radius: 18px; font-size: 12px; cursor: pointer; background: #fff; color: #FF6B6B; }
+        .btn-zalo { background: #0068FF; color: #fff; border: none; }
+        .btn-fb { background: #1877F2; color: #fff; border: none; }
+        .btn-copy { background: #fff; color: #FF6B6B; }
+        .music-btn { position: fixed; bottom: 30px; right: 30px; width: 52px; height: 52px; border-radius: 50%; background: linear-gradient(135deg, #FF6B6B, #FFD93D); border: none; cursor: pointer; z-index: 1000; }
+        .music-btn i { color: #fff; font-size: 20px; }
+        @media (max-width: 768px) { .couple-retro { flex-direction: column; } .gallery-retro { grid-template-columns: repeat(2, 1fr); } .gallery-retro .item:first-child { grid-row: span 1; } .countdown-retro { grid-template-columns: repeat(2, 1fr); } }
+    </style>
+</head>
+<body>
+    <header class="retro-header">
+        <div class="retro-disco">💿</div>
+        <h1 class="retro-title">Retro Disco</h1>
+        <p class="retro-couple">Hoàng Văn AX & Đặng Thị AY</p>
+        <p class="retro-date">28.02.2029</p>
+    </header>
+    <div class="container">
+        <h2 class="section-title">Cô Dâu & Chú Rể</h2>
+        <div class="couple-retro">
+            <div class="person-retro">
+                <div class="emoji">🤵</div>
+                <h3 class="name">HOÀNG VĂN AX</h3>
+                <span class="role">Chú Rể</span>
+                <p class="parents">Con ông: Hoàng Văn CX<br>Và bà: Đặng Thị CY</p>
+            </div>
+            <div class="heart-retro">🧡</div>
+            <div class="person-retro">
+                <div class="emoji">👰</div>
+                <h3 class="name">ĐẶNG THỊ AY</h3>
+                <span class="role">Cô Dâu</span>
+                <p class="parents">Con ông: Đặng Văn CZ<br>Và bà: Hoàng Thị DA</p>
+            </div>
+        </div>
+        <h2 class="section-title">Thông Tin Tiệc Cưới</h2>
+        <div class="event-retro">
+            <div class="icon">🎉</div>
+            <h3 class="title">Sàn Nhảy Disco</h3>
+            <p class="info">⏰ 10:30 - 14:00</p>
+            <p class="info">📅 28.02.2029</p>
+            <p class="info">📍 Club Disco</p>
+            <a href="#" class="btn-retro">📍 Chỉ Đường</a>
+        </div>
+        <h2 class="section-title">Khoảnh Khắc</h2>
+        <div class="gallery-retro">
+            <div class="item">💕</div>
+            <div class="item">💑</div>
+            <div class="item">💍</div>
+            <div class="item">🌹</div>
+            <div class="item">💖</div>
+        </div>
+        <h2 class="section-title">Xác Nhận Tham Dự</h2>
+        <form class="form-retro" id="rsvpForm">
+            <div class="form-group"><label>Họ và tên</label><input type="text" placeholder="Nhập họ tên" required></div>
+            <div class="form-group"><label>Số điện thoại</label><input type="tel" placeholder="Nhập số điện thoại" required></div>
+            <div class="form-group"><label>Số người</label><select><option>1 người</option><option>2 người</option><option>3 người</option><option>4 người</option></select></div>
+            <div class="form-group"><label>Lời chúc</label><textarea rows="3" placeholder="Viết lời chúc..."></textarea></div>
+            <button type="submit" class="btn-submit-retro">💌 Gửi Xác Nhận</button>
+        </form>
+        <h2 class="section-title">Đếm Ngược</h2>
+        <div class="countdown-retro">
+            <div class="item"><span class="num" id="days">00</span><span class="label">Ngày</span></div>
+            <div class="item"><span class="num" id="hours">00</span><span class="label">Giờ</span></div>
+            <div class="item"><span class="num" id="minutes">00</span><span class="label">Phút</span></div>
+            <div class="item"><span class="num" id="seconds">00</span><span class="label">Giây</span></div>
+        </div>
+    </div>
+    <footer class="footer-retro">
+        <div class="heart">🎵</div>
+        <p class="thanks">Trân trọng cảm ơn và kính mời!</p>
+        <p class="sig">AX & AY</p>
+        <div class="share">
+            <button class="btn-zalo" onclick="shareToZalo()"><i class="fab fa-zalo"></i> Chia Sẻ</button>
+            <button class="btn-fb" onclick="shareToFacebook()"><i class="fab fa-facebook"></i> Chia Sẻ</button>
+            <button class="btn-copy" onclick="copyLink()"><i class="fas fa-link"></i> Copy Link</button>
+        </div>
+    </footer>
+    <button class="music-btn" onclick="toggleMusic()"><i class="fas fa-music"></i></button>
+    <audio id="weddingMusic" loop><source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg"></audio>
+    <script>
+        const weddingDate = new Date('2029-02-28T10:30:00');
+        function updateCountdown() {
+            const now = new Date();
+            const diff = weddingDate - now;
+            if (diff <= 0) return;
+            document.getElementById('days').textContent = Math.floor(diff / (1000*60*60*24));
+            document.getElementById('hours').textContent = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+            document.getElementById('minutes').textContent = Math.floor((diff % (1000*60*60)) / (1000*60));
+            document.getElementById('seconds').textContent = Math.floor((diff % (1000*60)) / 1000);
+        }
+        setInterval(updateCountdown, 1000);
+        let playing = false;
+        const audio = document.getElementById('weddingMusic');
+        function toggleMusic() { playing ? audio.pause() : audio.play(); playing = !playing; }
+        function shareToZalo() { window.open(`https://zalo.me/share?url=${encodeURIComponent(window.location.href)}`, '_blank'); }
+        function shareToFacebook() { window.open(`https://facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`, '_blank'); }
+        function copyLink() { navigator.clipboard.writeText(window.location.href).then(() => alert('✓ Đã copy link!')); }
+        document.getElementById('rsvpForm').addEventListener('submit', e => {
+            e.preventDefault();
+            alert('✓ Đã gửi xác nhận tham dự Hoàng Văn AX & Đặng Thị AY!');
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>

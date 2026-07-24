@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thiệp Cưới - Võ Đình R & Bùi Ngọc S</title>
+    <link href="https://fonts.googleapis.com/css2?family=Times+New+Roman&family=Georgia&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Times New Roman',serif;background:#0a0a0a;min-height:100vh;color:#FFD700}
+        .luxury-header{background:linear-gradient(135deg,#FFD700,#B8860B);padding:100px 20px;text-align:center;position:relative}
+        .luxury-header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#000,#FFD700,#000)}
+        .luxury-crown{font-size:60px;margin-bottom:20px}
+        .luxury-title{font-size:52px;color:#000;margin-bottom:10px;font-weight:bold}
+        .luxury-couple{font-size:36px;color:#000;margin:25px 0;font-style:italic}
+        .luxury-date{background:#000;color:#FFD700;padding:15px 45px;display:inline-block;font-weight:600;font-size:18px}
+        .container{max-width:800px;margin:0 auto;padding:60px 20px}
+        .section-title{font-size:36px;text-align:center;color:#FFD700;margin-bottom:50px;border-bottom:2px solid #FFD700;padding-bottom:15px}
+        .couple-luxury{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-bottom:50px}
+        .person-luxury{background:#1a1a1a;border:2px solid #FFD700;padding:35px;text-align:center;border-radius:10px}
+        .person-luxury .emoji{font-size:70px;margin-bottom:18px}
+        .person-luxury .name{font-size:28px;color:#FFD700;margin-bottom:12px}
+        .person-luxury .role{background:#FFD700;color:#000;padding:6px 25px;border-radius:20px;display:inline-block;margin-bottom:18px;font-weight:600}
+        .person-luxury .parents{font-size:14px;color:#aaa;line-height:2}
+        .heart-luxury{font-size:50px;color:#FFD700;align-self:center}
+        .event-luxury{background:linear-gradient(135deg,#FFD700,#B8860B);color:#000;border-radius:15px;padding:45px;text-align:center;margin-bottom:35px}
+        .event-luxury .icon{font-size:55px;margin-bottom:20px}
+        .event-luxury .title{font-size:30px;margin-bottom:18px}
+        .event-luxury .info{margin:10px 0;font-size:15px}
+        .btn-luxury{display:inline-block;margin-top:25px;padding:14px 35px;background:#000;color:#FFD700;border-radius:25px;text-decoration:none;font-weight:600}
+        .gallery-luxury{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:45px}
+        .gallery-luxury .item{aspect-ratio:1;background:linear-gradient(135deg,#FFD700,#B8860B);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:40px;border:2px solid #000}
+        .gallery-luxury .item:first-child{grid-row:span 2}
+        .form-luxury{background:#1a1a1a;border:2px solid #FFD700;border-radius:15px;padding:40px;margin-bottom:45px}
+        .form-group{margin-bottom:20px}
+        .form-group label{display:block;color:#FFD700;font-weight:600;margin-bottom:10px;font-size:14px}
+        .form-group input,.form-group select,.form-group textarea{width:100%;padding:14px;border:1px solid #FFD700;border-radius:10px;font-size:14px;background:#000;color:#FFD700}
+        .form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:#B8860B}
+        .btn-submit-luxury{width:100%;padding:17px;background:linear-gradient(135deg,#FFD700,#B8860B);color:#000;border:none;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer}
+        .countdown-luxury{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:45px}
+        .countdown-luxury .item{background:#1a1a1a;border:2px solid #FFD700;border-radius:10px;padding:20px;text-align:center}
+        .countdown-luxury .num{font-size:34px;font-weight:700;color:#FFD700;display:block}
+        .countdown-luxury .label{font-size:12px;color:#888}
+        .footer-luxury{background:linear-gradient(135deg,#FFD700,#B8860B);color:#000;text-align:center;padding:60px 20px}
+        .footer-luxury .heart{font-size:50px;margin-bottom:18px}
+        .footer-luxury .thanks{font-size:18px;margin-bottom:18px}
+        .footer-luxury .sig{font-size:44px;margin-bottom:30px}
+        .share{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+        .share button{padding:12px 28px;border:none;border-radius:25px;font-size:14px;cursor:pointer;font-weight:600}
+        .btn-zalo{background:#0068FF;color:#fff}
+        .btn-fb{background:#1877F2;color:#fff}
+        .btn-copy{background:#000;color:#FFD700}
+        .music-btn{position:fixed;bottom:30px;right:30px;width:55px;height:55px;border-radius:50%;background:linear-gradient(135deg,#FFD700,#B8860B);border:3px solid #000;cursor:pointer;z-index:1000}
+        .music-btn i{color:#000;font-size:22px}
+        @media(max-width:768px){.couple-luxury{grid-template-columns:1fr}.gallery-luxury{grid-template-columns:repeat(2,1fr)}.gallery-luxury .item:first-child{grid-row:span 1}.countdown-luxury{grid-template-columns:repeat(2,1fr)}}
+    </style>
+</head>
+<body>
+    <header class="luxury-header">
+        <div class="luxury-crown">👑</div>
+        <h1 class="luxury-title">Luxury Wedding</h1>
+        <p class="luxury-couple">Võ Đình R & Bùi Ngọc S</p>
+        <p class="luxury-date">30.09.2026</p>
+    </header>
+    <div class="container">
+        <h2 class="section-title">Cô Dâu & Chú Rể</h2>
+        <div class="couple-luxury">
+            <div class="person-luxury">
+                <div class="emoji">🤵</div>
+                <h3 class="name">VÕ ĐÌNH R</h3>
+                <span class="role">Chú Rể</span>
+                <p class="parents">Con ông: Võ Đình AL<br>Và bà: Bùi Thị AM</p>
+            </div>
+            <div class="person-luxury">
+                <div class="emoji">👰</div>
+                <h3 class="name">BÙI NGỌC S</h3>
+                <span class="role">Cô Dâu</span>
+                <p class="parents">Con ông: Bùi Đình AN<br>Và bà: Nguyễn Thị AO</p>
+            </div>
+        </div>
+        <h2 class="section-title">Thông Tin Tiệc Cưới</h2>
+        <div class="event-luxury">
+            <div class="icon">🏨</div>
+            <h3 class="title">Khách Sạn 5 Sao</h3>
+            <p class="info">⏰ 10:30 - 14:00</p>
+            <p class="info">📅 30.09.2026</p>
+            <p class="info">📍 Khách Sạn 5 Sao</p>
+            <a href="#" class="btn-luxury">📍 Chỉ Đường</a>
+        </div>
+        <h2 class="section-title">Khoảnh Khắc</h2>
+        <div class="gallery-luxury">
+            <div class="item">💕</div>
+            <div class="item">💑</div>
+            <div class="item">💍</div>
+            <div class="item">🌹</div>
+            <div class="item">💖</div>
+        </div>
+        <h2 class="section-title">Xác Nhận Tham Dự</h2>
+        <form class="form-luxury" id="rsvpForm">
+            <div class="form-group"><label>Họ và tên</label><input type="text" placeholder="Nhập họ tên" required></div>
+            <div class="form-group"><label>Số điện thoại</label><input type="tel" placeholder="Nhập số điện thoại" required></div>
+            <div class="form-group"><label>Số người</label><select><option>1 người</option><option>2 người</option><option>3 người</option><option>4 người</option></select></div>
+            <div class="form-group"><label>Lời chúc</label><textarea rows="3" placeholder="Viết lời chúc..."></textarea></div>
+            <button type="submit" class="btn-submit-luxury">💌 Gửi Xác Nhận</button>
+        </form>
+        <h2 class="section-title">Đếm Ngược</h2>
+        <div class="countdown-luxury">
+            <div class="item"><span class="num" id="days">00</span><span class="label">Ngày</span></div>
+            <div class="item"><span class="num" id="hours">00</span><span class="label">Giờ</span></div>
+            <div class="item"><span class="num" id="minutes">00</span><span class="label">Phút</span></div>
+            <div class="item"><span class="num" id="seconds">00</span><span class="label">Giây</span></div>
+        </div>
+    </div>
+    <footer class="footer-luxury">
+        <div class="heart">👑</div>
+        <p class="thanks">Trân trọng cảm ơn và kính mời!</p>
+        <p class="sig">R & S</p>
+        <div class="share">
+            <button class="btn-zalo" onclick="shareToZalo()"><i class="fab fa-zalo"></i> Chia Sẻ</button>
+            <button class="btn-fb" onclick="shareToFacebook()"><i class="fab fa-facebook"></i> Chia Sẻ</button>
+            <button class="btn-copy" onclick="copyLink()"><i class="fas fa-link"></i> Copy Link</button>
+        </div>
+    </footer>
+    <button class="music-btn" onclick="toggleMusic()"><i class="fas fa-music"></i></button>
+    <audio id="weddingMusic" loop><source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg"></audio>
+    <script>
+        const weddingDate = new Date('2026-09-30T10:30:00');
+        function updateCountdown() {
+            const now = new Date();
+            const diff = weddingDate - now;
+            if (diff <= 0) return;
+            document.getElementById('days').textContent = Math.floor(diff / (1000*60*60*24));
+            document.getElementById('hours').textContent = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+            document.getElementById('minutes').textContent = Math.floor((diff % (1000*60*60)) / (1000*60));
+            document.getElementById('seconds').textContent = Math.floor((diff % (1000*60)) / 1000);
+        }
+        setInterval(updateCountdown, 1000);
+        let playing = false;
+        const audio = document.getElementById('weddingMusic');
+        function toggleMusic() { playing ? audio.pause() : audio.play(); playing = !playing; }
+        function shareToZalo() { window.open(`https://zalo.me/share?url=${encodeURIComponent(window.location.href)}`, '_blank'); }
+        function shareToFacebook() { window.open(`https://facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`, '_blank'); }
+        function copyLink() { navigator.clipboard.writeText(window.location.href).then(() => alert('✓ Đã copy link!')); }
+        document.getElementById('rsvpForm').addEventListener('submit', e => {
+            e.preventDefault();
+            alert('✓ Đã gửi xác nhận tham dự Võ Đình R & Bùi Ngọc S!');
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>

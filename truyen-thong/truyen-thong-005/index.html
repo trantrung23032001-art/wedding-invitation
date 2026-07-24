@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thiệp Cưới - Lý Văn BZ & Phạm Thị CA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Raleway', sans-serif; background: linear-gradient(180deg, #263238, #37474F); min-height: 100vh; color: #ECEFF1; }
+        .concrete-header { background: linear-gradient(135deg, #546E7A, #78909C); padding: 90px 20px; text-align: center; }
+        .concrete-building { font-size: 55px; margin-bottom: 18px; }
+        .concrete-title { font-size: 48px; color: #fff; margin-bottom: 12px; letter-spacing: 3px; }
+        .concrete-couple { font-size: 34px; color: #CFD8DC; margin: 22px 0; }
+        .concrete-date { background: #fff; color: #546E7A; padding: 14px 40px; display: inline-block; font-weight: 700; font-size: 18px; }
+        .container { max-width: 800px; margin: 0 auto; padding: 55px 20px; }
+        .section-title { font-size: 32px; text-align: center; color: #90A4AE; margin-bottom: 42px; text-transform: uppercase; letter-spacing: 2px; }
+        .couple-concrete { display: grid; grid-template-columns: 1fr 1fr; gap: 35px; margin-bottom: 42px; }
+        .person-concrete { background: #37474F; padding: 28px; text-align: center; border-left: 4px solid #90A4AE; }
+        .person-concrete .emoji { font-size: 65px; margin-bottom: 14px; }
+        .person-concrete .name { font-size: 22px; color: #90A4AE; margin-bottom: 9px; text-transform: uppercase; }
+        .person-concrete .role { background: #546E7A; color: #fff; padding: 6px 18px; display: inline-block; margin-bottom: 14px; font-size: 12px; }
+        .person-concrete .parents { font-size: 12px; color: #78909C; line-height: 1.8; }
+        .heart-concrete { font-size: 45px; color: #90A4AE; align-self: center; }
+        .event-concrete { background: #37474F; color: #ECEFF1; padding: 36px; margin-bottom: 32px; border-left: 4px solid #90A4AE; }
+        .event-concrete .icon { font-size: 48px; margin-bottom: 15px; }
+        .event-concrete .title { font-size: 26px; margin-bottom: 13px; }
+        .event-concrete .info { margin: 7px 0; }
+        .btn-concrete { display: inline-block; margin-top: 17px; padding: 11px 26px; background: #546E7A; color: #fff; text-decoration: none; font-weight: 700; }
+        .gallery-concrete { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; margin-bottom: 36px; }
+        .gallery-concrete .item { aspect-ratio: 1; background: #37474F; display: flex; align-items: center; justify-content: center; font-size: 35px; border: 1px solid #546E7A; }
+        .gallery-concrete .item:first-child { grid-row: span 2; }
+        .form-concrete { background: #37474F; padding: 36px; margin-bottom: 36px; border-left: 4px solid #90A4AE; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; color: #90A4AE; font-weight: 600; margin-bottom: 7px; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 11px; border: 1px solid #546E7A; font-size: 13px; background: #263238; color: #fff; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: #90A4AE; }
+        .btn-submit-concrete { width: 100%; padding: 14px; background: #546E7A; color: #fff; border: none; font-size: 14px; font-weight: 700; cursor: pointer; }
+        .countdown-concrete { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; margin-bottom: 36px; }
+        .countdown-concrete .item { background: #37474F; padding: 14px; text-align: center; border: 1px solid #546E7A; }
+        .countdown-concrete .num { font-size: 26px; font-weight: 700; color: #90A4AE; display: block; }
+        .countdown-concrete .label { font-size: 9px; color: #78909C; }
+        .footer-concrete { background: #546E7A; color: #fff; text-align: center; padding: 46px 20px; }
+        .footer-concrete .heart { font-size: 44px; margin-bottom: 13px; }
+        .footer-concrete .thanks { font-size: 14px; margin-bottom: 13px; }
+        .footer-concrete .sig { font-size: 36px; margin-bottom: 23px; }
+        .share { display: flex; justify-content: center; gap: 9px; flex-wrap: wrap; }
+        .share button { padding: 9px 20px; border: none; font-size: 11px; cursor: pointer; }
+        .btn-zalo { background: #0068FF; color: #fff; }
+        .btn-fb { background: #1877F2; color: #fff; }
+        .btn-copy { background: #ECEFF1; color: #546E7A; }
+        .music-btn { position: fixed; bottom: 30px; right: 30px; width: 50px; height: 50px; border-radius: 50%; background: #546E7A; border: none; cursor: pointer; z-index: 1000; }
+        .music-btn i { color: #fff; font-size: 19px; }
+        @media (max-width: 768px) { .couple-concrete { grid-template-columns: 1fr; } .gallery-concrete { grid-template-columns: repeat(2, 1fr); } .gallery-concrete .item:first-child { grid-row: span 1; } .countdown-concrete { grid-template-columns: repeat(2, 1fr); } }
+    </style>
+</head>
+<body>
+    <header class="concrete-header">
+        <div class="concrete-building">🏢</div>
+        <h1 class="concrete-title">Modern Concrete</h1>
+        <p class="concrete-couple">Lý Văn BZ & Phạm Thị CA</p>
+        <p class="concrete-date">07.06.2029</p>
+    </header>
+    <div class="container">
+        <h2 class="section-title">Cô Dâu & Chú Rể</h2>
+        <div class="couple-concrete">
+            <div class="person-concrete">
+                <div class="emoji">🤵</div>
+                <h3 class="name">LÝ VĂN BZ</h3>
+                <span class="role">Chú Rể</span>
+                <p class="parents">Con ông: Lý Văn FB<br>Và bà: Phạm Thị FC</p>
+            </div>
+            <div class="heart-concrete">🖤</div>
+            <div class="person-concrete">
+                <div class="emoji">👰</div>
+                <h3 class="name">PHẠM THỊ CA</h3>
+                <span class="role">Cô Dâu</span>
+                <p class="parents">Con ông: Phạm Văn FD<br>Và bà: Lý Thị FE</p>
+            </div>
+        </div>
+        <h2 class="section-title">Thông Tin Tiệc Cưới</h2>
+        <div class="event-concrete">
+            <div class="icon">🏗️</div>
+            <h3 class="title">Penthouse Tình Yêu</h3>
+            <p class="info">⏰ 10:30 - 14:00</p>
+            <p class="info">📅 07.06.2029</p>
+            <p class="info">📍 Tòa Nhà Skyline</p>
+            <a href="#" class="btn-concrete">📍 Chỉ Đường</a>
+        </div>
+        <h2 class="section-title">Khoảnh Khắc</h2>
+        <div class="gallery-concrete">
+            <div class="item">💕</div>
+            <div class="item">💑</div>
+            <div class="item">💍</div>
+            <div class="item">🌹</div>
+            <div class="item">💖</div>
+        </div>
+        <h2 class="section-title">Xác Nhận Tham Dự</h2>
+        <form class="form-concrete" id="rsvpForm">
+            <div class="form-group"><label>Họ và tên</label><input type="text" placeholder="Nhập họ tên" required></div>
+            <div class="form-group"><label>Số điện thoại</label><input type="tel" placeholder="Nhập số điện thoại" required></div>
+            <div class="form-group"><label>Số người</label><select><option>1 người</option><option>2 người</option><option>3 người</option><option>4 người</option></select></div>
+            <div class="form-group"><label>Lời chúc</label><textarea rows="3" placeholder="Viết lời chúc..."></textarea></div>
+            <button type="submit" class="btn-submit-concrete">💌 Gửi Xác Nhận</button>
+        </form>
+        <h2 class="section-title">Đếm Ngược</h2>
+        <div class="countdown-concrete">
+            <div class="item"><span class="num" id="days">00</span><span class="label">Ngày</span></div>
+            <div class="item"><span class="num" id="hours">00</span><span class="label">Giờ</span></div>
+            <div class="item"><span class="num" id="minutes">00</span><span class="label">Phút</span></div>
+            <div class="item"><span class="num" id="seconds">00</span><span class="label">Giây</span></div>
+        </div>
+    </div>
+    <footer class="footer-concrete">
+        <div class="heart">🏙️</div>
+        <p class="thanks">Trân trọng cảm ơn và kính mời!</p>
+        <p class="sig">BZ & CA</p>
+        <div class="share">
+            <button class="btn-zalo" onclick="shareToZalo()"><i class="fab fa-zalo"></i> Chia Sẻ</button>
+            <button class="btn-fb" onclick="shareToFacebook()"><i class="fab fa-facebook"></i> Chia Sẻ</button>
+            <button class="btn-copy" onclick="copyLink()"><i class="fas fa-link"></i> Copy Link</button>
+        </div>
+    </footer>
+    <button class="music-btn" onclick="toggleMusic()"><i class="fas fa-music"></i></button>
+    <audio id="weddingMusic" loop><source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg"></audio>
+    <script>
+        const weddingDate = new Date('2029-06-07T10:30:00');
+        function updateCountdown() {
+            const now = new Date();
+            const diff = weddingDate - now;
+            if (diff <= 0) return;
+            document.getElementById('days').textContent = Math.floor(diff / (1000*60*60*24));
+            document.getElementById('hours').textContent = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+            document.getElementById('minutes').textContent = Math.floor((diff % (1000*60*60)) / (1000*60));
+            document.getElementById('seconds').textContent = Math.floor((diff % (1000*60)) / 1000);
+        }
+        setInterval(updateCountdown, 1000);
+        let playing = false;
+        const audio = document.getElementById('weddingMusic');
+        function toggleMusic() { playing ? audio.pause() : audio.play(); playing = !playing; }
+        function shareToZalo() { window.open(`https://zalo.me/share?url=${encodeURIComponent(window.location.href)}`, '_blank'); }
+        function shareToFacebook() { window.open(`https://facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`, '_blank'); }
+        function copyLink() { navigator.clipboard.writeText(window.location.href).then(() => alert('✓ Đã copy link!')); }
+        document.getElementById('rsvpForm').addEventListener('submit', e => {
+            e.preventDefault();
+            alert('✓ Đã gửi xác nhận tham dự Lý Văn BZ & Phạm Thị CA!');
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>

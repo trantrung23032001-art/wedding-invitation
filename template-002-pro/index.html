@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thiệp Cưới - Lê Minh C & Phạm Thị D</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&family=Cinzel:wght@400;700&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- GSAP for smooth animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #f8f9fa;
+            overflow-x: hidden;
+        }
+        
+        /* Loading Screen */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+        
+        .loading-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+        
+        .loading-heart {
+            font-size: 80px;
+            animation: heartbeat 1s infinite;
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        
+        .loading-text {
+            position: absolute;
+            bottom: 100px;
+            font-family: 'Great Vibes', cursive;
+            font-size: 32px;
+            color: #fff;
+            letter-spacing: 3px;
+            animation: fadeInOut 2s infinite;
+        }
+        
+        @keyframes fadeInOut {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+        
+        /* Particle Containers */
+        #hearts-container, #petals-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #fff 0%, #f5f5f5 50%, #e8e8e8 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            text-align: center;
+            z-index: 1;
+        }
+        
+        .initials {
+            font-family: 'Great Vibes', cursive;
+            font-size: 140px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #C0C0C0, #666, #C0C0C0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            letter-spacing: 15px;
+            opacity: 0;
+            transform: scale(0.5);
+        }
+        
+        .hero-title {
+            font-size: 20px;
+            letter-spacing: 10px;
+            text-transform: uppercase;
+            color: #888;
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .hero-date {
+            display: inline-block;
+            padding: 18px 45px;
+            border: 2px solid #C0C0C0;
+            font-size: 16px;
+            letter-spacing: 4px;
+            color: #666;
+            background: #fff;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        /* Scroll Animations */
+        .fade-in-section {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .fade-in-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Container */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+        
+        .section-head {
+            font-family: 'Cinzel', serif;
+            font-size: 42px;
+            text-align: center;
+            color: #333;
+            margin-bottom: 60px;
+            position: relative;
+        }
+        
+        .section-head::after {
+            content: '💕';
+            display: block;
+            font-size: 30px;
+            margin-top: 15px;
+        }
+        
+        /* Couple Section */
+        .couple-modern {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 80px;
+            gap: 50px;
+        }
+        
+        .couple-item {
+            text-align: center;
+            max-width: 320px;
+        }
+        
+        .couple-divider {
+            font-size: 80px;
+            color: #C0C0C0;
+            margin: 0 20px;
+        }
+        
+        .couple-img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            margin: 0 auto 25px;
+            overflow: hidden;
+            border: 4px solid #C0C0C0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            transition: transform 0.5s ease, box-shadow 0.5s ease;
+        }
+        
+        .couple-img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+        }
+        
+        .couple-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .couple-img.placeholder {
+            background: linear-gradient(135deg, #f0f0f0, #e0e0e0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 70px;
+        }
+        
+        .couple-name {
+            font-family: 'Cinzel', serif;
+            font-size: 28px;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        
+        .couple-role {
+            font-size: 13px;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+        }
+        
+        .couple-parents {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.8;
+        }
+        
+        
+        
+        /* Timeline */
+        .timeline {
+            position: relative;
+            max-width: 600px;
+            margin: 0 auto 80px;
+            padding: 20px 0;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: #d0d0d0;
+        }
+        
+        .timeline-item {
+            display: flex;
+            justify-content: flex-end;
+            padding-right: 50px;
+            position: relative;
+            margin-bottom: 40px;
+        }
+        
+        .timeline-item:nth-child(even) {
+            justify-content: flex-start;
+            padding-right: 0;
+            padding-left: 50px;
+        }
+        
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 14px;
+            height: 14px;
+            background: #fff;
+            border: 3px solid #d0d0d0;
+            border-radius: 50%;
+            top: 25px;
+            z-index: 1;
+        }
+        
+        .timeline-content {
+            background: #fff;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.06);
+            max-width: 260px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .timeline-content:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 35px rgba(0,0,0,0.1);
+        }
+        
+        .timeline-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+        
+        .timeline-title {
+            font-family: 'Cinzel', serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: #222;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .timeline-time {
+            color: #999;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        
+        .timeline-date {
+            color: #999;
+            font-size: 14px;
+        }
+        
+        /* Masonry Gallery */
+        .gallery-masonry {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-auto-rows: 180px;
+            gap: 12px;
+            margin-bottom: 80px;
+        }
+        
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            cursor: pointer;
+            background: #e0e0e0;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+        
+        .gallery-item:nth-child(1) {
+            grid-row: span 2;
+            grid-column: span 2;
+        }
+        
+        .gallery-item:hover {
+            transform: scale(1.03);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            z-index: 10;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+        }
+        
+        .lightbox.active {
+            display: flex;
+        }
+        
+        .lightbox img {
+            max-width: 90%;
+            max-height: 85vh;
+            border-radius: 8px;
+            box-shadow: 0 0 50px rgba(0,0,0,0.5);
+        }
+        
+        .lightbox-close {
+            position: absolute;
+            top: 25px;
+            right: 35px;
+            font-size: 45px;
+            color: #fff;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .lightbox-close:hover {
+            color: #C0C0C0;
+        }
+        
+        .lightbox-prev, .lightbox-next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 50px;
+            color: #fff;
+            cursor: pointer;
+            padding: 20px;
+            transition: color 0.3s;
+        }
+        
+        .lightbox-prev:hover, .lightbox-next:hover {
+            color: #C0C0C0;
+        }
+        
+        .lightbox-prev { left: 20px; }
+        .lightbox-next { right: 20px; }
+        
+        /* RSVP */
+        .rsvp-modern {
+            background: #fff;
+            padding: 50px 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 50px rgba(0,0,0,0.08);
+            margin-bottom: 80px;
+        }
+        
+        .rsvp-modern .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 20px;
+        }
+        
+        .rsvp-modern label {
+            display: block;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #888;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .rsvp-modern input,
+        .rsvp-modern select,
+        .rsvp-modern textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1.5px solid #e0e0e0;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            transition: all 0.3s;
+            border-radius: 8px;
+        }
+        
+        .rsvp-modern input:focus,
+        .rsvp-modern select:focus,
+        .rsvp-modern textarea:focus {
+            outline: none;
+            border-color: #C0C0C0;
+            box-shadow: 0 0 0 4px rgba(192, 192, 192, 0.1);
+        }
+        
+        .rsvp-modern textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .rsvp-modern button {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #333, #555);
+            color: #fff;
+            border: none;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-radius: 50px;
+            font-weight: 600;
+        }
+        
+        .rsvp-modern button:hover {
+            background: linear-gradient(135deg, #C0C0C0, #999);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        /* Countdown */
+        .countdown-modern {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 80px;
+            flex-wrap: wrap;
+        }
+        
+        .countdown-item {
+            text-align: center;
+            padding: 30px 25px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+            min-width: 90px;
+            transition: transform 0.3s ease;
+        }
+        
+        .countdown-item:hover {
+            transform: translateY(-8px);
+        }
+        
+        .countdown-num {
+            font-family: 'Cinzel', serif;
+            font-size: 42px;
+            background: linear-gradient(135deg, #C0C0C0, #666);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: block;
+            font-weight: 700;
+        }
+        
+        .countdown-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #999;
+            margin-top: 8px;
+            display: block;
+        }
+        
+        /* Footer */
+        .footer-modern {
+            background: linear-gradient(135deg, #222, #333);
+            color: #fff;
+            text-align: center;
+            padding: 70px 20px;
+            position: relative;
+        }
+        
+        .footer-thanks {
+            font-size: 18px;
+            margin-bottom: 25px;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+        
+        .footer-sig {
+            font-family: 'Great Vibes', cursive;
+            font-size: 56px;
+            margin-bottom: 35px;
+            background: linear-gradient(135deg, #C0C0C0, #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .footer-share {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .footer-share button {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 50px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .footer-share button:hover {
+            transform: translateY(-3px);
+        }
+        
+        .btn-zalo { background: #0068FF; color: #fff; }
+        .btn-fb { background: #1877F2; color: #fff; }
+        .btn-copy { background: linear-gradient(135deg, #C0C0C0, #999); color: #222; }
+        
+        /* Music FAB */
+        .music-fab {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #333, #555);
+            border: none;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .music-fab:hover {
+            transform: scale(1.1);
+        }
+        
+        .music-fab.playing {
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 5px 25px rgba(0,0,0,0.3); }
+            50% { transform: scale(1.1); box-shadow: 0 10px 35px rgba(192,192,192,0.4); }
+        }
+        
+        .music-fab i {
+            color: #fff;
+            font-size: 22px;
+        }
+        
+        /* Confetti Container */
+        #confetti-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10001;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .couple-modern { gap: 30px; }
+            .couple-item { max-width: 280px; }
+            .couple-img { width: 180px; height: 180px; }
+            .couple-divider { font-size: 60px; }
+        }
+        
+        @media (max-width: 768px) {
+            .initials { font-size: 70px; letter-spacing: 8px; }
+            .hero-title { font-size: 16px; letter-spacing: 6px; }
+            .section-head { font-size: 32px; }
+            
+            /* Couple - Keep horizontal on mobile */
+            .couple-modern { 
+                flex-direction: row;
+                gap: 20px; 
+            }
+            .couple-item { max-width: 140px; }
+            .couple-img { width: 120px; height: 120px; }
+            .couple-name { font-size: 16px; }
+            .couple-role { font-size: 10px; }
+            .couple-parents { font-size: 10px; line-height: 1.5; }
+            .couple-divider { 
+                font-size: 40px; 
+                margin: 0 10px;
+            }
+            
+            /* Timeline - Keep alternating layout on mobile */
+            .timeline::before { left: 50%; }
+            .timeline-item {
+                justify-content: flex-end;
+                padding-right: 50px;
+                padding-left: 0;
+            }
+            .timeline-item:nth-child(even) {
+                justify-content: flex-start;
+                padding-right: 0;
+                padding-left: 50px;
+            }
+            .timeline-dot { left: 50%; }
+            .timeline-content { max-width: 220px; padding: 20px; }
+            .timeline-title { font-size: 16px; }
+            .timeline-icon { font-size: 35px; }
+            
+            /* Gallery */
+            .gallery-masonry { grid-template-columns: repeat(2, 1fr); }
+            .gallery-item:nth-child(1) {
+                grid-column: span 2;
+                grid-row: span 1;
+            }
+            
+            /* RSVP */
+            .rsvp-modern .form-row { grid-template-columns: 1fr; }
+            
+            /* Countdown */
+            .countdown-modern { gap: 12px; }
+            .countdown-item { padding: 20px 15px; min-width: 70px; }
+            .countdown-num { font-size: 32px; }
+            
+            /* Music FAB */
+            .music-fab { bottom: 20px; right: 20px; width: 50px; height: 50px; }
+            .footer-sig { font-size: 42px; }
+        }
+        
+        @media (max-width: 480px) {
+            .initials { font-size: 50px; letter-spacing: 5px; }
+            .hero-title { font-size: 14px; letter-spacing: 4px; }
+            .hero-date { padding: 12px 30px; font-size: 14px; }
+            .section-head { font-size: 26px; }
+            .couple-img { width: 140px; height: 140px; }
+            .couple-name { font-size: 20px; }
+            .couple-role { font-size: 11px; }
+            .couple-parents { font-size: 12px; }
+            
+            /* Gallery - Keep masonry layout on mobile */
+            .gallery-masonry { 
+                grid-template-columns: repeat(2, 1fr); 
+                gap: 8px;
+            }
+            .gallery-item:nth-child(1) {
+                grid-column: span 2;
+                grid-row: span 1;
+            }
+            
+            .countdown-item { padding: 15px 10px; min-width: 60px; }
+            .countdown-num { font-size: 24px; }
+            .countdown-label { font-size: 9px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-heart">💕</div>
+        <p class="loading-text">Our Love Story Begins...</p>
+    </div>
+
+    <!-- Petals Container -->
+    <div id="petals-container"></div>
+    
+    <!-- Confetti Container -->
+    <div id="confetti-container"></div>
+    
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+        <span class="lightbox-prev" onclick="prevImage()">&#10094;</span>
+        <span class="lightbox-next" onclick="nextImage()">&#10095;</span>
+        <img src="" alt="Gallery Image" id="lightbox-img">
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="initials">C & D</h1>
+            <p class="hero-title">Wedding Invitation</p>
+            <p class="hero-date">February 20, 2026</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Couple Section -->
+        <h2 class="section-head fade-in-section">The Happy Couple</h2>
+        <div class="couple-modern">
+            <div class="couple-item fade-in-section">
+                <div class="couple-img placeholder">🤵</div>
+                <h3 class="couple-name">LÊ MINH C</h3>
+                <p class="couple-role">The Groom</p>
+                <div class="couple-parents">Son of Mr. Lê Văn X<br>And Mrs. Phạm Thị Y</div>
+            </div>
+            <div class="couple-divider fade-in-section">❤</div>
+            <div class="couple-item fade-in-section">
+                <div class="couple-img placeholder">👰</div>
+                <h3 class="couple-name">PHẠM THỊ D</h3>
+                <p class="couple-role">The Bride</p>
+                <div class="couple-parents">Daughter of Mr. Phạm Văn A<br>And Mrs. Đỗ Thị B</div>
+            </div>
+        </div>
+
+        <!-- Timeline Section -->
+        <h2 class="section-head fade-in-section">Wedding Timeline</h2>
+        <div class="timeline">
+            <div class="timeline-item fade-in-section">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-icon">💍</div>
+                    <h4 class="timeline-title">Engagement</h4>
+                    <p class="timeline-time">08:00 - 10:00</p>
+                    <p class="timeline-date">Saturday, 20.02.2026</p>
+                </div>
+            </div>
+            <div class="timeline-item fade-in-section">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-icon">🥂</div>
+                    <h4 class="timeline-title">Wedding</h4>
+                    <p class="timeline-time">10:30 - 14:00</p>
+                    <p class="timeline-date">Saturday, 20.02.2026</p>
+                </div>
+            </div>
+            <div class="timeline-item fade-in-section">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-icon">📍</div>
+                    <h4 class="timeline-title">White Palace</h4>
+                    <p class="timeline-time">194 Hoàng Văn Thụ</p>
+                    <p class="timeline-date">Phú Nhuận, TP.HCM</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Masonry Gallery -->
+        <h2 class="section-head fade-in-section">Our Moments</h2>
+        <div class="gallery-masonry" id="gallery">
+            <div class="gallery-item" onclick="openLightbox(0)">
+                <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=600" alt="Wedding 1">
+            </div>
+            <div class="gallery-item" onclick="openLightbox(1)">
+                <img src="https://images.unsplash.com/photo-1511285560982-1356c11d4606?w=600" alt="Wedding 2">
+            </div>
+            <div class="gallery-item" onclick="openLightbox(2)">
+                <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?w=600" alt="Wedding 3">
+            </div>
+            <div class="gallery-item" onclick="openLightbox(3)">
+                <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=600" alt="Wedding 4">
+            </div>
+            <div class="gallery-item" onclick="openLightbox(4)">
+                <img src="https://images.unsplash.com/photo-1520854221256-17451cc330e7?w=600" alt="Wedding 5">
+            </div>
+        </div>
+
+        <!-- RSVP Section -->
+        <div class="rsvp-modern fade-in-section">
+            <h2 class="section-head">RSVP</h2>
+            <form id="rsvpForm">
+                <div class="form-row">
+                    <div>
+                        <label>Full Name</label>
+                        <input type="text" placeholder="Your name" required>
+                    </div>
+                    <div>
+                        <label>Phone Number</label>
+                        <input type="tel" placeholder="Your phone" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div>
+                        <label>Number of Guests</label>
+                        <select>
+                            <option>1 person</option>
+                            <option>2 persons</option>
+                            <option>3 persons</option>
+                            <option>4 persons</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Attendance</label>
+                        <select>
+                            <option value="yes">✓ Will attend</option>
+                            <option value="no">✗ Cannot attend</option>
+                        </select>
+                    </div>
+                </div>
+                <div style="margin-bottom:25px">
+                    <label>Your Wishes</label>
+                    <textarea placeholder="Write your wishes for the couple..."></textarea>
+                </div>
+                <button type="submit">Send RSVP</button>
+            </form>
+        </div>
+
+        <!-- Countdown Section -->
+        <h2 class="section-head fade-in-section">Countdown</h2>
+        <div class="countdown-modern">
+            <div class="countdown-item">
+                <span class="countdown-num" id="days">00</span>
+                <span class="countdown-label">Days</span>
+            </div>
+            <div class="countdown-item">
+                <span class="countdown-num" id="hours">00</span>
+                <span class="countdown-label">Hours</span>
+            </div>
+            <div class="countdown-item">
+                <span class="countdown-num" id="minutes">00</span>
+                <span class="countdown-label">Minutes</span>
+            </div>
+            <div class="countdown-item">
+                <span class="countdown-num" id="seconds">00</span>
+                <span class="countdown-label">Seconds</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer-modern">
+        <p class="footer-thanks">Thank you for your love and support</p>
+        <p class="footer-sig">C & D</p>
+        <div class="footer-share">
+            <button class="btn-zalo" onclick="shareZalo()"><i class="fab fa-zalo"></i> Share</button>
+            <button class="btn-fb" onclick="shareFb()"><i class="fab fa-facebook"></i> Share</button>
+            <button class="btn-copy" onclick="copyLink()"><i class="fas fa-link"></i> Copy Link</button>
+        </div>
+    </footer>
+
+    <!-- Music FAB -->
+    <button class="music-fab" id="musicFab" onclick="toggleMusic()">
+        <i class="fas fa-music" id="musicIcon"></i>
+    </button>
+
+    <!-- Audio -->
+    <audio id="weddingMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // Register GSAP plugins
+        gsap.registerPlugin(ScrollTrigger);
+
+        // ============ LOADING SCREEN ============
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loadingScreen').classList.add('hidden');
+                animateHero();
+            }, 2000);
+        });
+
+        // ============ HERO ANIMATIONS (GSAP) ============
+        function animateHero() {
+            gsap.to('.initials', {
+                opacity: 1,
+                scale: 1,
+                duration: 1.5,
+                ease: 'back.out(1.7)'
+            });
+            
+            gsap.to('.hero-title', {
+                opacity: 1,
+                y: 0,
+                duration: 1,
+                delay: 0.3
+            });
+            
+            gsap.to('.hero-date', {
+                opacity: 1,
+                y: 0,
+                duration: 1,
+                delay: 0.5
+            });
+        }
+
+        // ============ SCROLL ANIMATIONS ============
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // ============ SCROLL ANIMATIONS (Subtle) ============
+        // Couple cards - slide from sides
+        gsap.from('.couple-item', {
+            scrollTrigger: {
+                trigger: '.couple-modern',
+                start: 'top 85%'
+            },
+            x: 0,
+            duration: 0.8,
+            stagger: 0.2
+        });
+
+        // Timeline items - fade in
+        gsap.utils.toArray('.timeline-item').forEach((item, i) => {
+            gsap.from(item, {
+                scrollTrigger: {
+                    trigger: '.timeline',
+                    start: 'top 85%'
+                },
+                opacity: 0,
+                y: 30,
+                duration: 0.6,
+                delay: i * 0.1
+            });
+        });
+
+        // Gallery - subtle scale
+        gsap.from('.gallery-item', {
+            scrollTrigger: {
+                trigger: '.gallery-masonry',
+                start: 'top 85%'
+            },
+            opacity: 1,
+            scale: 1,
+            duration: 0.5,
+            stagger: 0.08
+        });
+
+        // ============ LIGHTBOX ============
+        let currentImageIndex = 0;
+        const galleryImages = [
+            'https://images.unsplash.com/photo-1519741497674-611481863552?w=1200',
+            'https://images.unsplash.com/photo-1511285560982-1356c11d4606?w=1200',
+            'https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?w=1200',
+            'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=1200',
+            'https://images.unsplash.com/photo-1520854221256-17451cc330e7?w=1200'
+        ];
+
+        function openLightbox(index) {
+            currentImageIndex = index;
+            document.getElementById('lightbox-img').src = galleryImages[index];
+            document.getElementById('lightbox').classList.add('active');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+        }
+
+        function prevImage() {
+            currentImageIndex = (currentImageIndex - 1 + galleryImages.length) % galleryImages.length;
+            document.getElementById('lightbox-img').src = galleryImages[currentImageIndex];
+        }
+
+        function nextImage() {
+            currentImageIndex = (currentImageIndex + 1) % galleryImages.length;
+            document.getElementById('lightbox-img').src = galleryImages[currentImageIndex];
+        }
+
+        document.getElementById('lightbox').addEventListener('click', (e) => {
+            if (e.target.id === 'lightbox') closeLightbox();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (!document.getElementById('lightbox').classList.contains('active')) return;
+            if (e.key === 'ArrowLeft') prevImage();
+            if (e.key === 'ArrowRight') nextImage();
+            if (e.key === 'Escape') closeLightbox();
+        });
+
+        // ============ PARTICLES ============
+        function createPetals() {
+            const container = document.getElementById('petals-container');
+            
+            setInterval(() => {
+                const petal = document.createElement('div');
+                petal.textContent = '🌸';
+                petal.style.cssText = `
+                    position: absolute;
+                    left: ${Math.random() * 100}%;
+                    top: -50px;
+                    font-size: ${12 + Math.random() * 10}px;
+                    animation: petalFall ${10 + Math.random() * 5}s linear forwards;
+                    opacity: ${0.4 + Math.random() * 0.3};
+                `;
+                container.appendChild(petal);
+                setTimeout(() => petal.remove(), 15000);
+            }, 800);
+        }
+
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes floatUp {
+                0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+                10% { opacity: 1; }
+                90% { opacity: 1; }
+                100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+            }
+            @keyframes petalFall {
+                0% { transform: translateY(0) rotate(0deg) translateX(0); opacity: 0; }
+                10% { opacity: 1; }
+                50% { transform: translateY(50vh) rotate(180deg) translateX(50px); }
+                100% { transform: translateY(110vh) rotate(360deg) translateX(-50px); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // ============ COUNTDOWN ============
+        const weddingDate = new Date('2026-02-20T10:30:00');
+        
+        function updateCountdown() {
+            const now = new Date();
+            const diff = weddingDate - now;
+            if (diff <= 0) return;
+            
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            flipNumber('days', days);
+            flipNumber('hours', hours);
+            flipNumber('minutes', minutes);
+            flipNumber('seconds', seconds);
+        }
+        
+        function flipNumber(elementId, value) {
+            const element = document.getElementById(elementId);
+            const currentValue = element.textContent;
+            const newValue = String(value).padStart(2, '0');
+            
+            if (currentValue !== newValue) {
+                gsap.fromTo(element,
+                    { scale: 1.3, opacity: 0.5 },
+                    { scale: 1, opacity: 1, duration: 0.4, ease: 'back.out(1.7)' }
+                );
+                element.textContent = newValue;
+            }
+        }
+        
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // ============ MUSIC PLAYER ============
+        let playing = false;
+        const audio = document.getElementById('weddingMusic');
+        const musicFab = document.getElementById('musicFab');
+        const musicIcon = document.getElementById('musicIcon');
+
+        function toggleMusic() {
+            if (playing) {
+                audio.pause();
+                musicFab.classList.remove('playing');
+                musicIcon.className = 'fas fa-music';
+            } else {
+                audio.play();
+                musicFab.classList.add('playing');
+                musicIcon.className = 'fas fa-pause';
+            }
+            playing = !playing;
+        }
+
+        // ============ RSVP with CONFETTI ============
+        document.getElementById('rsvpForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            fireConfetti();
+            setTimeout(() => {
+                alert('✓ RSVP sent!\nThank you for your wishes! 💕');
+                this.reset();
+            }, 300);
+        });
+
+        function fireConfetti() {
+            const container = document.getElementById('confetti-container');
+            const colors = ['#C0C0C0', '#FFD700', '#FF69B4', '#FF6347', '#9370DB'];
+            
+            for (let i = 0; i < 80; i++) {
+                const confetti = document.createElement('div');
+                confetti.style.cssText = `
+                    position: absolute;
+                    width: ${8 + Math.random() * 8}px;
+                    height: ${8 + Math.random() * 8}px;
+                    background: ${colors[Math.floor(Math.random() * colors.length)]};
+                    left: 50%;
+                    top: 50%;
+                    border-radius: ${Math.random() > 0.5 ? '50%' : '0'};
+                    animation: confettiPop ${0.8 + Math.random() * 0.4}s ease-out forwards;
+                `;
+                container.appendChild(confetti);
+                setTimeout(() => confetti.remove(), 1500);
+            }
+        }
+
+        const confettiStyle = document.createElement('style');
+        confettiStyle.textContent = `
+            @keyframes confettiPop {
+                0% {
+                    transform: translate(-50%, -50%) rotate(0deg);
+                    opacity: 1;
+                }
+                100% {
+                    transform: translate(${(Math.random() - 0.5) * 400}px, ${(Math.random() - 0.5) * 400}px) rotate(720deg);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(confettiStyle);
+
+        // ============ SHARE ============
+        function shareZalo() { window.open('https://zalo.me/share', '_blank'); }
+        function shareFb() { window.open('https://facebook.com/sharer/sharer.php', '_blank'); }
+        function copyLink() {
+            navigator.clipboard.writeText(window.location.href);
+            alert('Link copied! 💕');
+        }
+
+        // ============ INITIALIZE ============
+        createPetals();
+
+        console.log('%c💕 C & D Wedding Invitation', 'color: #C0C0C0; font-size: 20px; font-weight: bold;');
+    </script>
+</body>
+</html>

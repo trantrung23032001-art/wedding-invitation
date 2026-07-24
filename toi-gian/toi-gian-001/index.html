@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thiệp Cưới - Hoàng Minh P & Phạm Thu Q</title>
+    <link href="https://fonts.googleapis.com/css2?family=Helvetica+Neue&family=Arial&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Helvetica Neue',sans-serif;background:#fff;min-height:100vh}
+        .minimal-header{background:#fff;padding:120px 20px;text-align:center;border-bottom:1px solid #e0e0e0}
+        .minimal-line{width:60px;height:2px;background:#000;margin:0 auto 30px}
+        .minimal-title{font-size:36px;color:#000;margin-bottom:8px;font-weight:300;letter-spacing:8px;text-transform:uppercase}
+        .minimal-couple{font-size:28px;color:#333;margin:25px 0;font-weight:300}
+        .minimal-date{color:#666;font-size:14px;letter-spacing:3px}
+        .container{max-width:700px;margin:0 auto;padding:80px 20px}
+        .section-title{font-size:18px;text-align:center;color:#000;margin-bottom:50px;letter-spacing:4px;text-transform:uppercase;font-weight:400}
+        .couple-minimal{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-bottom:60px}
+        .person-minimal{text-align:center}
+        .person-minimal .emoji{font-size:70px;margin-bottom:20px;display:block}
+        .person-minimal .name{font-size:22px;color:#000;margin-bottom:8px;font-weight:400}
+        .person-minimal .role{color:#999;font-size:11px;margin-bottom:15px;display:block;letter-spacing:2px;text-transform:uppercase}
+        .person-minimal .parents{font-size:12px;color:#666;line-height:2}
+        .event-minimal{background:#f8f8f8;padding:50px;text-align:center;margin-bottom:40px}
+        .event-minimal .icon{font-size:40px;margin-bottom:20px}
+        .event-minimal .title{font-size:20px;margin-bottom:20px;font-weight:400}
+        .event-minimal .info{margin:10px 0;color:#666;font-size:13px}
+        .btn-minimal{display:inline-block;margin-top:25px;padding:12px 35px;background:#000;color:#fff;text-decoration:none;font-size:12px;letter-spacing:2px}
+        .gallery-minimal{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:50px}
+        .gallery-minimal .item{aspect-ratio:1;background:#f0f0f0;display:flex;align-items:center;justify-content:center;font-size:28px}
+        .gallery-minimal .item:first-child{grid-column:span 2;grid-row:span 2}
+        .form-minimal{margin-bottom:50px}
+        .form-group{margin-bottom:25px}
+        .form-group label{display:block;color:#000;font-size:11px;margin-bottom:10px;letter-spacing:2px;text-transform:uppercase}
+        .form-group input,.form-group select,.form-group textarea{width:100%;padding:15px;border:1px solid #e0e0e0;font-size:13px}
+        .form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:#000}
+        .btn-submit-minimal{width:100%;padding:18px;background:#000;color:#fff;border:none;font-size:12px;letter-spacing:2px;text-transform:uppercase;cursor:pointer}
+        .countdown-minimal{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-bottom:60px}
+        .countdown-minimal .item{text-align:center}
+        .countdown-minimal .num{font-size:36px;font-weight:300;color:#000;display:block}
+        .countdown-minimal .label{font-size:10px;color:#999;letter-spacing:2px;text-transform:uppercase;margin-top:8px;display:block}
+        .footer-minimal{background:#000;color:#fff;text-align:center;padding:80px 20px}
+        .footer-minimal .thanks{font-size:14px;margin-bottom:20px;font-weight:300}
+        .footer-minimal .sig{font-size:32px;margin-bottom:30px;font-weight:300}
+        .share{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+        .share button{padding:10px 25px;border:none;background:#333;color:#fff;font-size:11px;cursor:pointer;letter-spacing:1px}
+        .btn-zalo{background:#0068FF}
+        .btn-fb{background:#1877F2}
+        .btn-copy{background:#666}
+        .music-btn{position:fixed;bottom:30px;right:30px;width:45px;height:45px;border-radius:50%;background:#000;border:none;cursor:pointer;z-index:1000}
+        .music-btn i{color:#fff;font-size:16px}
+        @media(max-width:768px){.couple-minimal{grid-template-columns:1fr}.gallery-minimal{grid-template-columns:repeat(2,1fr)}.gallery-minimal .item:first-child{grid-column:span 1;grid-row:span 1}.countdown-minimal{grid-template-columns:repeat(2,1fr)}}
+    </style>
+</head>
+<body>
+    <header class="minimal-header">
+        <div class="minimal-line"></div>
+        <h1 class="minimal-title">Minimalist</h1>
+        <p class="minimal-couple">Hoàng Minh P & Phạm Thu Q</p>
+        <p class="minimal-date">22 . 08 . 2026</p>
+    </header>
+    <div class="container">
+        <h2 class="section-title">Cô Dâu & Chú Rể</h2>
+        <div class="couple-minimal">
+            <div class="person-minimal">
+                <span class="emoji">🤵</span>
+                <h3 class="name">HOÀNG MINH P</h3>
+                <span class="role">Chú Rể</span>
+                <p class="parents">Con ông: Hoàng Minh AH<br>Và bà: Phạm Thị AI</p>
+            </div>
+            <div class="person-minimal">
+                <span class="emoji">👰</span>
+                <h3 class="name">PHẠM THU Q</h3>
+                <span class="role">Cô Dâu</span>
+                <p class="parents">Con ông: Phạm Văn AJ<br>Và bà: Lê Thị AK</p>
+            </div>
+        </div>
+        <h2 class="section-title">Thông Tin</h2>
+        <div class="event-minimal">
+            <div class="icon">🎨</div>
+            <h3 class="title">Gallery Nghệ Thuật</h3>
+            <p class="info">10:30 - 14:00 | 22.08.2026</p>
+            <p class="info">Gallery Nghệ Thuật</p>
+            <a href="#" class="btn-minimal">CHỈ ĐƯỜNG</a>
+        </div>
+        <h2 class="section-title">Khoảnh Khắc</h2>
+        <div class="gallery-minimal">
+            <div class="item">💕</div>
+            <div class="item">💑</div>
+            <div class="item">💍</div>
+            <div class="item">🌹</div>
+            <div class="item">💖</div>
+        </div>
+        <h2 class="section-title">Xác Nhận</h2>
+        <form class="form-minimal" id="rsvpForm">
+            <div class="form-group"><label>Họ và tên</label><input type="text" placeholder="Nhập họ tên" required></div>
+            <div class="form-group"><label>Số điện thoại</label><input type="tel" placeholder="Nhập số điện thoại" required></div>
+            <div class="form-group"><label>Số người</label><select><option>1 người</option><option>2 người</option><option>3 người</option><option>4 người</option></select></div>
+            <div class="form-group"><label>Lời chúc</label><textarea rows="3" placeholder="Viết lời chúc..."></textarea></div>
+            <button type="submit" class="btn-submit-minimal">Gửi Xác Nhận</button>
+        </form>
+        <h2 class="section-title">Đếm Ngược</h2>
+        <div class="countdown-minimal">
+            <div class="item"><span class="num" id="days">00</span><span class="label">Ngày</span></div>
+            <div class="item"><span class="num" id="hours">00</span><span class="label">Giờ</span></div>
+            <div class="item"><span class="num" id="minutes">00</span><span class="label">Phút</span></div>
+            <div class="item"><span class="num" id="seconds">00</span><span class="label">Giây</span></div>
+        </div>
+    </div>
+    <footer class="footer-minimal">
+        <p class="thanks">Trân trọng cảm ơn và kính mời!</p>
+        <p class="sig">P & Q</p>
+        <div class="share">
+            <button class="btn-zalo" onclick="shareToZalo()">Zalo</button>
+            <button class="btn-fb" onclick="shareToFacebook()">Facebook</button>
+            <button class="btn-copy" onclick="copyLink()">Copy Link</button>
+        </div>
+    </footer>
+    <button class="music-btn" onclick="toggleMusic()"><i class="fas fa-music"></i></button>
+    <audio id="weddingMusic" loop><source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg"></audio>
+    <script>
+        const weddingDate = new Date('2026-08-22T10:30:00');
+        function updateCountdown() {
+            const now = new Date();
+            const diff = weddingDate - now;
+            if (diff <= 0) return;
+            document.getElementById('days').textContent = Math.floor(diff / (1000*60*60*24));
+            document.getElementById('hours').textContent = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+            document.getElementById('minutes').textContent = Math.floor((diff % (1000*60*60)) / (1000*60));
+            document.getElementById('seconds').textContent = Math.floor((diff % (1000*60)) / 1000);
+        }
+        setInterval(updateCountdown, 1000);
+        let playing = false;
+        const audio = document.getElementById('weddingMusic');
+        function toggleMusic() { playing ? audio.pause() : audio.play(); playing = !playing; }
+        function shareToZalo() { window.open(`https://zalo.me/share?url=${encodeURIComponent(window.location.href)}`, '_blank'); }
+        function shareToFacebook() { window.open(`https://facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`, '_blank'); }
+        function copyLink() { navigator.clipboard.writeText(window.location.href).then(() => alert('✓ Đã copy link!')); }
+        document.getElementById('rsvpForm').addEventListener('submit', e => {
+            e.preventDefault();
+            alert('✓ Đã gửi xác nhận tham dự Hoàng Minh P & Phạm Thu Q!');
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>

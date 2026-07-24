@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thiệp Cưới - Võ Đình CV & Bùi Thị CW</title>
+    <link href="https://fonts.googleapis.com/css2?family=Homemade+Apple&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Homemade Apple', cursive; background: linear-gradient(180deg, #D7CCC8, #BCAAA4); min-height: 100vh; color: #3E2723; }
+        .rustic-header { background: linear-gradient(135deg, #8D6E63, #A1887F); padding: 90px 20px; text-align: center; border-radius: 0 0 20px 20px; position: relative; }
+        .rustic-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0.1; background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0L60 30L30 60L0 30z' fill='%235D4037' fill-opacity='1'/%3E%3C/svg%3E"); }
+        .rustic-leaf { font-size: 55px; margin-bottom: 18px; }
+        .rustic-title { font-size: 58px; color: #EFEBE9; margin-bottom: 12px; }
+        .rustic-couple { font-size: 40px; color: #D7CCC8; margin: 22px 0; }
+        .rustic-date { background: #EFEBE9; color: #3E2723; padding: 14px 40px; border-radius: 5px; display: inline-block; font-weight: 700; font-size: 18px; border: 2px solid #8D6E63; }
+        .container { max-width: 800px; margin: 0 auto; padding: 55px 20px; }
+        .section-title { font-size: 40px; text-align: center; color: #3E2723; margin-bottom: 42px; }
+        .couple-rustic { display: flex; align-items: center; justify-content: center; gap: 40px; margin-bottom: 42px; flex-wrap: wrap; }
+        .person-rustic { background: #EFEBE9; border-radius: 10px; padding: 30px; text-align: center; flex: 1; min-width: 240px; box-shadow: 0 4px 15px rgba(62,39,35,0.2); border: 2px dashed #8D6E63; }
+        .person-rustic .emoji { font-size: 70px; margin-bottom: 15px; }
+        .person-rustic .name { font-size: 28px; color: #3E2723; margin-bottom: 10px; }
+        .person-rustic .role { background: linear-gradient(135deg, #8D6E63, #A1887F); color: #EFEBE9; padding: 8px 20px; display: inline-block; margin-bottom: 15px; border-radius: 3px; }
+        .person-rustic .parents { font-size: 14px; color: #5D4037; line-height: 1.8; }
+        .heart-rustic { font-size: 50px; color: #8D6E63; }
+        .event-rustic { background: #EFEBE9; color: #3E2723; border-radius: 10px; padding: 40px; text-align: center; margin-bottom: 35px; border: 2px dashed #8D6E63; }
+        .event-rustic .icon { font-size: 50px; margin-bottom: 16px; }
+        .event-rustic .title { font-size: 28px; margin-bottom: 14px; }
+        .event-rustic .info { margin: 8px 0; }
+        .btn-rustic { display: inline-block; margin-top: 18px; padding: 12px 30px; background: #8D6E63; color: #EFEBE9; border-radius: 5px; text-decoration: none; font-weight: 700; }
+        .gallery-rustic { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 38px; }
+        .gallery-rustic .item { aspect-ratio: 1; background: #EFEBE9; border-radius: 5px; display: flex; align-items: center; justify-content: center; font-size: 38px; border: 2px dashed #8D6E63; }
+        .gallery-rustic .item:first-child { grid-row: span 2; }
+        .form-rustic { background: #EFEBE9; border-radius: 10px; padding: 40px; margin-bottom: 38px; border: 2px dashed #8D6E63; }
+        .form-group { margin-bottom: 16px; }
+        .form-group label { display: block; color: #3E2723; font-weight: 600; margin-bottom: 8px; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px; border: 2px solid #A1887F; border-radius: 5px; font-size: 14px; background: #D7CCC8; color: #3E2723; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: #8D6E63; }
+        .btn-submit-rustic { width: 100%; padding: 15px; background: linear-gradient(135deg, #8D6E63, #A1887F); color: #EFEBE9; border: none; border-radius: 5px; font-size: 15px; font-weight: 700; cursor: pointer; }
+        .countdown-rustic { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 38px; }
+        .countdown-rustic .item { background: #EFEBE9; border-radius: 5px; padding: 15px; text-align: center; border: 2px dashed #8D6E63; }
+        .countdown-rustic .num { font-size: 28px; font-weight: 700; color: #3E2723; display: block; }
+        .countdown-rustic .label { font-size: 10px; color: #5D4037; }
+        .footer-rustic { background: linear-gradient(135deg, #8D6E63, #A1887F); color: #EFEBE9; text-align: center; padding: 48px 20px; }
+        .footer-rustic .heart { font-size: 46px; margin-bottom: 14px; }
+        .footer-rustic .thanks { font-size: 16px; margin-bottom: 14px; }
+        .footer-rustic .sig { font-size: 40px; margin-bottom: 24px; }
+        .share { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+        .share button { padding: 10px 22px; border: none; border-radius: 5px; font-size: 13px; cursor: pointer; }
+        .btn-zalo { background: #0068FF; color: #fff; }
+        .btn-fb { background: #1877F2; color: #fff; }
+        .btn-copy { background: #EFEBE9; color: #3E2723; }
+        .music-btn { position: fixed; bottom: 30px; right: 30px; width: 52px; height: 52px; border-radius: 50%; background: linear-gradient(135deg, #8D6E63, #A1887F); border: none; cursor: pointer; z-index: 1000; }
+        .music-btn i { color: #EFEBE9; font-size: 20px; }
+        @media (max-width: 768px) { .couple-rustic { flex-direction: column; } .gallery-rustic { grid-template-columns: repeat(2, 1fr); } .gallery-rustic .item:first-child { grid-row: span 1; } .countdown-rustic { grid-template-columns: repeat(2, 1fr); } }
+    </style>
+</head>
+<body>
+    <header class="rustic-header">
+        <div class="rustic-bg"></div>
+        <div class="rustic-leaf">🍂</div>
+        <h1 class="rustic-title">Rustic Romance</h1>
+        <p class="rustic-couple">Võ Đình CV & Bùi Thị CW</p>
+        <p class="rustic-date">23.08.2029</p>
+    </header>
+    <div class="container">
+        <h2 class="section-title">Cô Dâu & Chú Rể</h2>
+        <div class="couple-rustic">
+            <div class="person-rustic">
+                <div class="emoji">🤵</div>
+                <h3 class="name">VÕ ĐÌNH CV</h3>
+                <span class="role">Chú Rể</span>
+                <p class="parents">Con ông: Võ Đình HD<br>Và bà: Bùi Thị HE</p>
+            </div>
+            <div class="heart-rustic">🤎</div>
+            <div class="person-rustic">
+                <div class="emoji">👰</div>
+                <h3 class="name">BÙI THỊ CW</h3>
+                <span class="role">Cô Dâu</span>
+                <p class="parents">Con ông: Bùi Văn HF<br>Và bà: Võ Thị HG</p>
+            </div>
+        </div>
+        <h2 class="section-title">Thông Tin Tiệc Cưới</h2>
+        <div class="event-rustic">
+            <div class="icon">🌻</div>
+            <h3 class="title">Vườn Cổ Tích</h3>
+            <p class="info">⏰ 10:30 - 14:00</p>
+            <p class="info">📅 23.08.2029</p>
+            <p class="info">📍 Nông Trại Hạnh Phúc</p>
+            <a href="#" class="btn-rustic">📍 Chỉ Đường</a>
+        </div>
+        <h2 class="section-title">Khoảnh Khắc</h2>
+        <div class="gallery-rustic">
+            <div class="item">💕</div>
+            <div class="item">💑</div>
+            <div class="item">💍</div>
+            <div class="item">🌹</div>
+            <div class="item">💖</div>
+        </div>
+        <h2 class="section-title">Xác Nhận Tham Dự</h2>
+        <form class="form-rustic" id="rsvpForm">
+            <div class="form-group"><label>Họ và tên</label><input type="text" placeholder="Nhập họ tên" required></div>
+            <div class="form-group"><label>Số điện thoại</label><input type="tel" placeholder="Nhập số điện thoại" required></div>
+            <div class="form-group"><label>Số người</label><select><option>1 người</option><option>2 người</option><option>3 người</option><option>4 người</option></select></div>
+            <div class="form-group"><label>Lời chúc</label><textarea rows="3" placeholder="Viết lời chúc..."></textarea></div>
+            <button type="submit" class="btn-submit-rustic">💌 Gửi Xác Nhận</button>
+        </form>
+        <h2 class="section-title">Đếm Ngược</h2>
+        <div class="countdown-rustic">
+            <div class="item"><span class="num" id="days">00</span><span class="label">Ngày</span></div>
+            <div class="item"><span class="num" id="hours">00</span><span class="label">Giờ</span></div>
+            <div class="item"><span class="num" id="minutes">00</span><span class="label">Phút</span></div>
+            <div class="item"><span class="num" id="seconds">00</span><span class="label">Giây</span></div>
+        </div>
+    </div>
+    <footer class="footer-rustic">
+        <div class="heart">🌿</div>
+        <p class="thanks">Trân trọng cảm ơn và kính mời!</p>
+        <p class="sig">CV & CW</p>
+        <div class="share">
+            <button class="btn-zalo" onclick="shareToZalo()"><i class="fab fa-zalo"></i> Chia Sẻ</button>
+            <button class="btn-fb" onclick="shareToFacebook()"><i class="fab fa-facebook"></i> Chia Sẻ</button>
+            <button class="btn-copy" onclick="copyLink()"><i class="fas fa-link"></i> Copy Link</button>
+        </div>
+    </footer>
+    <button class="music-btn" onclick="toggleMusic()"><i class="fas fa-music"></i></button>
+    <audio id="weddingMusic" loop><source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg"></audio>
+    <script>
+        const weddingDate = new Date('2029-08-23T10:30:00');
+        function updateCountdown() {
+            const now = new Date();
+            const diff = weddingDate - now;
+            if (diff <= 0) return;
+            document.getElementById('days').textContent = Math.floor(diff / (1000*60*60*24));
+            document.getElementById('hours').textContent = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+            document.getElementById('minutes').textContent = Math.floor((diff % (1000*60*60)) / (1000*60));
+            document.getElementById('seconds').textContent = Math.floor((diff % (1000*60)) / 1000);
+        }
+        setInterval(updateCountdown, 1000);
+        let playing = false;
+        const audio = document.getElementById('weddingMusic');
+        function toggleMusic() { playing ? audio.pause() : audio.play(); playing = !playing; }
+        function shareToZalo() { window.open(`https://zalo.me/share?url=${encodeURIComponent(window.location.href)}`, '_blank'); }
+        function shareToFacebook() { window.open(`https://facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`, '_blank'); }
+        function copyLink() { navigator.clipboard.writeText(window.location.href).then(() => alert('✓ Đã copy link!')); }
+        document.getElementById('rsvpForm').addEventListener('submit', e => {
+            e.preventDefault();
+            alert('✓ Đã gửi xác nhận tham dự Võ Đình CV & Bùi Thị CW!');
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>

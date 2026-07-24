@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thiệp Cưới - Võ Đình AD & Bùi Thị AE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Orbitron', sans-serif; background: linear-gradient(180deg, #0D0D0D, #1A1A2E); min-height: 100vh; color: #00FFFF; }
+        .space-header { background: linear-gradient(135deg, #1A1A2E, #16213E); padding: 100px 20px; text-align: center; position: relative; overflow: hidden; }
+        .space-header::before { content: '✨'; position: absolute; top: 10%; left: 10%; font-size: 30px; animation: twinkle 2s infinite; }
+        .space-header::after { content: '⭐'; position: absolute; bottom: 20%; right: 15%; font-size: 40px; animation: twinkle 3s infinite; }
+        @keyframes twinkle { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+        .space-rocket { font-size: 60px; margin-bottom: 20px; animation: float 3s infinite; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+        .space-title { font-size: 56px; color: #00FFFF; margin-bottom: 15px; text-shadow: 0 0 20px #00FFFF, 0 0 40px #00FFFF; }
+        .space-couple { font-size: 38px; color: #FF00FF; margin: 25px 0; text-shadow: 0 0 15px #FF00FF; }
+        .space-date { background: linear-gradient(135deg, #00FFFF, #FF00FF); color: #000; padding: 15px 45px; border-radius: 30px; display: inline-block; font-weight: 700; font-size: 20px; box-shadow: 0 0 30px rgba(0,255,255,0.5); }
+        .container { max-width: 820px; margin: 0 auto; padding: 60px 20px; }
+        .section-title { font-size: 36px; text-align: center; color: #00FFFF; margin-bottom: 45px; text-shadow: 0 0 10px #00FFFF; }
+        .couple-space { display: grid; grid-template-columns: 1fr 1fr; gap: 45px; margin-bottom: 45px; }
+        .person-space { background: linear-gradient(135deg, #1A1A2E, #16213E); border: 2px solid #00FFFF; padding: 35px; text-align: center; border-radius: 15px; box-shadow: 0 0 25px rgba(0,255,255,0.2); }
+        .person-space .emoji { font-size: 70px; margin-bottom: 18px; }
+        .person-space .name { font-size: 28px; color: #00FFFF; margin-bottom: 12px; }
+        .person-space .role { background: linear-gradient(135deg, #FF00FF, #9932CC); color: #fff; padding: 8px 25px; border-radius: 20px; display: inline-block; margin-bottom: 18px; }
+        .person-space .parents { font-size: 14px; color: #888; line-height: 2; }
+        .heart-space { font-size: 55px; color: #FF00FF; align-self: center; animation: pulse 1.5s infinite; }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); } }
+        .event-space { background: linear-gradient(135deg, #1A1A2E, #16213E); color: #00FFFF; border-radius: 20px; padding: 45px; text-align: center; margin-bottom: 38px; border: 2px solid #00FFFF; box-shadow: 0 0 30px rgba(0,255,255,0.2); }
+        .event-space .icon { font-size: 58px; margin-bottom: 20px; }
+        .event-space .title { font-size: 30px; margin-bottom: 18px; }
+        .event-space .info { margin: 10px 0; }
+        .btn-space { display: inline-block; margin-top: 22px; padding: 15px 35px; background: linear-gradient(135deg, #00FFFF, #FF00FF); color: #000; border-radius: 25px; text-decoration: none; font-weight: 700; }
+        .gallery-space { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-bottom: 42px; }
+        .gallery-space .item { aspect-ratio: 1; background: linear-gradient(135deg, #1A1A2E, #16213E); border-radius: 15px; display: flex; align-items: center; justify-content: center; font-size: 40px; border: 2px solid #00FFFF; cursor: pointer; transition: transform 0.3s, box-shadow 0.3s; }
+        .gallery-space .item:hover { transform: scale(1.1); box-shadow: 0 0 20px rgba(0,255,255,0.4); }
+        .gallery-space .item:first-child { grid-row: span 2; }
+        .form-space { background: linear-gradient(135deg, #1A1A2E, #16213E); border: 2px solid #00FFFF; border-radius: 20px; padding: 42px; margin-bottom: 42px; box-shadow: 0 0 30px rgba(0,255,255,0.15); }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; color: #00FFFF; font-weight: 600; margin-bottom: 10px; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 15px; border: 2px solid #00FFFF; border-radius: 12px; font-size: 14px; background: #0D0D0D; color: #00FFFF; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; box-shadow: 0 0 15px rgba(0,255,255,0.3); }
+        .btn-submit-space { width: 100%; padding: 18px; background: linear-gradient(135deg, #00FFFF, #FF00FF); color: #000; border: none; border-radius: 20px; font-size: 15px; font-weight: 700; cursor: pointer; }
+        .countdown-space { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-bottom: 42px; }
+        .countdown-space .item { background: linear-gradient(135deg, #1A1A2E, #16213E); border: 2px solid #00FFFF; border-radius: 12px; padding: 18px; text-align: center; }
+        .countdown-space .num { font-size: 32px; font-weight: 700; color: #00FFFF; display: block; }
+        .countdown-space .label { font-size: 12px; color: #888; }
+        .footer-space { background: linear-gradient(135deg, #1A1A2E, #16213E); color: #00FFFF; text-align: center; padding: 55px 20px; border-top: 2px solid #00FFFF; }
+        .footer-space .heart { font-size: 50px; margin-bottom: 16px; }
+        .footer-space .thanks { font-size: 17px; margin-bottom: 16px; }
+        .footer-space .sig { font-size: 42px; margin-bottom: 28px; }
+        .share { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+        .share button { padding: 12px 26px; border: none; border-radius: 20px; font-size: 13px; cursor: pointer; font-weight: 600; }
+        .btn-zalo { background: #0068FF; color: #fff; }
+        .btn-fb { background: #1877F2; color: #fff; }
+        .btn-copy { background: linear-gradient(135deg, #00FFFF, #FF00FF); color: #000; }
+        .music-btn { position: fixed; bottom: 30px; right: 30px; width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, #00FFFF, #FF00FF); border: none; cursor: pointer; z-index: 1000; box-shadow: 0 0 25px rgba(0,255,255,0.5); }
+        .music-btn i { color: #000; font-size: 22px; }
+        @media (max-width: 768px) { .couple-space { grid-template-columns: 1fr; } .gallery-space { grid-template-columns: repeat(2, 1fr); } .gallery-space .item:first-child { grid-row: span 1; } .countdown-space { grid-template-columns: repeat(2, 1fr); } }
+    </style>
+</head>
+<body>
+    <header class="space-header">
+        <div class="space-rocket">🚀</div>
+        <h1 class="space-title">Space Love</h1>
+        <p class="space-couple">Võ Đình AD & Bùi Thị AE</p>
+        <p class="space-date">03.03.2027</p>
+    </header>
+    <div class="container">
+        <h2 class="section-title">Cô Dâu & Chú Rể</h2>
+        <div class="couple-space">
+            <div class="person-space">
+                <div class="emoji">🤵</div>
+                <h3 class="name">VÕ ĐÌNH AD</h3>
+                <span class="role">Chú Rể</span>
+                <p class="parents">Con ông: Võ Đình BJ<br>Và bà: Bùi Thị BK</p>
+            </div>
+            <div class="heart-space">💜</div>
+            <div class="person-space">
+                <div class="emoji">👰</div>
+                <h3 class="name">BÙI THỊ AE</h3>
+                <span class="role">Cô Dâu</span>
+                <p class="parents">Con ông: Bùi Văn BL<br>Và bà: Võ Thị BM</p>
+            </div>
+        </div>
+        <h2 class="section-title">Thông Tin Tiệc Cưới</h2>
+        <div class="event-space">
+            <div class="icon">🛸</div>
+            <h3 class="title">Trạm Không Gian</h3>
+            <p class="info">⏰ 10:30 - 14:00</p>
+            <p class="info">📅 03.03.2027</p>
+            <p class="info">📍 Trạm Không Gian</p>
+            <a href="#" class="btn-space">📍 Chỉ Đường</a>
+        </div>
+        <h2 class="section-title">Khoảnh Khắc</h2>
+        <div class="gallery-space">
+            <div class="item">💕</div>
+            <div class="item">💑</div>
+            <div class="item">💍</div>
+            <div class="item">🌹</div>
+            <div class="item">💖</div>
+        </div>
+        <h2 class="section-title">Xác Nhận Tham Dự</h2>
+        <form class="form-space" id="rsvpForm">
+            <div class="form-group"><label>Họ và tên</label><input type="text" placeholder="Nhập họ tên" required></div>
+            <div class="form-group"><label>Số điện thoại</label><input type="tel" placeholder="Nhập số điện thoại" required></div>
+            <div class="form-group"><label>Số người</label><select><option>1 người</option><option>2 người</option><option>3 người</option><option>4 người</option></select></div>
+            <div class="form-group"><label>Lời chúc</label><textarea rows="3" placeholder="Viết lời chúc..."></textarea></div>
+            <button type="submit" class="btn-submit-space">💌 Gửi Xác Nhận</button>
+        </form>
+        <h2 class="section-title">Đếm Ngược</h2>
+        <div class="countdown-space">
+            <div class="item"><span class="num" id="days">00</span><span class="label">Ngày</span></div>
+            <div class="item"><span class="num" id="hours">00</span><span class="label">Giờ</span></div>
+            <div class="item"><span class="num" id="minutes">00</span><span class="label">Phút</span></div>
+            <div class="item"><span class="num" id="seconds">00</span><span class="label">Giây</span></div>
+        </div>
+    </div>
+    <footer class="footer-space">
+        <div class="heart">🚀</div>
+        <p class="thanks">Trân trọng cảm ơn và kính mời!</p>
+        <p class="sig">AD & AE</p>
+        <div class="share">
+            <button class="btn-zalo" onclick="shareToZalo()"><i class="fab fa-zalo"></i> Chia Sẻ</button>
+            <button class="btn-fb" onclick="shareToFacebook()"><i class="fab fa-facebook"></i> Chia Sẻ</button>
+            <button class="btn-copy" onclick="copyLink()"><i class="fas fa-link"></i> Copy Link</button>
+        </div>
+    </footer>
+    <button class="music-btn" onclick="toggleMusic()"><i class="fas fa-music"></i></button>
+    <audio id="weddingMusic" loop><source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg"></audio>
+    <script>
+        const weddingDate = new Date('2027-03-03T10:30:00');
+        function updateCountdown() {
+            const now = new Date();
+            const diff = weddingDate - now;
+            if (diff <= 0) return;
+            document.getElementById('days').textContent = Math.floor(diff / (1000*60*60*24));
+            document.getElementById('hours').textContent = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+            document.getElementById('minutes').textContent = Math.floor((diff % (1000*60*60)) / (1000*60));
+            document.getElementById('seconds').textContent = Math.floor((diff % (1000*60)) / 1000);
+        }
+        setInterval(updateCountdown, 1000);
+        let playing = false;
+        const audio = document.getElementById('weddingMusic');
+        function toggleMusic() { playing ? audio.pause() : audio.play(); playing = !playing; }
+        function shareToZalo() { window.open(`https://zalo.me/share?url=${encodeURIComponent(window.location.href)}`, '_blank'); }
+        function shareToFacebook() { window.open(`https://facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`, '_blank'); }
+        function copyLink() { navigator.clipboard.writeText(window.location.href).then(() => alert('✓ Đã copy link!')); }
+        document.getElementById('rsvpForm').addEventListener('submit', e => {
+            e.preventDefault();
+            alert('✓ Đã gửi xác nhận tham dự Võ Đình AD & Bùi Thị AE!');
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>

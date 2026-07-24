@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thiệp Cưới - Võ Đình DB & Bùi Thị DC</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="responsive.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Kalam', cursive; background: linear-gradient(180deg, #FFF8E1, #FFECB3); min-height: 100vh; color: #5D4037; }
+        .vintage-header { background: linear-gradient(135deg, #FFA000, #FFB74D); padding: 90px 20px; text-align: center; border-radius: 0 0 100px 100px; }
+        .vintage-frame { font-size: 55px; margin-bottom: 18px; }
+        .vintage-title { font-size: 58px; color: #fff; margin-bottom: 12px; }
+        .vintage-couple { font-size: 40px; color: #FFF8E1; margin: 22px 0; }
+        .vintage-date { background: #fff; color: #FF6F00; padding: 14px 40px; border-radius: 10px; display: inline-block; font-weight: 700; font-size: 18px; border: 2px solid #FFA000; }
+        .container { max-width: 800px; margin: 0 auto; padding: 55px 20px; }
+        .section-title { font-size: 40px; text-align: center; color: #FF6F00; margin-bottom: 42px; }
+        .couple-vintage { display: flex; align-items: center; justify-content: center; gap: 40px; margin-bottom: 42px; flex-wrap: wrap; }
+        .person-vintage { background: #fff; border-radius: 15px; padding: 30px; text-align: center; flex: 1; min-width: 240px; box-shadow: 0 8px 20px rgba(255,160,0,0.3); border: 3px solid #FFB74D; }
+        .person-vintage .emoji { font-size: 70px; margin-bottom: 15px; }
+        .person-vintage .name { font-size: 28px; color: #FF6F00; margin-bottom: 10px; }
+        .person-vintage .role { background: linear-gradient(135deg, #FFA000, #FFB74D); color: #fff; padding: 8px 20px; border-radius: 15px; display: inline-block; margin-bottom: 15px; }
+        .person-vintage .parents { font-size: 14px; color: #666; line-height: 1.8; }
+        .heart-vintage { font-size: 50px; color: #FFA000; }
+        .event-vintage { background: linear-gradient(135deg, #FFA000, #FFB74D); color: #fff; border-radius: 15px; padding: 40px; text-align: center; margin-bottom: 35px; }
+        .event-vintage .icon { font-size: 50px; margin-bottom: 16px; }
+        .event-vintage .title { font-size: 28px; margin-bottom: 14px; }
+        .event-vintage .info { margin: 8px 0; }
+        .btn-vintage { display: inline-block; margin-top: 18px; padding: 12px 30px; background: #fff; color: #FF6F00; border-radius: 15px; text-decoration: none; font-weight: 700; }
+        .gallery-vintage { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 38px; }
+        .gallery-vintage .item { aspect-ratio: 1; background: #fff; border-radius: 15px; display: flex; align-items: center; justify-content: center; font-size: 38px; border: 3px solid #FFB74D; }
+        .gallery-vintage .item:first-child { grid-row: span 2; }
+        .form-vintage { background: #fff; border-radius: 15px; padding: 40px; margin-bottom: 38px; border: 3px solid #FFB74D; }
+        .form-group { margin-bottom: 16px; }
+        .form-group label { display: block; color: #FF6F00; font-weight: 600; margin-bottom: 8px; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px; border: 2px solid #FFB74D; border-radius: 15px; font-size: 14px; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: #FFA000; }
+        .btn-submit-vintage { width: 100%; padding: 15px; background: linear-gradient(135deg, #FFA000, #FFB74D); color: #fff; border: none; border-radius: 15px; font-size: 15px; font-weight: 700; cursor: pointer; }
+        .countdown-vintage { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 38px; }
+        .countdown-vintage .item { background: #fff; border-radius: 15px; padding: 15px; text-align: center; border: 2px solid #FFB74D; }
+        .countdown-vintage .num { font-size: 28px; font-weight: 700; color: #FF6F00; display: block; }
+        .countdown-vintage .label { font-size: 10px; color: #666; }
+        .footer-vintage { background: linear-gradient(135deg, #FFA000, #FFB74D); color: #fff; text-align: center; padding: 48px 20px; }
+        .footer-vintage .heart { font-size: 46px; margin-bottom: 14px; }
+        .footer-vintage .thanks { font-size: 15px; margin-bottom: 14px; }
+        .footer-vintage .sig { font-size: 40px; margin-bottom: 24px; }
+        .share { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+        .share button { padding: 10px 22px; border: none; border-radius: 15px; font-size: 12px; cursor: pointer; }
+        .btn-zalo { background: #0068FF; color: #fff; }
+        .btn-fb { background: #1877F2; color: #fff; }
+        .btn-copy { background: #fff; color: #FF6F00; }
+        .music-btn { position: fixed; bottom: 30px; right: 30px; width: 52px; height: 52px; border-radius: 50%; background: linear-gradient(135deg, #FFA000, #FFB74D); border: none; cursor: pointer; z-index: 1000; }
+        .music-btn i { color: #fff; font-size: 20px; }
+        @media (max-width: 768px) { 
+            .vintage-header { padding: 60px 15px; }
+            .vintage-frame { font-size: 40px; }
+            .vintage-title { font-size: 40px; }
+            .vintage-couple { font-size: 28px; }
+            .vintage-date { font-size: 16px; padding: 12px 25px; }
+            .container { padding: 35px 15px; }
+            .section-title { font-size: 28px; margin-bottom: 30px; }
+            .couple-vintage { gap: 20px; }
+            .person-vintage { min-width: 100%; padding: 20px; }
+            .person-vintage .emoji { font-size: 50px; }
+            .person-vintage .name { font-size: 22px; }
+            .heart-vintage { font-size: 35px; }
+            .event-vintage { padding: 25px 15px; }
+            .event-vintage .icon { font-size: 35px; }
+            .event-vintage .title { font-size: 22px; }
+            .gallery-vintage { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+            .gallery-vintage .item:first-child { grid-row: span 1; }
+            .gallery-vintage .item { font-size: 28px; }
+            .form-vintage { padding: 25px 15px; }
+            .countdown-vintage { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+            .countdown-vintage .item { padding: 12px 8px; }
+            .countdown-vintage .num { font-size: 22px; }
+            .countdown-vintage .label { font-size: 9px; }
+            .footer-vintage { padding: 35px 15px; }
+            .footer-vintage .heart { font-size: 35px; }
+            .footer-vintage .thanks { font-size: 13px; }
+            .footer-vintage .sig { font-size: 28px; }
+            .share { gap: 8px; }
+            .share button { padding: 8px 16px; font-size: 11px; }
+            .music-btn { width: 45px; height: 45px; bottom: 20px; right: 20px; }
+        }
+        @media (max-width: 480px) {
+            .vintage-title { font-size: 32px; }
+            .vintage-couple { font-size: 22px; }
+            .gallery-vintage { grid-template-columns: 1fr; }
+            .countdown-vintage { grid-template-columns: repeat(2, 1fr); }
+            .couple-vintage { flex-direction: column; }
+            .person-vintage { min-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <header class="vintage-header">
+        <div class="vintage-frame">🖼️</div>
+        <h1 class="vintage-title">Vintage Love</h1>
+        <p class="vintage-couple">Võ Đình DB & Bùi Thị DC</p>
+        <p class="vintage-date">13.09.2029</p>
+    </header>
+    <div class="container">
+        <h2 class="section-title">Cô Dâu & Chú Rể</h2>
+        <div class="couple-vintage">
+            <div class="person-vintage">
+                <div class="emoji">🤵</div>
+                <h3 class="name">VÕ ĐÌNH DB</h3>
+                <span class="role">Chú Rể</span>
+                <p class="parents">Con ông: Võ Đình HP<br>Và bà: Bùi Thị HQ</p>
+            </div>
+            <div class="heart-vintage">🧡</div>
+            <div class="person-vintage">
+                <div class="emoji">👰</div>
+                <h3 class="name">BÙI THỊ DC</h3>
+                <span class="role">Cô Dâu</span>
+                <p class="parents">Con ông: Bùi Văn HR<br>Và bà: Võ Thị HS</p>
+            </div>
+        </div>
+        <h2 class="section-title">Thông Tin Tiệc Cưới</h2>
+        <div class="event-vintage">
+            <div class="icon">📻</div>
+            <h3 class="title">Thời Gian Vintage</h3>
+            <p class="info">⏰ 10:30 - 14:00</p>
+            <p class="info">📅 13.09.2029</p>
+            <p class="info">📍 Phố Cổ Ngày Xưa</p>
+            <a href="#" class="btn-vintage">📍 Chỉ Đường</a>
+        </div>
+        <h2 class="section-title">Khoảnh Khắc</h2>
+        <div class="gallery-vintage">
+            <div class="item">💕</div>
+            <div class="item">💑</div>
+            <div class="item">💍</div>
+            <div class="item">🌹</div>
+            <div class="item">💖</div>
+        </div>
+        <h2 class="section-title">Xác Nhận Tham Dự</h2>
+        <form class="form-vintage" id="rsvpForm">
+            <div class="form-group"><label>Họ và tên</label><input type="text" placeholder="Nhập họ tên" required></div>
+            <div class="form-group"><label>Số điện thoại</label><input type="tel" placeholder="Nhập số điện thoại" required></div>
+            <div class="form-group"><label>Số người</label><select><option>1 người</option><option>2 người</option><option>3 người</option><option>4 người</option></select></div>
+            <div class="form-group"><label>Lời chúc</label><textarea rows="3" placeholder="Viết lời chúc..."></textarea></div>
+            <button type="submit" class="btn-submit-vintage">💌 Gửi Xác Nhận</button>
+        </form>
+        <h2 class="section-title">Đếm Ngược</h2>
+        <div class="countdown-vintage">
+            <div class="item"><span class="num" id="days">00</span><span class="label">Ngày</span></div>
+            <div class="item"><span class="num" id="hours">00</span><span class="label">Giờ</span></div>
+            <div class="item"><span class="num" id="minutes">00</span><span class="label">Phút</span></div>
+            <div class="item"><span class="num" id="seconds">00</span><span class="label">Giây</span></div>
+        </div>
+    </div>
+    <footer class="footer-vintage">
+        <div class="heart">💛</div>
+        <p class="thanks">Trân trọng cảm ơn và kính mời!</p>
+        <p class="sig">DB & DC</p>
+        <div class="share">
+            <button class="btn-zalo" onclick="shareToZalo()"><i class="fab fa-zalo"></i> Chia Sẻ</button>
+            <button class="btn-fb" onclick="shareToFacebook()"><i class="fab fa-facebook"></i> Chia Sẻ</button>
+            <button class="btn-copy" onclick="copyLink()"><i class="fas fa-link"></i> Copy Link</button>
+        </div>
+    </footer>
+    <button class="music-btn" onclick="toggleMusic()"><i class="fas fa-music"></i></button>
+    <audio id="weddingMusic" loop><source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg"></audio>
+    <script src="hamburger-menu.js"></script>
+    <script>
+        const weddingDate = new Date('2029-09-13T10:30:00');
+        function updateCountdown() {
+            const now = new Date();
+            const diff = weddingDate - now;
+            if (diff <= 0) return;
+            document.getElementById('days').textContent = Math.floor(diff / (1000*60*60*24));
+            document.getElementById('hours').textContent = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+            document.getElementById('minutes').textContent = Math.floor((diff % (1000*60*60)) / (1000*60));
+            document.getElementById('seconds').textContent = Math.floor((diff % (1000*60)) / 1000);
+        }
+        setInterval(updateCountdown, 1000);
+        let playing = false;
+        const audio = document.getElementById('weddingMusic');
+        function toggleMusic() { playing ? audio.pause() : audio.play(); playing = !playing; }
+        function shareToZalo() { window.open(`https://zalo.me/share?url=${encodeURIComponent(window.location.href)}`, '_blank'); }
+        function shareToFacebook() { window.open(`https://facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`, '_blank'); }
+        function copyLink() { navigator.clipboard.writeText(window.location.href).then(() => alert('✓ Đã copy link!')); }
+        document.getElementById('rsvpForm').addEventListener('submit', e => {
+            e.preventDefault();
+            alert('✓ Đã gửi xác nhận tham dự Võ Đình DB & Bùi Thị DC!');
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>

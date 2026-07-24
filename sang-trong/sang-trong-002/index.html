@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thiệp Cưới - Hoàng Văn Z & Đặng Thị AA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Cinzel', serif; background: linear-gradient(180deg, #2C1810, #5D4037); min-height: 100vh; color: #D7CCC8; }
+        .royal-header { background: linear-gradient(135deg, #8B0000, #B22222); padding: 100px 20px; text-align: center; border: 5px solid #FFD700; }
+        .royal-crown { font-size: 65px; margin-bottom: 20px; }
+        .royal-title { font-size: 58px; color: #FFD700; margin-bottom: 15px; text-shadow: 3px 3px 6px rgba(0,0,0,0.5); }
+        .royal-couple { font-size: 38px; color: #FFF8DC; margin: 25px 0; }
+        .royal-date { background: #FFD700; color: #8B0000; padding: 16px 45px; border-radius: 5px; display: inline-block; font-weight: 700; font-size: 20px; }
+        .container { max-width: 820px; margin: 0 auto; padding: 60px 20px; }
+        .section-title { font-size: 36px; text-align: center; color: #FFD700; margin-bottom: 45px; border-bottom: 3px solid #FFD700; padding-bottom: 18px; }
+        .couple-royal { display: grid; grid-template-columns: 1fr 1fr; gap: 45px; margin-bottom: 45px; }
+        .person-royal { background: #3E2723; border: 3px solid #FFD700; padding: 35px; text-align: center; border-radius: 10px; }
+        .person-royal .emoji { font-size: 72px; margin-bottom: 18px; }
+        .person-royal .name { font-size: 28px; color: #FFD700; margin-bottom: 12px; }
+        .person-royal .role { background: #8B0000; color: #FFD700; padding: 8px 25px; border-radius: 5px; display: inline-block; margin-bottom: 18px; }
+        .person-royal .parents { font-size: 14px; color: #A1887F; line-height: 2; }
+        .heart-royal { font-size: 55px; color: #FFD700; align-self: center; }
+        .event-royal { background: linear-gradient(135deg, #8B0000, #B22222); color: #FFD700; border-radius: 10px; padding: 45px; text-align: center; margin-bottom: 38px; border: 3px solid #FFD700; }
+        .event-royal .icon { font-size: 58px; margin-bottom: 20px; }
+        .event-royal .title { font-size: 30px; margin-bottom: 18px; }
+        .event-royal .info { margin: 10px 0; }
+        .btn-royal { display: inline-block; margin-top: 22px; padding: 15px 35px; background: #FFD700; color: #8B0000; border-radius: 5px; text-decoration: none; font-weight: 700; }
+        .gallery-royal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-bottom: 42px; }
+        .gallery-royal .item { aspect-ratio: 1; background: #8B0000; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 40px; border: 2px solid #FFD700; }
+        .gallery-royal .item:first-child { grid-row: span 2; }
+        .form-royal { background: #3E2723; border: 3px solid #FFD700; border-radius: 10px; padding: 42px; margin-bottom: 42px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; color: #FFD700; font-weight: 600; margin-bottom: 10px; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 15px; border: 2px solid #FFD700; border-radius: 8px; font-size: 14px; background: #2C1810; color: #FFD700; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: #B22222; }
+        .btn-submit-royal { width: 100%; padding: 18px; background: linear-gradient(135deg, #8B0000, #B22222); color: #FFD700; border: 2px solid #FFD700; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; }
+        .countdown-royal { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-bottom: 42px; }
+        .countdown-royal .item { background: #3E2723; border: 2px solid #FFD700; border-radius: 8px; padding: 18px; text-align: center; }
+        .countdown-royal .num { font-size: 32px; font-weight: 700; color: #FFD700; display: block; }
+        .countdown-royal .label { font-size: 12px; color: #A1887F; }
+        .footer-royal { background: linear-gradient(135deg, #8B0000, #B22222); color: #FFD700; text-align: center; padding: 55px 20px; border: 5px solid #FFD700; }
+        .footer-royal .heart { font-size: 50px; margin-bottom: 16px; }
+        .footer-royal .thanks { font-size: 17px; margin-bottom: 16px; }
+        .footer-royal .sig { font-size: 42px; margin-bottom: 28px; }
+        .share { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+        .share button { padding: 12px 26px; border: none; border-radius: 8px; font-size: 13px; cursor: pointer; font-weight: 600; }
+        .btn-zalo { background: #0068FF; color: #fff; }
+        .btn-fb { background: #1877F2; color: #fff; }
+        .btn-copy { background: #FFD700; color: #8B0000; }
+        .music-btn { position: fixed; bottom: 30px; right: 30px; width: 56px; height: 56px; border-radius: 50%; background: #8B0000; border: 3px solid #FFD700; cursor: pointer; z-index: 1000; }
+        .music-btn i { color: #FFD700; font-size: 22px; }
+        @media (max-width: 768px) { .couple-royal { grid-template-columns: 1fr; } .gallery-royal { grid-template-columns: repeat(2, 1fr); } .gallery-royal .item:first-child { grid-row: span 1; } .countdown-royal { grid-template-columns: repeat(2, 1fr); } }
+    </style>
+</head>
+<body>
+    <header class="royal-header">
+        <div class="royal-crown">👑</div>
+        <h1 class="royal-title">Royal Wedding</h1>
+        <p class="royal-couple">Hoàng Văn Z & Đặng Thị AA</p>
+        <p class="royal-date">20.01.2027</p>
+    </header>
+    <div class="container">
+        <h2 class="section-title">Cô Dâu & Chú Rể</h2>
+        <div class="couple-royal">
+            <div class="person-royal">
+                <div class="emoji">🤵</div>
+                <h3 class="name">HOÀNG VĂN Z</h3>
+                <span class="role">Chú Rể</span>
+                <p class="parents">Con ông: Hoàng Văn BB<br>Và bà: Đặng Thị BC</p>
+            </div>
+            <div class="heart-royal">💛</div>
+            <div class="person-royal">
+                <div class="emoji">👰</div>
+                <h3 class="name">ĐẶNG THỊ AA</h3>
+                <span class="role">Cô Dâu</span>
+                <p class="parents">Con ông: Đặng Văn BD<br>Và bà: Hoàng Thị BE</p>
+            </div>
+        </div>
+        <h2 class="section-title">Thông Tin Tiệc Cưới</h2>
+        <div class="event-royal">
+            <div class="icon">🏛️</div>
+            <h3 class="title">Lâu Đài Cổ</h3>
+            <p class="info">⏰ 10:30 - 14:00</p>
+            <p class="info">📅 20.01.2027</p>
+            <p class="info">📍 Lâu Đài Cổ</p>
+            <a href="#" class="btn-royal">📍 Chỉ Đường</a>
+        </div>
+        <h2 class="section-title">Khoảnh Khắc</h2>
+        <div class="gallery-royal">
+            <div class="item">💕</div>
+            <div class="item">💑</div>
+            <div class="item">💍</div>
+            <div class="item">🌹</div>
+            <div class="item">💖</div>
+        </div>
+        <h2 class="section-title">Xác Nhận Tham Dự</h2>
+        <form class="form-royal" id="rsvpForm">
+            <div class="form-group"><label>Họ và tên</label><input type="text" placeholder="Nhập họ tên" required></div>
+            <div class="form-group"><label>Số điện thoại</label><input type="tel" placeholder="Nhập số điện thoại" required></div>
+            <div class="form-group"><label>Số người</label><select><option>1 người</option><option>2 người</option><option>3 người</option><option>4 người</option></select></div>
+            <div class="form-group"><label>Lời chúc</label><textarea rows="3" placeholder="Viết lời chúc..."></textarea></div>
+            <button type="submit" class="btn-submit-royal">💌 Gửi Xác Nhận</button>
+        </form>
+        <h2 class="section-title">Đếm Ngược</h2>
+        <div class="countdown-royal">
+            <div class="item"><span class="num" id="days">00</span><span class="label">Ngày</span></div>
+            <div class="item"><span class="num" id="hours">00</span><span class="label">Giờ</span></div>
+            <div class="item"><span class="num" id="minutes">00</span><span class="label">Phút</span></div>
+            <div class="item"><span class="num" id="seconds">00</span><span class="label">Giây</span></div>
+        </div>
+    </div>
+    <footer class="footer-royal">
+        <div class="heart">👑</div>
+        <p class="thanks">Trân trọng cảm ơn và kính mời!</p>
+        <p class="sig">Z & AA</p>
+        <div class="share">
+            <button class="btn-zalo" onclick="shareToZalo()"><i class="fab fa-zalo"></i> Chia Sẻ</button>
+            <button class="btn-fb" onclick="shareToFacebook()"><i class="fab fa-facebook"></i> Chia Sẻ</button>
+            <button class="btn-copy" onclick="copyLink()"><i class="fas fa-link"></i> Copy Link</button>
+        </div>
+    </footer>
+    <button class="music-btn" onclick="toggleMusic()"><i class="fas fa-music"></i></button>
+    <audio id="weddingMusic" loop><source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg"></audio>
+    <script>
+        const weddingDate = new Date('2027-01-20T10:30:00');
+        function updateCountdown() {
+            const now = new Date();
+            const diff = weddingDate - now;
+            if (diff <= 0) return;
+            document.getElementById('days').textContent = Math.floor(diff / (1000*60*60*24));
+            document.getElementById('hours').textContent = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+            document.getElementById('minutes').textContent = Math.floor((diff % (1000*60*60)) / (1000*60));
+            document.getElementById('seconds').textContent = Math.floor((diff % (1000*60)) / 1000);
+        }
+        setInterval(updateCountdown, 1000);
+        let playing = false;
+        const audio = document.getElementById('weddingMusic');
+        function toggleMusic() { playing ? audio.pause() : audio.play(); playing = !playing; }
+        function shareToZalo() { window.open(`https://zalo.me/share?url=${encodeURIComponent(window.location.href)}`, '_blank'); }
+        function shareToFacebook() { window.open(`https://facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`, '_blank'); }
+        function copyLink() { navigator.clipboard.writeText(window.location.href).then(() => alert('✓ Đã copy link!')); }
+        document.getElementById('rsvpForm').addEventListener('submit', e => {
+            e.preventDefault();
+            alert('✓ Đã gửi xác nhận tham dự Hoàng Văn Z & Đặng Thị AA!');
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>

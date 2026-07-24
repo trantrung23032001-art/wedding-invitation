@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Slideshow Pro - Admin</title>
+    <script src="auth.js"></script>
+    <script>
+        // Redirect to actual slideshow page if logged in
+        if (Auth.isLoggedIn()) {
+            window.location.href = '../video-slideshow.html';
+        } else {
+            // Redirect to login if not authorized
+            window.location.href = 'login.html';
+        }
+    </script>
+</head>
+<body>
+    <div style="display: flex; align-items: center; justify-content: center; height: 100vh; font-family: sans-serif;">
+        <div style="text-align: center;">
+            <p>Đang kiểm tra quyền truy cập...</p>
+        </div>
+    </div>
+</body>
+</html>

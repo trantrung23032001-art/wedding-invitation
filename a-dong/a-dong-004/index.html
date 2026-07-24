@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thiệp Cưới - Võ Đình CJ & Bùi Thị CK</title>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Comfortaa', cursive; background: linear-gradient(180deg, #E8F5E9, #C8E6C9); min-height: 100vh; color: #1B5E20; }
+        .succulent-header { background: linear-gradient(135deg, #66BB6A, #81C784); padding: 90px 20px; text-align: center; border-radius: 0 0 80px 80px; }
+        .succulent-plant { font-size: 55px; margin-bottom: 18px; animation: grow 3s infinite; }
+        @keyframes grow { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+        .succulent-title { font-size: 50px; color: #fff; margin-bottom: 12px; }
+        .succulent-couple { font-size: 36px; color: #E8F5E9; margin: 22px 0; }
+        .succulent-date { background: #fff; color: #1B5E20; padding: 14px 40px; border-radius: 50px; display: inline-block; font-weight: 700; font-size: 18px; }
+        .container { max-width: 800px; margin: 0 auto; padding: 55px 20px; }
+        .section-title { font-size: 36px; text-align: center; color: #1B5E20; margin-bottom: 42px; }
+        .couple-succulent { display: flex; align-items: center; justify-content: center; gap: 40px; margin-bottom: 42px; flex-wrap: wrap; }
+        .person-succulent { background: #fff; border-radius: 30px; padding: 30px; text-align: center; flex: 1; min-width: 240px; box-shadow: 0 8px 20px rgba(102,187,106,0.3); }
+        .person-succulent .emoji { font-size: 70px; margin-bottom: 15px; }
+        .person-succulent .name { font-size: 26px; color: #1B5E20; margin-bottom: 10px; }
+        .person-succulent .role { background: linear-gradient(135deg, #66BB6A, #81C784); color: #fff; padding: 8px 20px; border-radius: 50px; display: inline-block; margin-bottom: 15px; }
+        .person-succulent .parents { font-size: 13px; color: #666; line-height: 1.8; }
+        .heart-succulent { font-size: 50px; color: #66BB6A; }
+        .event-succulent { background: linear-gradient(135deg, #66BB6A, #81C784); color: #fff; border-radius: 30px; padding: 40px; text-align: center; margin-bottom: 35px; }
+        .event-succulent .icon { font-size: 50px; margin-bottom: 16px; }
+        .event-succulent .title { font-size: 28px; margin-bottom: 14px; }
+        .event-succulent .info { margin: 8px 0; }
+        .btn-succulent { display: inline-block; margin-top: 18px; padding: 12px 30px; background: #fff; color: #1B5E20; border-radius: 50px; text-decoration: none; font-weight: 700; }
+        .gallery-succulent { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 38px; }
+        .gallery-succulent .item { aspect-ratio: 1; background: #fff; border-radius: 25px; display: flex; align-items: center; justify-content: center; font-size: 38px; }
+        .gallery-succulent .item:first-child { grid-row: span 2; }
+        .form-succulent { background: #fff; border-radius: 30px; padding: 40px; margin-bottom: 38px; }
+        .form-group { margin-bottom: 16px; }
+        .form-group label { display: block; color: #1B5E20; font-weight: 600; margin-bottom: 8px; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px; border: 2px solid #81C784; border-radius: 25px; font-size: 14px; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: #66BB6A; }
+        .btn-submit-succulent { width: 100%; padding: 15px; background: linear-gradient(135deg, #66BB6A, #81C784); color: #fff; border: none; border-radius: 30px; font-size: 15px; font-weight: 700; cursor: pointer; }
+        .countdown-succulent { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 38px; }
+        .countdown-succulent .item { background: #fff; border-radius: 25px; padding: 15px; text-align: center; }
+        .countdown-succulent .num { font-size: 28px; font-weight: 700; color: #1B5E20; display: block; }
+        .countdown-succulent .label { font-size: 10px; color: #666; }
+        .footer-succulent { background: linear-gradient(135deg, #66BB6A, #81C784); color: #fff; text-align: center; padding: 48px 20px; }
+        .footer-succulent .heart { font-size: 46px; margin-bottom: 14px; }
+        .footer-succulent .thanks { font-size: 15px; margin-bottom: 14px; }
+        .footer-succulent .sig { font-size: 40px; margin-bottom: 24px; }
+        .share { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+        .share button { padding: 10px 22px; border: none; border-radius: 50px; font-size: 12px; cursor: pointer; }
+        .btn-zalo { background: #0068FF; color: #fff; }
+        .btn-fb { background: #1877F2; color: #fff; }
+        .btn-copy { background: #fff; color: #1B5E20; }
+        .music-btn { position: fixed; bottom: 30px; right: 30px; width: 52px; height: 52px; border-radius: 50%; background: linear-gradient(135deg, #66BB6A, #81C784); border: none; cursor: pointer; z-index: 1000; }
+        .music-btn i { color: #fff; font-size: 20px; }
+        @media (max-width: 768px) { .couple-succulent { flex-direction: column; } .gallery-succulent { grid-template-columns: repeat(2, 1fr); } .gallery-succulent .item:first-child { grid-row: span 1; } .countdown-succulent { grid-template-columns: repeat(2, 1fr); } }
+    </style>
+</head>
+<body>
+    <header class="succulent-header">
+        <div class="succulent-plant">🌵</div>
+        <h1 class="succulent-title">Desert Bloom</h1>
+        <p class="succulent-couple">Võ Đình CJ & Bùi Thị CK</p>
+        <p class="succulent-date">12.07.2029</p>
+    </header>
+    <div class="container">
+        <h2 class="section-title">Cô Dâu & Chú Rể</h2>
+        <div class="couple-succulent">
+            <div class="person-succulent">
+                <div class="emoji">🤵</div>
+                <h3 class="name">VÕ ĐÌNH CJ</h3>
+                <span class="role">Chú Rể</span>
+                <p class="parents">Con ông: Võ Đình FV<br>Và bà: Bùi Thị FW</p>
+            </div>
+            <div class="heart-succulent">💚</div>
+            <div class="person-succulent">
+                <div class="emoji">👰</div>
+                <h3 class="name">BÙI THỊ CK</h3>
+                <span class="role">Cô Dâu</span>
+                <p class="parents">Con ông: Bùi Văn FX<br>Và bà: Võ Thị FY</p>
+            </div>
+        </div>
+        <h2 class="section-title">Thông Tin Tiệc Cưới</h2>
+        <div class="event-succulent">
+            <div class="icon">🏜️</div>
+            <h3 class="title">Sa Mạc Xanh</h3>
+            <p class="info">⏰ 10:30 - 14:00</p>
+            <p class="info">📅 12.07.2029</p>
+            <p class="info">📍 Ốc Đảo Tình Yêu</p>
+            <a href="#" class="btn-succulent">📍 Chỉ Đường</a>
+        </div>
+        <h2 class="section-title">Khoảnh Khắc</h2>
+        <div class="gallery-succulent">
+            <div class="item">💕</div>
+            <div class="item">💑</div>
+            <div class="item">💍</div>
+            <div class="item">🌹</div>
+            <div class="item">💖</div>
+        </div>
+        <h2 class="section-title">Xác Nhận Tham Dự</h2>
+        <form class="form-succulent" id="rsvpForm">
+            <div class="form-group"><label>Họ và tên</label><input type="text" placeholder="Nhập họ tên" required></div>
+            <div class="form-group"><label>Số điện thoại</label><input type="tel" placeholder="Nhập số điện thoại" required></div>
+            <div class="form-group"><label>Số người</label><select><option>1 người</option><option>2 người</option><option>3 người</option><option>4 người</option></select></div>
+            <div class="form-group"><label>Lời chúc</label><textarea rows="3" placeholder="Viết lời chúc..."></textarea></div>
+            <button type="submit" class="btn-submit-succulent">💌 Gửi Xác Nhận</button>
+        </form>
+        <h2 class="section-title">Đếm Ngược</h2>
+        <div class="countdown-succulent">
+            <div class="item"><span class="num" id="days">00</span><span class="label">Ngày</span></div>
+            <div class="item"><span class="num" id="hours">00</span><span class="label">Giờ</span></div>
+            <div class="item"><span class="num" id="minutes">00</span><span class="label">Phút</span></div>
+            <div class="item"><span class="num" id="seconds">00</span><span class="label">Giây</span></div>
+        </div>
+    </div>
+    <footer class="footer-succulent">
+        <div class="heart">🌵</div>
+        <p class="thanks">Trân trọng cảm ơn và kính mời!</p>
+        <p class="sig">CJ & CK</p>
+        <div class="share">
+            <button class="btn-zalo" onclick="shareToZalo()"><i class="fab fa-zalo"></i> Chia Sẻ</button>
+            <button class="btn-fb" onclick="shareToFacebook()"><i class="fab fa-facebook"></i> Chia Sẻ</button>
+            <button class="btn-copy" onclick="copyLink()"><i class="fas fa-link"></i> Copy Link</button>
+        </div>
+    </footer>
+    <button class="music-btn" onclick="toggleMusic()"><i class="fas fa-music"></i></button>
+    <audio id="weddingMusic" loop><source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg"></audio>
+    <script>
+        const weddingDate = new Date('2029-07-12T10:30:00');
+        function updateCountdown() {
+            const now = new Date();
+            const diff = weddingDate - now;
+            if (diff <= 0) return;
+            document.getElementById('days').textContent = Math.floor(diff / (1000*60*60*24));
+            document.getElementById('hours').textContent = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+            document.getElementById('minutes').textContent = Math.floor((diff % (1000*60*60)) / (1000*60));
+            document.getElementById('seconds').textContent = Math.floor((diff % (1000*60)) / 1000);
+        }
+        setInterval(updateCountdown, 1000);
+        let playing = false;
+        const audio = document.getElementById('weddingMusic');
+        function toggleMusic() { playing ? audio.pause() : audio.play(); playing = !playing; }
+        function shareToZalo() { window.open(`https://zalo.me/share?url=${encodeURIComponent(window.location.href)}`, '_blank'); }
+        function shareToFacebook() { window.open(`https://facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`, '_blank'); }
+        function copyLink() { navigator.clipboard.writeText(window.location.href).then(() => alert('✓ Đã copy link!')); }
+        document.getElementById('rsvpForm').addEventListener('submit', e => {
+            e.preventDefault();
+            alert('✓ Đã gửi xác nhận tham dự Võ Đình CJ & Bùi Thị CK!');
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>

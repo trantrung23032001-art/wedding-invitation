@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thiệp Cưới - Lý Văn AJ & Phạm Thị AK</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Dancing Script', cursive; background: linear-gradient(180deg, #FFEAA7, #FDCB6E); min-height: 100vh; color: #6C5CE7; }
+        .spring-header { background: linear-gradient(135deg, #A8E6CF, #88D8B0); padding: 90px 20px; text-align: center; border-radius: 0 0 80px 80px; }
+        .spring-flower { font-size: 55px; margin-bottom: 18px; animation: bloom 3s infinite; }
+        @keyframes bloom { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); } }
+        .spring-title { font-size: 56px; color: #fff; margin-bottom: 12px; text-shadow: 2px 2px 4px rgba(0,0,0,0.2); }
+        .spring-couple { font-size: 40px; color: #FFF9E6; margin: 22px 0; }
+        .spring-date { background: #fff; color: #88D8B0; padding: 14px 40px; border-radius: 30px; display: inline-block; font-weight: 700; font-size: 20px; border: 3px solid #A8E6CF; }
+        .container { max-width: 800px; margin: 0 auto; padding: 55px 20px; }
+        .section-title { font-size: 38px; text-align: center; color: #6C5CE7; margin-bottom: 42px; }
+        .couple-spring { display: flex; align-items: center; justify-content: center; gap: 40px; margin-bottom: 42px; flex-wrap: wrap; }
+        .person-spring { background: #fff; border-radius: 28px; padding: 34px; text-align: center; flex: 1; min-width: 240px; box-shadow: 0 10px 30px rgba(168,230,207,0.3); border: 3px solid #A8E6CF; }
+        .person-spring .emoji { font-size: 70px; margin-bottom: 16px; }
+        .person-spring .name { font-size: 28px; color: #88D8B0; margin-bottom: 12px; }
+        .person-spring .role { background: linear-gradient(135deg, #A8E6CF, #88D8B0); color: #fff; padding: 8px 24px; border-radius: 20px; display: inline-block; margin-bottom: 16px; }
+        .person-spring .parents { font-size: 14px; color: #666; line-height: 2; }
+        .heart-spring { font-size: 52px; color: #FFB7B2; }
+        .event-spring { background: linear-gradient(135deg, #A8E6CF, #88D8B0); color: #fff; border-radius: 28px; padding: 42px; text-align: center; margin-bottom: 36px; }
+        .event-spring .icon { font-size: 54px; margin-bottom: 18px; }
+        .event-spring .title { font-size: 30px; margin-bottom: 16px; }
+        .event-spring .info { margin: 10px 0; }
+        .btn-spring { display: inline-block; margin-top: 20px; padding: 14px 32px; background: #fff; color: #88D8B0; border-radius: 26px; text-decoration: none; font-weight: 700; }
+        .gallery-spring { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 42px; }
+        .gallery-spring .item { aspect-ratio: 1; background: linear-gradient(135deg, #FFEAA7, #FDCB6E); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 40px; }
+        .gallery-spring .item:first-child { grid-row: span 2; }
+        .form-spring { background: #fff; border-radius: 28px; padding: 42px; margin-bottom: 42px; box-shadow: 0 10px 30px rgba(168,230,207,0.2); }
+        .form-group { margin-bottom: 18px; }
+        .form-group label { display: block; color: #88D8B0; font-weight: 600; margin-bottom: 9px; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 14px; border: 2px solid #A8E6CF; border-radius: 18px; font-size: 14px; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: #88D8B0; }
+        .btn-submit-spring { width: 100%; padding: 17px; background: linear-gradient(135deg, #A8E6CF, #88D8B0); color: #fff; border: none; border-radius: 22px; font-size: 15px; font-weight: 700; cursor: pointer; }
+        .countdown-spring { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 42px; }
+        .countdown-spring .item { background: #fff; border-radius: 18px; padding: 17px; text-align: center; border: 2px solid #A8E6CF; }
+        .countdown-spring .num { font-size: 30px; font-weight: 700; color: #88D8B0; display: block; }
+        .countdown-spring .label { font-size: 11px; color: #888; }
+        .footer-spring { background: linear-gradient(135deg, #A8E6CF, #88D8B0); color: #fff; text-align: center; padding: 52px 20px; border-radius: 80px 80px 0 0; }
+        .footer-spring .heart { font-size: 50px; margin-bottom: 16px; }
+        .footer-spring .thanks { font-size: 17px; margin-bottom: 16px; }
+        .footer-spring .sig { font-size: 42px; margin-bottom: 26px; }
+        .share { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+        .share button { padding: 12px 26px; border: none; border-radius: 22px; font-size: 13px; cursor: pointer; }
+        .btn-zalo { background: #0068FF; color: #fff; }
+        .btn-fb { background: #1877F2; color: #fff; }
+        .btn-copy { background: #fff; color: #88D8B0; }
+        .music-btn { position: fixed; bottom: 30px; right: 30px; width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, #A8E6CF, #88D8B0); border: none; cursor: pointer; z-index: 1000; }
+        .music-btn i { color: #fff; font-size: 22px; }
+        @media (max-width: 768px) { .couple-spring { flex-direction: column; } .gallery-spring { grid-template-columns: repeat(2, 1fr); } .gallery-spring .item:first-child { grid-row: span 1; } .countdown-spring { grid-template-columns: repeat(2, 1fr); } }
+    </style>
+</head>
+<body>
+    <header class="spring-header">
+        <div class="spring-flower">🌸</div>
+        <h1 class="spring-title">Spring Wedding</h1>
+        <p class="spring-couple">Lý Văn AJ & Phạm Thị AK</p>
+        <p class="spring-date">20.03.2028</p>
+    </header>
+    <div class="container">
+        <h2 class="section-title">Cô Dâu & Chú Rể</h2>
+        <div class="couple-spring">
+            <div class="person-spring">
+                <div class="emoji">🤵</div>
+                <h3 class="name">LÝ VĂN AJ</h3>
+                <span class="role">Chú Rể</span>
+                <p class="parents">Con ông: Lý Văn BV<br>Và bà: Phạm Thị BW</p>
+            </div>
+            <div class="heart-spring">💚</div>
+            <div class="person-spring">
+                <div class="emoji">👰</div>
+                <h3 class="name">PHẠM THỊ AK</h3>
+                <span class="role">Cô Dâu</span>
+                <p class="parents">Con ông: Phạm Văn BX<br>Và bà: Lý Thị BY</p>
+            </div>
+        </div>
+        <h2 class="section-title">Thông Tin Tiệc Cưới</h2>
+        <div class="event-spring">
+            <div class="icon">🌷</div>
+            <h3 class="title">Mùa Xuân Tươi Đẹp</h3>
+            <p class="info">⏰ 10:30 - 14:00</p>
+            <p class="info">📅 20.03.2028</p>
+            <p class="info">📍 Vườn Hoa Mùa Xuân</p>
+            <a href="#" class="btn-spring">📍 Chỉ Đường</a>
+        </div>
+        <h2 class="section-title">Khoảnh Khắc</h2>
+        <div class="gallery-spring">
+            <div class="item">💕</div>
+            <div class="item">💑</div>
+            <div class="item">💍</div>
+            <div class="item">🌹</div>
+            <div class="item">💖</div>
+        </div>
+        <h2 class="section-title">Xác Nhận Tham Dự</h2>
+        <form class="form-spring" id="rsvpForm">
+            <div class="form-group"><label>Họ và tên</label><input type="text" placeholder="Nhập họ tên" required></div>
+            <div class="form-group"><label>Số điện thoại</label><input type="tel" placeholder="Nhập số điện thoại" required></div>
+            <div class="form-group"><label>Số người</label><select><option>1 người</option><option>2 người</option><option>3 người</option><option>4 người</option></select></div>
+            <div class="form-group"><label>Lời chúc</label><textarea rows="3" placeholder="Viết lời chúc..."></textarea></div>
+            <button type="submit" class="btn-submit-spring">💌 Gửi Xác Nhận</button>
+        </form>
+        <h2 class="section-title">Đếm Ngược</h2>
+        <div class="countdown-spring">
+            <div class="item"><span class="num" id="days">00</span><span class="label">Ngày</span></div>
+            <div class="item"><span class="num" id="hours">00</span><span class="label">Giờ</span></div>
+            <div class="item"><span class="num" id="minutes">00</span><span class="label">Phút</span></div>
+            <div class="item"><span class="num" id="seconds">00</span><span class="label">Giây</span></div>
+        </div>
+    </div>
+    <footer class="footer-spring">
+        <div class="heart">🌸</div>
+        <p class="thanks">Trân trọng cảm ơn và kính mời!</p>
+        <p class="sig">AJ & AK</p>
+        <div class="share">
+            <button class="btn-zalo" onclick="shareToZalo()"><i class="fab fa-zalo"></i> Chia Sẻ</button>
+            <button class="btn-fb" onclick="shareToFacebook()"><i class="fab fa-facebook"></i> Chia Sẻ</button>
+            <button class="btn-copy" onclick="copyLink()"><i class="fas fa-link"></i> Copy Link</button>
+        </div>
+    </footer>
+    <button class="music-btn" onclick="toggleMusic()"><i class="fas fa-music"></i></button>
+    <audio id="weddingMusic" loop><source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg"></audio>
+    <script>
+        const weddingDate = new Date('2028-03-20T10:30:00');
+        function updateCountdown() {
+            const now = new Date();
+            const diff = weddingDate - now;
+            if (diff <= 0) return;
+            document.getElementById('days').textContent = Math.floor(diff / (1000*60*60*24));
+            document.getElementById('hours').textContent = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+            document.getElementById('minutes').textContent = Math.floor((diff % (1000*60*60)) / (1000*60));
+            document.getElementById('seconds').textContent = Math.floor((diff % (1000*60)) / 1000);
+        }
+        setInterval(updateCountdown, 1000);
+        let playing = false;
+        const audio = document.getElementById('weddingMusic');
+        function toggleMusic() { playing ? audio.pause() : audio.play(); playing = !playing; }
+        function shareToZalo() { window.open(`https://zalo.me/share?url=${encodeURIComponent(window.location.href)}`, '_blank'); }
+        function shareToFacebook() { window.open(`https://facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`, '_blank'); }
+        function copyLink() { navigator.clipboard.writeText(window.location.href).then(() => alert('✓ Đã copy link!')); }
+        document.getElementById('rsvpForm').addEventListener('submit', e => {
+            e.preventDefault();
+            alert('✓ Đã gửi xác nhận tham dự Lý Văn AJ & Phạm Thị AK!');
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>

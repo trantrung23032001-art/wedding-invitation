@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thiệp Cưới - Hoàng Văn AL & Đặng Thị AM</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Pacifico', cursive; background: linear-gradient(180deg, #FF9A56, #FF6B6B); min-height: 100vh; color: #fff; }
+        .summer-header { background: linear-gradient(135deg, #FFD93D, #FF6B6B); padding: 90px 20px; text-align: center; border-radius: 0 0 100px 100px; }
+        .summer-sun { font-size: 60px; margin-bottom: 18px; animation: shine 3s infinite; }
+        @keyframes shine { 0%, 100% { transform: rotate(0deg) scale(1); } 50% { transform: rotate(180deg) scale(1.1); } }
+        .summer-title { font-size: 56px; color: #fff; margin-bottom: 12px; text-shadow: 2px 2px 4px rgba(0,0,0,0.2); }
+        .summer-couple { font-size: 40px; color: #FFF8E7; margin: 22px 0; }
+        .summer-date { background: #fff; color: #FF6B6B; padding: 14px 40px; border-radius: 30px; display: inline-block; font-weight: 700; font-size: 20px; border: 3px solid #FFD93D; }
+        .container { max-width: 800px; margin: 0 auto; padding: 55px 20px; }
+        .section-title { font-size: 38px; text-align: center; color: #fff; margin-bottom: 42px; }
+        .couple-summer { display: flex; align-items: center; justify-content: center; gap: 40px; margin-bottom: 42px; flex-wrap: wrap; }
+        .person-summer { background: #fff; border-radius: 30px; padding: 34px; text-align: center; flex: 1; min-width: 240px; box-shadow: 0 10px 30px rgba(255,107,107,0.3); color: #FF6B6B; }
+        .person-summer .emoji { font-size: 70px; margin-bottom: 16px; }
+        .person-summer .name { font-size: 28px; color: #FF6B6B; margin-bottom: 12px; }
+        .person-summer .role { background: linear-gradient(135deg, #FFD93D, #FF6B6B); color: #fff; padding: 8px 24px; border-radius: 20px; display: inline-block; margin-bottom: 16px; }
+        .person-summer .parents { font-size: 14px; color: #666; line-height: 2; }
+        .heart-summer { font-size: 52px; color: #FFD93D; }
+        .event-summer { background: linear-gradient(135deg, #FFD93D, #FF6B6B); color: #fff; border-radius: 30px; padding: 42px; text-align: center; margin-bottom: 36px; }
+        .event-summer .icon { font-size: 54px; margin-bottom: 18px; }
+        .event-summer .title { font-size: 30px; margin-bottom: 16px; }
+        .event-summer .info { margin: 10px 0; }
+        .btn-summer { display: inline-block; margin-top: 20px; padding: 14px 32px; background: #fff; color: #FF6B6B; border-radius: 26px; text-decoration: none; font-weight: 700; }
+        .gallery-summer { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 42px; }
+        .gallery-summer .item { aspect-ratio: 1; background: rgba(255,255,255,0.3); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 40px; }
+        .gallery-summer .item:first-child { grid-row: span 2; }
+        .form-summer { background: #fff; border-radius: 30px; padding: 42px; margin-bottom: 42px; color: #FF6B6B; }
+        .form-group { margin-bottom: 18px; }
+        .form-group label { display: block; color: #FF6B6B; font-weight: 600; margin-bottom: 9px; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 14px; border: 2px solid #FFD93D; border-radius: 18px; font-size: 14px; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: #FF6B6B; }
+        .btn-submit-summer { width: 100%; padding: 17px; background: linear-gradient(135deg, #FFD93D, #FF6B6B); color: #fff; border: none; border-radius: 22px; font-size: 15px; font-weight: 700; cursor: pointer; }
+        .countdown-summer { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 42px; }
+        .countdown-summer .item { background: rgba(255,255,255,0.3); border-radius: 18px; padding: 17px; text-align: center; }
+        .countdown-summer .num { font-size: 30px; font-weight: 700; color: #fff; display: block; }
+        .countdown-summer .label { font-size: 11px; color: #FFF8E7; }
+        .footer-summer { background: linear-gradient(135deg, #FFD93D, #FF6B6B); color: #fff; text-align: center; padding: 52px 20px; border-radius: 100px 100px 0 0; }
+        .footer-summer .heart { font-size: 50px; margin-bottom: 16px; }
+        .footer-summer .thanks { font-size: 17px; margin-bottom: 16px; }
+        .footer-summer .sig { font-size: 42px; margin-bottom: 26px; }
+        .share { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+        .share button { padding: 12px 26px; border: none; border-radius: 22px; font-size: 13px; cursor: pointer; }
+        .btn-zalo { background: #0068FF; color: #fff; }
+        .btn-fb { background: #1877F2; color: #fff; }
+        .btn-copy { background: #fff; color: #FF6B6B; }
+        .music-btn { position: fixed; bottom: 30px; right: 30px; width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, #FFD93D, #FF6B6B); border: none; cursor: pointer; z-index: 1000; }
+        .music-btn i { color: #fff; font-size: 22px; }
+        @media (max-width: 768px) { .couple-summer { flex-direction: column; } .gallery-summer { grid-template-columns: repeat(2, 1fr); } .gallery-summer .item:first-child { grid-row: span 1; } .countdown-summer { grid-template-columns: repeat(2, 1fr); } }
+    </style>
+</head>
+<body>
+    <header class="summer-header">
+        <div class="summer-sun">☀️</div>
+        <h1 class="summer-title">Summer Wedding</h1>
+        <p class="summer-couple">Hoàng Văn AL & Đặng Thị AM</p>
+        <p class="summer-date">20.06.2028</p>
+    </header>
+    <div class="container">
+        <h2 class="section-title">Cô Dâu & Chú Rể</h2>
+        <div class="couple-summer">
+            <div class="person-summer">
+                <div class="emoji">🤵</div>
+                <h3 class="name">HOÀNG VĂN AL</h3>
+                <span class="role">Chú Rể</span>
+                <p class="parents">Con ông: Hoàng Văn BZ<br>Và bà: Đặng Thị CA</p>
+            </div>
+            <div class="heart-summer">🧡</div>
+            <div class="person-summer">
+                <div class="emoji">👰</div>
+                <h3 class="name">ĐẶNG THỊ AM</h3>
+                <span class="role">Cô Dâu</span>
+                <p class="parents">Con ông: Đặng Văn CB<br>Và bà: Hoàng Thị CC</p>
+            </div>
+        </div>
+        <h2 class="section-title">Thông Tin Tiệc Cưới</h2>
+        <div class="event-summer">
+            <div class="icon">🏖️</div>
+            <h3 class="title">Mùa Hè Rực Rỡ</h3>
+            <p class="info">⏰ 10:30 - 14:00</p>
+            <p class="info">📅 20.06.2028</p>
+            <p class="info">📍 Bãi Biển Mùa Hè</p>
+            <a href="#" class="btn-summer">📍 Chỉ Đường</a>
+        </div>
+        <h2 class="section-title">Khoảnh Khắc</h2>
+        <div class="gallery-summer">
+            <div class="item">💕</div>
+            <div class="item">💑</div>
+            <div class="item">💍</div>
+            <div class="item">🌹</div>
+            <div class="item">💖</div>
+        </div>
+        <h2 class="section-title">Xác Nhận Tham Dự</h2>
+        <form class="form-summer" id="rsvpForm">
+            <div class="form-group"><label>Họ và tên</label><input type="text" placeholder="Nhập họ tên" required></div>
+            <div class="form-group"><label>Số điện thoại</label><input type="tel" placeholder="Nhập số điện thoại" required></div>
+            <div class="form-group"><label>Số người</label><select><option>1 người</option><option>2 người</option><option>3 người</option><option>4 người</option></select></div>
+            <div class="form-group"><label>Lời chúc</label><textarea rows="3" placeholder="Viết lời chúc..."></textarea></div>
+            <button type="submit" class="btn-submit-summer">💌 Gửi Xác Nhận</button>
+        </form>
+        <h2 class="section-title">Đếm Ngược</h2>
+        <div class="countdown-summer">
+            <div class="item"><span class="num" id="days">00</span><span class="label">Ngày</span></div>
+            <div class="item"><span class="num" id="hours">00</span><span class="label">Giờ</span></div>
+            <div class="item"><span class="num" id="minutes">00</span><span class="label">Phút</span></div>
+            <div class="item"><span class="num" id="seconds">00</span><span class="label">Giây</span></div>
+        </div>
+    </div>
+    <footer class="footer-summer">
+        <div class="heart">☀️</div>
+        <p class="thanks">Trân trọng cảm ơn và kính mời!</p>
+        <p class="sig">AL & AM</p>
+        <div class="share">
+            <button class="btn-zalo" onclick="shareToZalo()"><i class="fab fa-zalo"></i> Chia Sẻ</button>
+            <button class="btn-fb" onclick="shareToFacebook()"><i class="fab fa-facebook"></i> Chia Sẻ</button>
+            <button class="btn-copy" onclick="copyLink()"><i class="fas fa-link"></i> Copy Link</button>
+        </div>
+    </footer>
+    <button class="music-btn" onclick="toggleMusic()"><i class="fas fa-music"></i></button>
+    <audio id="weddingMusic" loop><source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg"></audio>
+    <script>
+        const weddingDate = new Date('2028-06-20T10:30:00');
+        function updateCountdown() {
+            const now = new Date();
+            const diff = weddingDate - now;
+            if (diff <= 0) return;
+            document.getElementById('days').textContent = Math.floor(diff / (1000*60*60*24));
+            document.getElementById('hours').textContent = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+            document.getElementById('minutes').textContent = Math.floor((diff % (1000*60*60)) / (1000*60));
+            document.getElementById('seconds').textContent = Math.floor((diff % (1000*60)) / 1000);
+        }
+        setInterval(updateCountdown, 1000);
+        let playing = false;
+        const audio = document.getElementById('weddingMusic');
+        function toggleMusic() { playing ? audio.pause() : audio.play(); playing = !playing; }
+        function shareToZalo() { window.open(`https://zalo.me/share?url=${encodeURIComponent(window.location.href)}`, '_blank'); }
+        function shareToFacebook() { window.open(`https://facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`, '_blank'); }
+        function copyLink() { navigator.clipboard.writeText(window.location.href).then(() => alert('✓ Đã copy link!')); }
+        document.getElementById('rsvpForm').addEventListener('submit', e => {
+            e.preventDefault();
+            alert('✓ Đã gửi xác nhận tham dự Hoàng Văn AL & Đặng Thị AM!');
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>

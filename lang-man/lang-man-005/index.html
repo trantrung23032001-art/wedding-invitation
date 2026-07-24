@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thiệp Cưới - Lý Văn BB & Phạm Thị BC</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Kalam', cursive; background: linear-gradient(180deg, #87CEEB, #98FB98); min-height: 100vh; color: #2E8B57; }
+        .handmade-header { background: linear-gradient(135deg, #98FB98, #87CEEB); padding: 90px 20px; text-align: center; border: 5px solid #2E8B57; border-radius: 15px; margin: 20px; }
+        .handmade-flower { font-size: 50px; margin-bottom: 18px; display: inline-block; animation: sway 3s ease-in-out infinite; }
+        @keyframes sway { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(10deg); } }
+        .handmade-title { font-size: 48px; color: #2E8B57; margin-bottom: 12px; }
+        .handmade-couple { font-size: 32px; color: #1a5237; margin: 22px 0; }
+        .handmade-date { background: #fff; color: #2E8B57; padding: 14px 40px; border-radius: 20px; display: inline-block; font-weight: 700; font-size: 18px; border: 3px dashed #2E8B57; }
+        .container { max-width: 800px; margin: 0 auto; padding: 55px 20px; }
+        .section-title { font-size: 32px; text-align: center; color: #2E8B57; margin-bottom: 42px; border-bottom: 3px dotted #2E8B57; padding-bottom: 15px; }
+        .couple-handmade { display: flex; align-items: center; justify-content: center; gap: 35px; margin-bottom: 42px; flex-wrap: wrap; }
+        .person-handmade { background: #fff; border-radius: 20px; padding: 28px; text-align: center; flex: 1; min-width: 240px; border: 3px solid #2E8B57; box-shadow: 5px 5px 0 rgba(46,139,87,0.3); }
+        .person-handmade .emoji { font-size: 65px; margin-bottom: 14px; }
+        .person-handmade .name { font-size: 23px; color: #2E8B57; margin-bottom: 9px; }
+        .person-handmade .role { background: #98FB98; color: #1a5237; padding: 6px 18px; border-radius: 15px; display: inline-block; margin-bottom: 14px; border: 2px solid #2E8B57; }
+        .person-handmade .parents { font-size: 11px; color: #666; line-height: 1.7; }
+        .heart-handmade { font-size: 45px; color: #FF69B4; }
+        .event-handmade { background: #fff; color: #2E8B57; border-radius: 20px; padding: 36px; text-align: center; margin-bottom: 32px; border: 3px solid #2E8B57; box-shadow: 5px 5px 0 rgba(46,139,87,0.2); }
+        .event-handmade .icon { font-size: 48px; margin-bottom: 15px; }
+        .event-handmade .title { font-size: 25px; margin-bottom: 13px; }
+        .event-handmade .info { margin: 7px 0; }
+        .btn-handmade { display: inline-block; margin-top: 17px; padding: 11px 26px; background: #98FB98; color: #1a5237; border-radius: 20px; text-decoration: none; font-weight: 700; border: 2px solid #2E8B57; }
+        .gallery-handmade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; margin-bottom: 36px; }
+        .gallery-handmade .item { aspect-ratio: 1; background: #fff; border: 2px solid #2E8B57; border-radius: 15px; display: flex; align-items: center; justify-content: center; font-size: 35px; }
+        .gallery-handmade .item:first-child { grid-row: span 2; }
+        .form-handmade { background: #fff; border-radius: 20px; padding: 36px; margin-bottom: 36px; border: 3px solid #2E8B57; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; color: #2E8B57; font-weight: 600; margin-bottom: 7px; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 11px; border: 2px solid #98FB98; border-radius: 12px; font-size: 13px; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: #2E8B57; }
+        .btn-submit-handmade { width: 100%; padding: 14px; background: #98FB98; color: #1a5237; border: none; border-radius: 18px; font-size: 14px; font-weight: 700; cursor: pointer; border: 2px solid #2E8B57; }
+        .countdown-handmade { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; margin-bottom: 36px; }
+        .countdown-handmade .item { background: #fff; border-radius: 15px; padding: 14px; text-align: center; border: 2px solid #2E8B57; }
+        .countdown-handmade .num { font-size: 26px; font-weight: 700; color: #2E8B57; display: block; }
+        .countdown-handmade .label { font-size: 9px; color: #666; }
+        .footer-handmade { background: #98FB98; color: #1a5237; text-align: center; padding: 46px 20px; border-top: 5px solid #2E8B57; }
+        .footer-handmade .heart { font-size: 44px; margin-bottom: 13px; }
+        .footer-handmade .thanks { font-size: 14px; margin-bottom: 13px; }
+        .footer-handmade .sig { font-size: 36px; margin-bottom: 23px; }
+        .share { display: flex; justify-content: center; gap: 9px; flex-wrap: wrap; }
+        .share button { padding: 9px 20px; border: 2px solid #2E8B57; border-radius: 18px; font-size: 11px; cursor: pointer; background: #fff; color: #2E8B57; }
+        .btn-zalo { background: #0068FF; color: #fff; border: none; }
+        .btn-fb { background: #1877F2; color: #fff; border: none; }
+        .btn-copy { background: #fff; color: #2E8B57; }
+        .music-btn { position: fixed; bottom: 30px; right: 30px; width: 50px; height: 50px; border-radius: 50%; background: #98FB98; border: 3px solid #2E8B57; cursor: pointer; z-index: 1000; }
+        .music-btn i { color: #2E8B57; font-size: 19px; }
+        @media (max-width: 768px) { .couple-handmade { flex-direction: column; } .gallery-handmade { grid-template-columns: repeat(2, 1fr); } .gallery-handmade .item:first-child { grid-row: span 1; } .countdown-handmade { grid-template-columns: repeat(2, 1fr); } }
+    </style>
+</head>
+<body>
+    <header class="handmade-header">
+        <div class="handmade-flower">🌻</div>
+        <h1 class="handmade-title">Handmade With Love</h1>
+        <p class="handmade-couple">Lý Văn BB & Phạm Thị BC</p>
+        <p class="handmade-date">15.03.2029</p>
+    </header>
+    <div class="container">
+        <h2 class="section-title">Cô Dâu & Chú Rể</h2>
+        <div class="couple-handmade">
+            <div class="person-handmade">
+                <div class="emoji">🤵</div>
+                <h3 class="name">LÝ VĂN BB</h3>
+                <span class="role">Chú Rể</span>
+                <p class="parents">Con ông: Lý Văn DF<br>Và bà: Phạm Thị DG</p>
+            </div>
+            <div class="heart-handmade">💚</div>
+            <div class="person-handmade">
+                <div class="emoji">👰</div>
+                <h3 class="name">PHẠM THỊ BC</h3>
+                <span class="role">Cô Dâu</span>
+                <p class="parents">Con ông: Phạm Văn DH<br>Và bà: Lý Thị DI</p>
+            </div>
+        </div>
+        <h2 class="section-title">Thông Tin Tiệc Cưới</h2>
+        <div class="event-handmade">
+            <div class="icon">🌿</div>
+            <h3 class="title">Tiệc Cưới Thủ Công</h3>
+            <p class="info">⏰ 10:30 - 14:00</p>
+            <p class="info">📅 15.03.2029</p>
+            <p class="info">📍 Vườn Cây Xanh</p>
+            <a href="#" class="btn-handmade">📍 Chỉ Đường</a>
+        </div>
+        <h2 class="section-title">Khoảnh Khắc</h2>
+        <div class="gallery-handmade">
+            <div class="item">💕</div>
+            <div class="item">💑</div>
+            <div class="item">💍</div>
+            <div class="item">🌹</div>
+            <div class="item">💖</div>
+        </div>
+        <h2 class="section-title">Xác Nhận Tham Dự</h2>
+        <form class="form-handmade" id="rsvpForm">
+            <div class="form-group"><label>Họ và tên</label><input type="text" placeholder="Nhập họ tên" required></div>
+            <div class="form-group"><label>Số điện thoại</label><input type="tel" placeholder="Nhập số điện thoại" required></div>
+            <div class="form-group"><label>Số người</label><select><option>1 người</option><option>2 người</option><option>3 người</option><option>4 người</option></select></div>
+            <div class="form-group"><label>Lời chúc</label><textarea rows="3" placeholder="Viết lời chúc..."></textarea></div>
+            <button type="submit" class="btn-submit-handmade">💌 Gửi Xác Nhận</button>
+        </form>
+        <h2 class="section-title">Đếm Ngược</h2>
+        <div class="countdown-handmade">
+            <div class="item"><span class="num" id="days">00</span><span class="label">Ngày</span></div>
+            <div class="item"><span class="num" id="hours">00</span><span class="label">Giờ</span></div>
+            <div class="item"><span class="num" id="minutes">00</span><span class="label">Phút</span></div>
+            <div class="item"><span class="num" id="seconds">00</span><span class="label">Giây</span></div>
+        </div>
+    </div>
+    <footer class="footer-handmade">
+        <div class="heart">🌼</div>
+        <p class="thanks">Trân trọng cảm ơn và kính mời!</p>
+        <p class="sig">BB & BC</p>
+        <div class="share">
+            <button class="btn-zalo" onclick="shareToZalo()"><i class="fab fa-zalo"></i> Chia Sẻ</button>
+            <button class="btn-fb" onclick="shareToFacebook()"><i class="fab fa-facebook"></i> Chia Sẻ</button>
+            <button class="btn-copy" onclick="copyLink()"><i class="fas fa-link"></i> Copy Link</button>
+        </div>
+    </footer>
+    <button class="music-btn" onclick="toggleMusic()"><i class="fas fa-music"></i></button>
+    <audio id="weddingMusic" loop><source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg"></audio>
+    <script>
+        const weddingDate = new Date('2029-03-15T10:30:00');
+        function updateCountdown() {
+            const now = new Date();
+            const diff = weddingDate - now;
+            if (diff <= 0) return;
+            document.getElementById('days').textContent = Math.floor(diff / (1000*60*60*24));
+            document.getElementById('hours').textContent = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+            document.getElementById('minutes').textContent = Math.floor((diff % (1000*60*60)) / (1000*60));
+            document.getElementById('seconds').textContent = Math.floor((diff % (1000*60)) / 1000);
+        }
+        setInterval(updateCountdown, 1000);
+        let playing = false;
+        const audio = document.getElementById('weddingMusic');
+        function toggleMusic() { playing ? audio.pause() : audio.play(); playing = !playing; }
+        function shareToZalo() { window.open(`https://zalo.me/share?url=${encodeURIComponent(window.location.href)}`, '_blank'); }
+        function shareToFacebook() { window.open(`https://facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`, '_blank'); }
+        function copyLink() { navigator.clipboard.writeText(window.location.href).then(() => alert('✓ Đã copy link!')); }
+        document.getElementById('rsvpForm').addEventListener('submit', e => {
+            e.preventDefault();
+            alert('✓ Đã gửi xác nhận tham dự Lý Văn BB & Phạm Thị BC!');
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>

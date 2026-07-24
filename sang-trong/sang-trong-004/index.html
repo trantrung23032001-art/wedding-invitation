@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thiệp Cưới - Võ Đình AZ & Bùi Thị BA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Fredoka One', cursive; background: linear-gradient(180deg, #FFB6C1, #FFC0CB); min-height: 100vh; color: #FF69B4; }
+        .kawaii-header { background: linear-gradient(135deg, #FF9A9E, #FECFEF); padding: 90px 20px; text-align: center; border-radius: 0 0 60px 60px; }
+        .kawaii-heart { font-size: 55px; margin-bottom: 18px; animation: bounce 1s infinite; }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+        .kawaii-title { font-size: 50px; color: #FF69B4; margin-bottom: 12px; text-shadow: 2px 2px 0 #fff; }
+        .kawaii-couple { font-size: 34px; color: #fff; margin: 22px 0; }
+        .kawaii-date { background: #fff; color: #FF69B4; padding: 14px 40px; border-radius: 25px; display: inline-block; font-weight: 700; font-size: 18px; border: 3px dotted #FF9A9E; }
+        .container { max-width: 800px; margin: 0 auto; padding: 55px 20px; }
+        .section-title { font-size: 32px; text-align: center; color: #FF69B4; margin-bottom: 42px; }
+        .couple-kawaii { display: flex; align-items: center; justify-content: center; gap: 35px; margin-bottom: 42px; flex-wrap: wrap; }
+        .person-kawaii { background: #fff; border-radius: 25px; padding: 28px; text-align: center; flex: 1; min-width: 240px; box-shadow: 0 8px 20px rgba(255,105,180,0.2); border: 3px dashed #FFB6C1; }
+        .person-kawaii .emoji { font-size: 65px; margin-bottom: 14px; }
+        .person-kawaii .name { font-size: 23px; color: #FF69B4; margin-bottom: 9px; }
+        .person-kawaii .role { background: linear-gradient(135deg, #FF9A9E, #FFB6C1); color: #fff; padding: 6px 18px; border-radius: 20px; display: inline-block; margin-bottom: 14px; }
+        .person-kawaii .parents { font-size: 11px; color: #888; line-height: 1.7; }
+        .heart-kawaii { font-size: 45px; color: #FFB6C1; animation: pulse 1s infinite; }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+        .event-kawaii { background: linear-gradient(135deg, #FF9A9E, #FECFEF); color: #fff; border-radius: 25px; padding: 36px; text-align: center; margin-bottom: 32px; border: 3px dashed #fff; }
+        .event-kawaii .icon { font-size: 48px; margin-bottom: 15px; }
+        .event-kawaii .title { font-size: 25px; margin-bottom: 13px; }
+        .event-kawaii .info { margin: 7px 0; }
+        .btn-kawaii { display: inline-block; margin-top: 17px; padding: 11px 26px; background: #fff; color: #FF69B4; border-radius: 25px; text-decoration: none; font-weight: 700; border: 2px dashed #FF9A9E; }
+        .gallery-kawaii { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; margin-bottom: 36px; }
+        .gallery-kawaii .item { aspect-ratio: 1; background: #fff; border-radius: 18px; display: flex; align-items: center; justify-content: center; font-size: 35px; border: 2px dashed #FFB6C1; }
+        .gallery-kawaii .item:first-child { grid-row: span 2; }
+        .form-kawaii { background: #fff; border-radius: 25px; padding: 36px; margin-bottom: 36px; border: 3px dashed #FFB6C1; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; color: #FF69B4; font-weight: 600; margin-bottom: 7px; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 11px; border: 2px solid #FFB6C1; border-radius: 15px; font-size: 13px; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: #FF69B4; }
+        .btn-submit-kawaii { width: 100%; padding: 14px; background: linear-gradient(135deg, #FF9A9E, #FFB6C1); color: #fff; border: none; border-radius: 20px; font-size: 14px; font-weight: 700; cursor: pointer; }
+        .countdown-kawaii { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; margin-bottom: 36px; }
+        .countdown-kawaii .item { background: #fff; border-radius: 16px; padding: 14px; text-align: center; border: 2px dashed #FFB6C1; }
+        .countdown-kawaii .num { font-size: 26px; font-weight: 700; color: #FF69B4; display: block; }
+        .countdown-kawaii .label { font-size: 9px; color: #888; }
+        .footer-kawaii { background: linear-gradient(135deg, #FF9A9E, #FECFEF); color: #fff; text-align: center; padding: 46px 20px; border-radius: 60px 60px 0 0; }
+        .footer-kawaii .heart { font-size: 44px; margin-bottom: 13px; }
+        .footer-kawaii .thanks { font-size: 14px; margin-bottom: 13px; }
+        .footer-kawaii .sig { font-size: 36px; margin-bottom: 23px; }
+        .share { display: flex; justify-content: center; gap: 9px; flex-wrap: wrap; }
+        .share button { padding: 9px 20px; border: none; border-radius: 20px; font-size: 11px; cursor: pointer; background: #fff; color: #FF69B4; }
+        .btn-zalo { background: #0068FF; color: #fff; }
+        .btn-fb { background: #1877F2; color: #fff; }
+        .btn-copy { background: #fff; color: #FF69B4; }
+        .music-btn { position: fixed; bottom: 30px; right: 30px; width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, #FF9A9E, #FFB6C1); border: none; cursor: pointer; z-index: 1000; }
+        .music-btn i { color: #fff; font-size: 19px; }
+        @media (max-width: 768px) { .couple-kawaii { flex-direction: column; } .gallery-kawaii { grid-template-columns: repeat(2, 1fr); } .gallery-kawaii .item:first-child { grid-row: span 1; } .countdown-kawaii { grid-template-columns: repeat(2, 1fr); } }
+    </style>
+</head>
+<body>
+    <header class="kawaii-header">
+        <div class="kawaii-heart">💗</div>
+        <h1 class="kawaii-title">Kawaii Love</h1>
+        <p class="kawaii-couple">Võ Đình AZ & Bùi Thị BA</p>
+        <p class="kawaii-date">08.03.2029</p>
+    </header>
+    <div class="container">
+        <h2 class="section-title">Cô Dâu & Chú Rể</h2>
+        <div class="couple-kawaii">
+            <div class="person-kawaii">
+                <div class="emoji">🤵</div>
+                <h3 class="name">VÕ ĐÌNH AZ</h3>
+                <span class="role">Chú Rể</span>
+                <p class="parents">Con ông: Võ Đình DB<br>Và bà: Bùi Thị DC</p>
+            </div>
+            <div class="heart-kawaii">💕</div>
+            <div class="person-kawaii">
+                <div class="emoji">👰</div>
+                <h3 class="name">BÙI THỊ BA</h3>
+                <span class="role">Cô Dâu</span>
+                <p class="parents">Con ông: Bùi Văn DD<br>Và bà: Võ Thị DE</p>
+            </div>
+        </div>
+        <h2 class="section-title">Thông Tin Tiệc Cưới</h2>
+        <div class="event-kawaii">
+            <div class="icon">🎀</div>
+            <h3 class="title">Tiệc Cưới Đáng Yêu</h3>
+            <p class="info">⏰ 10:30 - 14:00</p>
+            <p class="info">📅 08.03.2029</p>
+            <p class="info">📍 Vương Quốc Ngọt Ngào</p>
+            <a href="#" class="btn-kawaii">📍 Chỉ Đường</a>
+        </div>
+        <h2 class="section-title">Khoảnh Khắc</h2>
+        <div class="gallery-kawaii">
+            <div class="item">💕</div>
+            <div class="item">💑</div>
+            <div class="item">💍</div>
+            <div class="item">🌹</div>
+            <div class="item">💖</div>
+        </div>
+        <h2 class="section-title">Xác Nhận Tham Dự</h2>
+        <form class="form-kawaii" id="rsvpForm">
+            <div class="form-group"><label>Họ và tên</label><input type="text" placeholder="Nhập họ tên" required></div>
+            <div class="form-group"><label>Số điện thoại</label><input type="tel" placeholder="Nhập số điện thoại" required></div>
+            <div class="form-group"><label>Số người</label><select><option>1 người</option><option>2 người</option><option>3 người</option><option>4 người</option></select></div>
+            <div class="form-group"><label>Lời chúc</label><textarea rows="3" placeholder="Viết lời chúc..."></textarea></div>
+            <button type="submit" class="btn-submit-kawaii">💌 Gửi Xác Nhận</button>
+        </form>
+        <h2 class="section-title">Đếm Ngược</h2>
+        <div class="countdown-kawaii">
+            <div class="item"><span class="num" id="days">00</span><span class="label">Ngày</span></div>
+            <div class="item"><span class="num" id="hours">00</span><span class="label">Giờ</span></div>
+            <div class="item"><span class="num" id="minutes">00</span><span class="label">Phút</span></div>
+            <div class="item"><span class="num" id="seconds">00</span><span class="label">Giây</span></div>
+        </div>
+    </div>
+    <footer class="footer-kawaii">
+        <div class="heart">🌸</div>
+        <p class="thanks">Trân trọng cảm ơn và kính mời!</p>
+        <p class="sig">AZ & BA</p>
+        <div class="share">
+            <button class="btn-zalo" onclick="shareToZalo()"><i class="fab fa-zalo"></i> Chia Sẻ</button>
+            <button class="btn-fb" onclick="shareToFacebook()"><i class="fab fa-facebook"></i> Chia Sẻ</button>
+            <button class="btn-copy" onclick="copyLink()"><i class="fas fa-link"></i> Copy Link</button>
+        </div>
+    </footer>
+    <button class="music-btn" onclick="toggleMusic()"><i class="fas fa-music"></i></button>
+    <audio id="weddingMusic" loop><source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg"></audio>
+    <script>
+        const weddingDate = new Date('2029-03-08T10:30:00');
+        function updateCountdown() {
+            const now = new Date();
+            const diff = weddingDate - now;
+            if (diff <= 0) return;
+            document.getElementById('days').textContent = Math.floor(diff / (1000*60*60*24));
+            document.getElementById('hours').textContent = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+            document.getElementById('minutes').textContent = Math.floor((diff % (1000*60*60)) / (1000*60));
+            document.getElementById('seconds').textContent = Math.floor((diff % (1000*60)) / 1000);
+        }
+        setInterval(updateCountdown, 1000);
+        let playing = false;
+        const audio = document.getElementById('weddingMusic');
+        function toggleMusic() { playing ? audio.pause() : audio.play(); playing = !playing; }
+        function shareToZalo() { window.open(`https://zalo.me/share?url=${encodeURIComponent(window.location.href)}`, '_blank'); }
+        function shareToFacebook() { window.open(`https://facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`, '_blank'); }
+        function copyLink() { navigator.clipboard.writeText(window.location.href).then(() => alert('✓ Đã copy link!')); }
+        document.getElementById('rsvpForm').addEventListener('submit', e => {
+            e.preventDefault();
+            alert('✓ Đã gửi xác nhận tham dự Võ Đình AZ & Bùi Thị BA!');
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thiệp Cưới - Lý Văn CL & Phạm Thị CM</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Fredoka One', cursive; background: linear-gradient(180deg, #FFF9C4, #FFF59D); min-height: 100vh; color: #F57F17; }
+        .sunflower-header { background: linear-gradient(135deg, #FDD835, #FFEB3B); padding: 90px 20px; text-align: center; border-radius: 0 0 100px 100px; }
+        .sunflower { font-size: 55px; margin-bottom: 18px; animation: turn 5s linear infinite; }
+        @keyframes turn { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .sunflower-title { font-size: 52px; color: #fff; margin-bottom: 12px; text-shadow: 2px 2px 4px rgba(0,0,0,0.2); }
+        .sunflower-couple { font-size: 38px; color: #FFF9C4; margin: 22px 0; }
+        .sunflower-date { background: #fff; color: #F57F17; padding: 14px 40px; border-radius: 50px; display: inline-block; font-weight: 700; font-size: 18px; border: 3px solid #FDD835; }
+        .container { max-width: 800px; margin: 0 auto; padding: 55px 20px; }
+        .section-title { font-size: 38px; text-align: center; color: #F57F17; margin-bottom: 42px; }
+        .couple-sunflower { display: flex; align-items: center; justify-content: center; gap: 40px; margin-bottom: 42px; flex-wrap: wrap; }
+        .person-sunflower { background: #fff; border-radius: 30px; padding: 30px; text-align: center; flex: 1; min-width: 240px; box-shadow: 0 8px 20px rgba(253,216,53,0.3); border: 3px solid #FDD835; }
+        .person-sunflower .emoji { font-size: 70px; margin-bottom: 15px; }
+        .person-sunflower .name { font-size: 28px; color: #F57F17; margin-bottom: 10px; }
+        .person-sunflower .role { background: linear-gradient(135deg, #FDD835, #FFEB3B); color: #F57F17; padding: 8px 20px; border-radius: 50px; display: inline-block; margin-bottom: 15px; }
+        .person-sunflower .parents { font-size: 13px; color: #666; line-height: 1.8; }
+        .heart-sunflower { font-size: 50px; color: #FDD835; }
+        .event-sunflower { background: linear-gradient(135deg, #FDD835, #FFEB3B); color: #F57F17; border-radius: 30px; padding: 40px; text-align: center; margin-bottom: 35px; border: 3px solid #fff; }
+        .event-sunflower .icon { font-size: 50px; margin-bottom: 16px; }
+        .event-sunflower .title { font-size: 28px; margin-bottom: 14px; }
+        .event-sunflower .info { margin: 8px 0; }
+        .btn-sunflower { display: inline-block; margin-top: 18px; padding: 12px 30px; background: #fff; color: #F57F17; border-radius: 50px; text-decoration: none; font-weight: 700; }
+        .gallery-sunflower { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 38px; }
+        .gallery-sunflower .item { aspect-ratio: 1; background: #fff; border-radius: 25px; display: flex; align-items: center; justify-content: center; font-size: 38px; border: 3px solid #FDD835; }
+        .gallery-sunflower .item:first-child { grid-row: span 2; }
+        .form-sunflower { background: #fff; border-radius: 30px; padding: 40px; margin-bottom: 38px; border: 3px solid #FDD835; }
+        .form-group { margin-bottom: 16px; }
+        .form-group label { display: block; color: #F57F17; font-weight: 600; margin-bottom: 8px; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px; border: 2px solid #FDD835; border-radius: 25px; font-size: 14px; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: #F57F17; }
+        .btn-submit-sunflower { width: 100%; padding: 15px; background: linear-gradient(135deg, #FDD835, #FFEB3B); color: #F57F17; border: none; border-radius: 30px; font-size: 15px; font-weight: 700; cursor: pointer; }
+        .countdown-sunflower { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 38px; }
+        .countdown-sunflower .item { background: #fff; border-radius: 25px; padding: 15px; text-align: center; border: 2px solid #FDD835; }
+        .countdown-sunflower .num { font-size: 28px; font-weight: 700; color: #F57F17; display: block; }
+        .countdown-sunflower .label { font-size: 10px; color: #666; }
+        .footer-sunflower { background: linear-gradient(135deg, #FDD835, #FFEB3B); color: #F57F17; text-align: center; padding: 48px 20px; }
+        .footer-sunflower .heart { font-size: 46px; margin-bottom: 14px; }
+        .footer-sunflower .thanks { font-size: 15px; margin-bottom: 14px; }
+        .footer-sunflower .sig { font-size: 40px; margin-bottom: 24px; }
+        .share { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+        .share button { padding: 10px 22px; border: none; border-radius: 50px; font-size: 12px; cursor: pointer; }
+        .btn-zalo { background: #0068FF; color: #fff; }
+        .btn-fb { background: #1877F2; color: #fff; }
+        .btn-copy { background: #fff; color: #F57F17; }
+        .music-btn { position: fixed; bottom: 30px; right: 30px; width: 52px; height: 52px; border-radius: 50%; background: linear-gradient(135deg, #FDD835, #FFEB3B); border: none; cursor: pointer; z-index: 1000; }
+        .music-btn i { color: #F57F17; font-size: 20px; }
+        @media (max-width: 768px) { .couple-sunflower { flex-direction: column; } .gallery-sunflower { grid-template-columns: repeat(2, 1fr); } .gallery-sunflower .item:first-child { grid-row: span 1; } .countdown-sunflower { grid-template-columns: repeat(2, 1fr); } }
+    </style>
+</head>
+<body>
+    <header class="sunflower-header">
+        <div class="sunflower">🌻</div>
+        <h1 class="sunflower-title">Sunshine Love</h1>
+        <p class="sunflower-couple">Lý Văn CL & Phạm Thị CM</p>
+        <p class="sunflower-date">19.07.2029</p>
+    </header>
+    <div class="container">
+        <h2 class="section-title">Cô Dâu & Chú Rể</h2>
+        <div class="couple-sunflower">
+            <div class="person-sunflower">
+                <div class="emoji">🤵</div>
+                <h3 class="name">LÝ VĂN CL</h3>
+                <span class="role">Chú Rể</span>
+                <p class="parents">Con ông: Lý Văn GJ<br>Và bà: Phạm Thị GK</p>
+            </div>
+            <div class="heart-sunflower">💛</div>
+            <div class="person-sunflower">
+                <div class="emoji">👰</div>
+                <h3 class="name">PHẠM THỊ CM</h3>
+                <span class="role">Cô Dâu</span>
+                <p class="parents">Con ông: Phạm Văn GL<br>Và bà: Lý Thị GM</p>
+            </div>
+        </div>
+        <h2 class="section-title">Thông Tin Tiệc Cưới</h2>
+        <div class="event-sunflower">
+            <div class="icon">🌻</div>
+            <h3 class="title">Cánh Đồng Hoa Hướng Dương</h3>
+            <p class="info">⏰ 10:30 - 14:00</p>
+            <p class="info">📅 19.07.2029</p>
+            <p class="info">📍 Đồi Hoa Mặt Trời</p>
+            <a href="#" class="btn-sunflower">📍 Chỉ Đường</a>
+        </div>
+        <h2 class="section-title">Khoảnh Khắc</h2>
+        <div class="gallery-sunflower">
+            <div class="item">💕</div>
+            <div class="item">💑</div>
+            <div class="item">💍</div>
+            <div class="item">🌹</div>
+            <div class="item">💖</div>
+        </div>
+        <h2 class="section-title">Xác Nhận Tham Dự</h2>
+        <form class="form-sunflower" id="rsvpForm">
+            <div class="form-group"><label>Họ và tên</label><input type="text" placeholder="Nhập họ tên" required></div>
+            <div class="form-group"><label>Số điện thoại</label><input type="tel" placeholder="Nhập số điện thoại" required></div>
+            <div class="form-group"><label>Số người</label><select><option>1 người</option><option>2 người</option><option>3 người</option><option>4 người</option></select></div>
+            <div class="form-group"><label>Lời chúc</label><textarea rows="3" placeholder="Viết lời chúc..."></textarea></div>
+            <button type="submit" class="btn-submit-sunflower">💌 Gửi Xác Nhận</button>
+        </form>
+        <h2 class="section-title">Đếm Ngược</h2>
+        <div class="countdown-sunflower">
+            <div class="item"><span class="num" id="days">00</span><span class="label">Ngày</span></div>
+            <div class="item"><span class="num" id="hours">00</span><span class="label">Giờ</span></div>
+            <div class="item"><span class="num" id="minutes">00</span><span class="label">Phút</span></div>
+            <div class="item"><span class="num" id="seconds">00</span><span class="label">Giây</span></div>
+        </div>
+    </div>
+    <footer class="footer-sunflower">
+        <div class="heart">☀️</div>
+        <p class="thanks">Trân trọng cảm ơn và kính mời!</p>
+        <p class="sig">CL & CM</p>
+        <div class="share">
+            <button class="btn-zalo" onclick="shareToZalo()"><i class="fab fa-zalo"></i> Chia Sẻ</button>
+            <button class="btn-fb" onclick="shareToFacebook()"><i class="fab fa-facebook"></i> Chia Sẻ</button>
+            <button class="btn-copy" onclick="copyLink()"><i class="fas fa-link"></i> Copy Link</button>
+        </div>
+    </footer>
+    <button class="music-btn" onclick="toggleMusic()"><i class="fas fa-music"></i></button>
+    <audio id="weddingMusic" loop><source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg"></audio>
+    <script>
+        const weddingDate = new Date('2029-07-19T10:30:00');
+        function updateCountdown() {
+            const now = new Date();
+            const diff = weddingDate - now;
+            if (diff <= 0) return;
+            document.getElementById('days').textContent = Math.floor(diff / (1000*60*60*24));
+            document.getElementById('hours').textContent = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+            document.getElementById('minutes').textContent = Math.floor((diff % (1000*60*60)) / (1000*60));
+            document.getElementById('seconds').textContent = Math.floor((diff % (1000*60)) / 1000);
+        }
+        setInterval(updateCountdown, 1000);
+        let playing = false;
+        const audio = document.getElementById('weddingMusic');
+        function toggleMusic() { playing ? audio.pause() : audio.play(); playing = !playing; }
+        function shareToZalo() { window.open(`https://zalo.me/share?url=${encodeURIComponent(window.location.href)}`, '_blank'); }
+        function shareToFacebook() { window.open(`https://facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`, '_blank'); }
+        function copyLink() { navigator.clipboard.writeText(window.location.href).then(() => alert('✓ Đã copy link!')); }
+        document.getElementById('rsvpForm').addEventListener('submit', e => {
+            e.preventDefault();
+            alert('✓ Đã gửi xác nhận tham dự Lý Văn CL & Phạm Thị CM!');
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>

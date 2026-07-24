@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thiệp Cưới - Đặng Văn I & Lý Thị K</title>
+    <link href="https://fonts.googleapis.com/css2?family=Georgia&family=Times+New+Roman&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Georgia',serif;background:#FDF5E6;min-height:100vh}
+        .vintage-header{background:linear-gradient(135deg,#8B4513,#D2691E);padding:80px 20px;text-align:center;border-bottom:5px solid #DEB887}
+        .vintage-ornament{font-size:40px;color:#DEB887;margin-bottom:20px}
+        .vintage-title{font-size:48px;color:#DEB887;margin-bottom:10px;font-weight:normal}
+        .vintage-couple{font-size:32px;color:#FFF8DC;margin:20px 0;font-style:italic}
+        .vintage-date{background:#DEB887;color:#8B4513;padding:12px 35px;border-radius:5px;display:inline-block;font-weight:600}
+        .container{max-width:750px;margin:0 auto;padding:50px 20px}
+        .section-title{font-size:32px;text-align:center;color:#8B4513;margin-bottom:40px;border-bottom:2px solid #DEB887;padding-bottom:15px}
+        .couple-vintage{display:grid;grid-template-columns:1fr auto 1fr;gap:30px;align-items:center;margin-bottom:40px}
+        .person-vintage{background:#FFF8DC;border:2px solid #DEB887;padding:25px;text-align:center;border-radius:5px}
+        .person-vintage .emoji{font-size:60px;margin-bottom:15px}
+        .person-vintage .name{font-size:24px;color:#8B4513;margin-bottom:10px}
+        .person-vintage .role{background:#8B4513;color:#DEB887;padding:5px 20px;border-radius:3px;display:inline-block;margin-bottom:15px;font-size:12px}
+        .person-vintage .parents{font-size:13px;color:#666;line-height:2}
+        .heart-vintage{font-size:40px;color:#DEB887}
+        .event-vintage{background:#8B4513;color:#DEB887;border-radius:5px;padding:35px;text-align:center;margin-bottom:30px;border:2px solid #DEB887}
+        .event-vintage .icon{font-size:45px;margin-bottom:15px}
+        .event-vintage .title{font-size:24px;margin-bottom:15px}
+        .event-vintage .info{margin:8px 0}
+        .btn-vintage{display:inline-block;margin-top:20px;padding:10px 25px;background:#DEB887;color:#8B4513;border-radius:3px;text-decoration:none;font-weight:600}
+        .gallery-vintage{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:40px}
+        .gallery-vintage .item{aspect-ratio:1;background:#DEB887;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:35px;border:2px solid #8B4513}
+        .gallery-vintage .item:first-child{grid-row:span 2}
+        .form-vintage{background:#FFF8DC;border:2px solid #DEB887;border-radius:5px;padding:35px;margin-bottom:40px}
+        .form-group{margin-bottom:18px}
+        .form-group label{display:block;color:#8B4513;font-weight:600;margin-bottom:8px;font-size:13px}
+        .form-group input,.form-group select,.form-group textarea{width:100%;padding:12px;border:1px solid #DEB887;font-family:'Georgia',serif;font-size:13px}
+        .form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:#8B4513}
+        .btn-submit-vintage{width:100%;padding:15px;background:#8B4513;color:#DEB887;border:none;border-radius:3px;font-size:14px;font-weight:600;cursor:pointer}
+        .countdown-vintage{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:40px}
+        .countdown-vintage .item{background:#FFF8DC;border:2px solid #DEB887;border-radius:5px;padding:15px;text-align:center}
+        .countdown-vintage .num{font-size:28px;font-weight:700;color:#8B4513;display:block}
+        .countdown-vintage .label{font-size:11px;color:#666}
+        .footer-vintage{background:#8B4513;color:#DEB887;text-align:center;padding:50px 20px;border-top:5px solid #DEB887}
+        .footer-vintage .heart{font-size:45px;margin-bottom:15px}
+        .footer-vintage .thanks{font-size:16px;margin-bottom:15px}
+        .footer-vintage .sig{font-size:36px;margin-bottom:25px}
+        .share{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+        .share button{padding:10px 20px;border:none;border-radius:3px;font-size:13px;cursor:pointer}
+        .btn-zalo{background:#0068FF;color:#fff}
+        .btn-fb{background:#1877F2;color:#fff}
+        .btn-copy{background:#DEB887;color:#8B4513}
+        .music-btn{position:fixed;bottom:30px;right:30px;width:50px;height:50px;border-radius:50%;background:#8B4513;border:3px solid #DEB887;cursor:pointer;z-index:1000}
+        .music-btn i{color:#DEB887;font-size:20px}
+        @media(max-width:768px){.couple-vintage{grid-template-columns:1fr}.gallery-vintage{grid-template-columns:repeat(2,1fr)}.gallery-vintage .item:first-child{grid-row:span 1}.countdown-vintage{grid-template-columns:repeat(2,1fr)}}
+    </style>
+</head>
+<body>
+    <header class="vintage-header">
+        <div class="vintage-ornament">❧ ❧ ❧</div>
+        <h1 class="vintage-title">Vintage Wedding</h1>
+        <p class="vintage-couple">Đặng Văn I & Lý Thị K</p>
+        <p class="vintage-date">10.05.2026</p>
+    </header>
+    <div class="container">
+        <h2 class="section-title">Cô Dâu & Chú Rể</h2>
+        <div class="couple-vintage">
+            <div class="person-vintage">
+                <div class="emoji">🤵</div>
+                <h3 class="name">ĐẶNG VĂN I</h3>
+                <span class="role">Chú Rể</span>
+                <p class="parents">Con ông: Đặng Văn V<br>Và bà: Lý Thị W</p>
+            </div>
+            <div class="heart-vintage">❤</div>
+            <div class="person-vintage">
+                <div class="emoji">👰</div>
+                <h3 class="name">LÝ THỊ K</h3>
+                <span class="role">Cô Dâu</span>
+                <p class="parents">Con ông: Lý Văn X<br>Và bà: Đặng Thị Y</p>
+            </div>
+        </div>
+        <h2 class="section-title">Thông Tin Tiệc Cưới</h2>
+        <div class="event-vintage">
+            <div class="icon">🏰</div>
+            <h3 class="title">Lễ Cưới Cổ Điển</h3>
+            <p class="info">⏰ 10:30 - 14:00</p>
+            <p class="info">📅 10.05.2026</p>
+            <p class="info">📍 Biệt Thự Cổ</p>
+            <a href="#" class="btn-vintage">📍 Chỉ Đường</a>
+        </div>
+        <h2 class="section-title">Khoảnh Khắc</h2>
+        <div class="gallery-vintage">
+            <div class="item">💕</div>
+            <div class="item">💑</div>
+            <div class="item">💍</div>
+            <div class="item">🌹</div>
+            <div class="item">💖</div>
+        </div>
+        <h2 class="section-title">Xác Nhận Tham Dự</h2>
+        <form class="form-vintage" id="rsvpForm">
+            <div class="form-group"><label>Họ và tên</label><input type="text" placeholder="Nhập họ tên" required></div>
+            <div class="form-group"><label>Số điện thoại</label><input type="tel" placeholder="Nhập số điện thoại" required></div>
+            <div class="form-group"><label>Số người</label><select><option>1 người</option><option>2 người</option><option>3 người</option><option>4 người</option></select></div>
+            <div class="form-group"><label>Lời chúc</label><textarea rows="3" placeholder="Viết lời chúc..."></textarea></div>
+            <button type="submit" class="btn-submit-vintage">💌 Gửi Xác Nhận</button>
+        </form>
+        <h2 class="section-title">Đếm Ngược</h2>
+        <div class="countdown-vintage">
+            <div class="item"><span class="num" id="days">00</span><span class="label">Ngày</span></div>
+            <div class="item"><span class="num" id="hours">00</span><span class="label">Giờ</span></div>
+            <div class="item"><span class="num" id="minutes">00</span><span class="label">Phút</span></div>
+            <div class="item"><span class="num" id="seconds">00</span><span class="label">Giây</span></div>
+        </div>
+    </div>
+    <footer class="footer-vintage">
+        <div class="heart">❤</div>
+        <p class="thanks">Trân trọng cảm ơn và kính mời!</p>
+        <p class="sig">I & K</p>
+        <div class="share">
+            <button class="btn-zalo" onclick="shareToZalo()"><i class="fab fa-zalo"></i> Chia Sẻ</button>
+            <button class="btn-fb" onclick="shareToFacebook()"><i class="fab fa-facebook"></i> Chia Sẻ</button>
+            <button class="btn-copy" onclick="copyLink()"><i class="fas fa-link"></i> Copy Link</button>
+        </div>
+    </footer>
+    <button class="music-btn" onclick="toggleMusic()"><i class="fas fa-music"></i></button>
+    <audio id="weddingMusic" loop><source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg"></audio>
+    <script>
+        const weddingDate = new Date('2026-05-10T10:30:00');
+        function updateCountdown() {
+            const now = new Date();
+            const diff = weddingDate - now;
+            if (diff <= 0) return;
+            document.getElementById('days').textContent = Math.floor(diff / (1000*60*60*24));
+            document.getElementById('hours').textContent = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+            document.getElementById('minutes').textContent = Math.floor((diff % (1000*60*60)) / (1000*60));
+            document.getElementById('seconds').textContent = Math.floor((diff % (1000*60)) / 1000);
+        }
+        setInterval(updateCountdown, 1000);
+        let playing = false;
+        const audio = document.getElementById('weddingMusic');
+        function toggleMusic() { playing ? audio.pause() : audio.play(); playing = !playing; }
+        function shareToZalo() { window.open(`https://zalo.me/share?url=${encodeURIComponent(window.location.href)}`, '_blank'); }
+        function shareToFacebook() { window.open(`https://facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`, '_blank'); }
+        function copyLink() { navigator.clipboard.writeText(window.location.href).then(() => alert('✓ Đã copy link!')); }
+        document.getElementById('rsvpForm').addEventListener('submit', e => {
+            e.preventDefault();
+            alert('✓ Đã gửi xác nhận tham dự Đặng Văn I & Lý Thị K!');
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>

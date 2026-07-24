@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thiệp Cưới - Nguyễn Văn A & Trần Thị B</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Great+Vibes&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        :root{--primary:#8B1538;--secondary:#D4AF37;--text:#333}
+        body{font-family:'Roboto',sans-serif;background:#FFF5F8;overflow-x:hidden}
+        
+        /* Template 001 - Red Gold Traditional */
+        .header{background:linear-gradient(135deg,var(--primary),#6B0F2A);min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}
+        .header::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="rgba(212,175,55,0.1)" stroke-width="2"/></svg>');background-size:300px}
+        .header-content{position:relative;z-index:1;padding:40px}
+        .double-ring{font-size:60px;color:var(--secondary);margin-bottom:20px;animation:rotate 10s linear infinite}
+        @keyframes rotate{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+        .invitation-label{color:rgba(255,255,255,0.8);font-size:14px;letter-spacing:3px;text-transform:uppercase;margin-bottom:10px}
+        .couple-names{font-family:'Great Vibes',cursive;font-size:72px;color:var(--secondary);margin:20px 0;line-height:1.2}
+        .wedding-date{background:var(--secondary);color:var(--primary);padding:15px 40px;border-radius:50px;display:inline-block;font-weight:600;font-size:18px;letter-spacing:2px}
+        
+        .section{padding:80px 20px;max-width:800px;margin:0 auto}
+        .section-title{font-family:'Playfair Display',serif;font-size:36px;color:var(--primary);text-align:center;margin-bottom:50px;position:relative}
+        .section-title::after{content:'';display:block;width:80px;height:3px;background:var(--secondary);margin:20px auto}
+        
+        .couple-card{display:grid;grid-template-columns:1fr auto 1fr;gap:30px;align-items:center;margin-bottom:60px}
+        .person{text-align:center}
+        .person-avatar{width:150px;height:150px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--secondary));margin:0 auto 20px;display:flex;align-items:center;justify-content:center;font-size:50px;color:white;border:5px solid var(--secondary)}
+        .person-name{font-family:'Playfair Display',serif;font-size:28px;color:var(--primary);margin-bottom:10px}
+        .person-role{color:#888;font-size:14px;margin-bottom:15px}
+        .parents{font-size:14px;color:#666;line-height:1.8}
+        .heart-center{font-size:40px;color:var(--secondary)}
+        
+        .event-box{background:linear-gradient(135deg,var(--primary),#6B0F2A);color:white;border-radius:20px;padding:40px;text-align:center;margin-bottom:30px;box-shadow:0 10px 40px rgba(139,21,56,0.3)}
+        .event-box.main{transform:scale(1.05);border:3px solid var(--secondary)}
+        .event-icon{font-size:50px;margin-bottom:20px;color:var(--secondary)}
+        .event-title{font-family:'Playfair Display',serif;font-size:28px;margin-bottom:15px}
+        .event-time,.event-date{font-size:16px;margin:10px 0;opacity:0.9}
+        .event-location{margin-top:20px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.2)}
+        .btn-map{display:inline-block;margin-top:20px;padding:12px 30px;background:var(--secondary);color:var(--primary);text-decoration:none;border-radius:30px;font-weight:600;transition:all 0.3s}
+        .btn-map:hover{transform:translateY(-3px);box-shadow:0 5px 20px rgba(212,175,55,0.4)}
+        
+        .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:60px}
+        .gallery-item{aspect-ratio:1;background:linear-gradient(135deg,var(--primary),var(--secondary));border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:40px;color:white;cursor:pointer;transition:transform 0.3s}
+        .gallery-item:hover{transform:scale(1.05)}
+        .gallery-item.large{grid-row:span 2;background:linear-gradient(135deg,var(--secondary),var(--primary))}
+        
+        .rsvp-form{background:white;border-radius:20px;padding:40px;box-shadow:0 10px 40px rgba(0,0,0,0.1)}
+        .form-group{margin-bottom:25px}
+        .form-group label{display:block;color:var(--primary);font-weight:500;margin-bottom:8px}
+        .form-group input,.form-group select,.form-group textarea{width:100%;padding:15px;border:2px solid #eee;border-radius:10px;font-size:16px;transition:border 0.3s}
+        .form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--secondary)}
+        .btn-submit{width:100%;padding:18px;background:linear-gradient(135deg,var(--primary),#6B0F2A);color:white;border:none;border-radius:10px;font-size:18px;font-weight:600;cursor:pointer;transition:all 0.3s}
+        .btn-submit:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(139,21,56,0.3)}
+        
+        .countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center;margin-bottom:60px}
+        .countdown-item{background:linear-gradient(135deg,var(--primary),#6B0F2A);color:white;padding:30px;border-radius:15px}
+        .countdown-number{font-size:48px;font-weight:700;display:block}
+        .countdown-label{font-size:14px;opacity:0.8}
+        
+        .footer{background:#1a1a1a;color:white;text-align:center;padding:60px 20px}
+        .footer-heart{font-size:40px;margin-bottom:20px}
+        .thank-you{font-size:18px;margin-bottom:20px;opacity:0.8}
+        .couple-sig{font-family:'Great Vibes',cursive;font-size:36px;color:var(--secondary);margin-bottom:30px}
+        .share-btns{display:flex;gap:15px;justify-content:center;margin-top:30px}
+        .share-btn{padding:12px 25px;border:none;border-radius:30px;font-size:14px;cursor:pointer;transition:all 0.3s;display:flex;align-items:center;gap:8px}
+        .share-btn.zalo{background:#0068FF;color:white}
+        .share-btn.fb{background:#1877F2;color:white}
+        .share-btn.copy{background:var(--secondary);color:var(--primary)}
+        
+        .music-btn{position:fixed;bottom:30px;right:30px;width:60px;height:60px;border-radius:50%;background:var(--secondary);border:none;cursor:pointer;z-index:1000;box-shadow:0 5px 20px rgba(0,0,0,0.3);animation:pulse 2s infinite}
+        @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+        .music-btn i{font-size:24px;color:var(--primary)}
+        
+        @media(max-width:768px){
+            .couple-card{grid-template-columns:1fr}
+            .couple-names{font-size:48px}
+            .gallery{grid-template-columns:repeat(2,1fr)}
+            .countdown{grid-template-columns:repeat(2,1fr)}
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="double-ring">💍</div>
+            <p class="invitation-label">Thiệp Mời Lễ Cưới</p>
+            <h1 class="couple-names">Nguyễn Văn A & Trần Thị B</h1>
+            <p class="wedding-date">15.01.2026</p>
+        </div>
+    </header>
+
+    <section class="section">
+        <h2 class="section-title">Cô Dâu & Chú Rể</h2>
+        <div class="couple-card">
+            <div class="person">
+                <div class="person-avatar">🤵</div>
+                <h3 class="person-name">NGUYỄN VĂN A</h3>
+                <p class="person-role">Chú Rể</p>
+                <div class="parents">Con ông: <strong>Nguyễn Văn C</strong><br>Và bà: <strong>Lê Thị D</strong></div>
+            </div>
+            <div class="heart-center">❤️</div>
+            <div class="person">
+                <div class="person-avatar">👰</div>
+                <h3 class="person-name">TRẦN THỊ B</h3>
+                <p class="person-role">Cô Dâu</p>
+                <div class="parents">Con ông: <strong>Trần Văn E</strong><br>Và bà: <strong>Phạm Thị F</strong></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">Thời Gian & Địa Điểm</h2>
+        <div class="event-box main">
+            <div class="event-icon">🎉</div>
+            <h3 class="event-title">LỄ CƯỚI CHÍNH</h3>
+            <p class="event-time"><i class="far fa-clock"></i> 10:30 - 14:00</p>
+            <p class="event-date"><i class="far fa-calendar-alt"></i> Thứ Bảy, 15.01.2026</p>
+            <div class="event-location">
+                <p><i class="fas fa-map-marker-alt"></i> Trung Tâm Tiệc Cưới Kim Ngọc</p>
+                <p>123 Đường ABC, Quận 1, TP. Hồ Chí Minh</p>
+            </div>
+            <a href="#" class="btn-map">📍 Chỉ Đường</a>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">Kỷ Niệm Đáng Nhớ</h2>
+        <div class="gallery">
+            <div class="gallery-item large">💕</div>
+            <div class="gallery-item">💑</div>
+            <div class="gallery-item">💍</div>
+            <div class="gallery-item">🌹</div>
+            <div class="gallery-item">💖</div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">Xác Nhận Tham Dự</h2>
+        <form class="rsvp-form" id="rsvpForm">
+            <div class="form-group">
+                <label><i class="fas fa-user"></i> Họ và tên</label>
+                <input type="text" placeholder="Nhập họ tên của bạn" required>
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-phone"></i> Số điện thoại</label>
+                <input type="tel" placeholder="Nhập số điện thoại" required>
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-users"></i> Số người tham dự</label>
+                <select>
+                    <option>1 người</option>
+                    <option>2 người</option>
+                    <option>3 người</option>
+                    <option>4 người</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-comment"></i> Lời chúc</label>
+                <textarea rows="3" placeholder="Viết lời chúc..."></textarea>
+            </div>
+            <button type="submit" class="btn-submit">📨 Gửi Xác Nhận</button>
+        </form>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">Đếm Ngược</h2>
+        <div class="countdown">
+            <div class="countdown-item"><span class="countdown-number" id="days">00</span><span class="countdown-label">Ngày</span></div>
+            <div class="countdown-item"><span class="countdown-number" id="hours">00</span><span class="countdown-label">Giờ</span></div>
+            <div class="countdown-item"><span class="countdown-number" id="minutes">00</span><span class="countdown-label">Phút</span></div>
+            <div class="countdown-item"><span class="countdown-number" id="seconds">00</span><span class="countdown-label">Giây</span></div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-heart">💕</div>
+        <p class="thank-you">Trân trọng cảm ơn và kính mời!</p>
+        <p class="couple-sig">A & B</p>
+        <div class="share-btns">
+            <button class="share-btn zalo"><i class="fab fa-zalo"></i> Chia Sẻ</button>
+            <button class="share-btn fb"><i class="fab fa-facebook"></i> Chia Sẻ</button>
+            <button class="share-btn copy"><i class="fas fa-link"></i> Copy Link</button>
+        </div>
+    </footer>
+
+    <button class="music-btn" onclick="toggleMusic()"><i class="fas fa-music"></i></button>
+    <audio id="weddingMusic" loop><source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg"></audio>
+
+    <script>
+        // Countdown
+        const weddingDate = new Date('2026-01-15T10:30:00');
+        function updateCountdown() {
+            const now = new Date();
+            const diff = weddingDate - now;
+            if (diff <= 0) return;
+            document.getElementById('days').textContent = Math.floor(diff / (1000*60*60*24));
+            document.getElementById('hours').textContent = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+            document.getElementById('minutes').textContent = Math.floor((diff % (1000*60*60)) / (1000*60));
+            document.getElementById('seconds').textContent = Math.floor((diff % (1000*60)) / 1000);
+        }
+        setInterval(updateCountdown, 1000);
+        
+        // Music
+        let playing = false;
+        const audio = document.getElementById('weddingMusic');
+        function toggleMusic() {
+            playing ? audio.pause() : audio.play();
+            playing = !playing;
+        }
+        
+        // Form
+        document.getElementById('rsvpForm').addEventListener('submit', e => {
+            e.preventDefault();
+            alert('✓ Đã gửi xác nhận tham dự Nguyễn Văn A & Trần Thị B!');
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>

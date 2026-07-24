@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thiệp Cưới - Lý Văn AV & Phạm Thị AW</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Cinzel', serif; background: linear-gradient(180deg, #1a1a2e, #16213e); min-height: 100vh; color: #e94560; }
+        .gothic-header { background: linear-gradient(135deg, #1a1a2e, #e94560); padding: 90px 20px; text-align: center; border-bottom: 3px solid #e94560; }
+        .gothic-rose { font-size: 55px; margin-bottom: 18px; }
+        .gothic-title { font-size: 52px; color: #e94560; margin-bottom: 12px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+        .gothic-couple { font-size: 36px; color: #FFB6C1; margin: 22px 0; }
+        .gothic-date { background: #e94560; color: #fff; padding: 14px 40px; border-radius: 5px; display: inline-block; font-weight: 700; font-size: 18px; }
+        .container { max-width: 800px; margin: 0 auto; padding: 55px 20px; }
+        .section-title { font-size: 34px; text-align: center; color: #e94560; margin-bottom: 42px; border-bottom: 2px solid #e94560; padding-bottom: 15px; }
+        .couple-gothic { display: grid; grid-template-columns: 1fr 1fr; gap: 35px; margin-bottom: 42px; }
+        .person-gothic { background: #1a1a2e; border: 2px solid #e94560; padding: 30px; text-align: center; }
+        .person-gothic .emoji { font-size: 65px; margin-bottom: 15px; }
+        .person-gothic .name { font-size: 24px; color: #e94560; margin-bottom: 10px; }
+        .person-gothic .role { background: #e94560; color: #fff; padding: 6px 20px; border-radius: 3px; display: inline-block; margin-bottom: 15px; }
+        .person-gothic .parents { font-size: 12px; color: #FFB6C1; line-height: 1.8; }
+        .heart-gothic { font-size: 48px; color: #e94560; align-self: center; }
+        .event-gothic { background: #1a1a2e; color: #e94560; border: 2px solid #e94560; padding: 38px; text-align: center; margin-bottom: 33px; }
+        .event-gothic .icon { font-size: 50px; margin-bottom: 16px; }
+        .event-gothic .title { font-size: 26px; margin-bottom: 14px; }
+        .event-gothic .info { margin: 8px 0; }
+        .btn-gothic { display: inline-block; margin-top: 18px; padding: 12px 28px; background: #e94560; color: #fff; border-radius: 5px; text-decoration: none; font-weight: 700; }
+        .gallery-gothic { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 38px; }
+        .gallery-gothic .item { aspect-ratio: 1; background: #16213e; border: 1px solid #e94560; display: flex; align-items: center; justify-content: center; font-size: 36px; }
+        .gallery-gothic .item:first-child { grid-row: span 2; }
+        .form-gothic { background: #1a1a2e; border: 2px solid #e94560; padding: 38px; margin-bottom: 38px; }
+        .form-group { margin-bottom: 16px; }
+        .form-group label { display: block; color: #e94560; font-weight: 600; margin-bottom: 8px; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px; border: 1px solid #e94560; border-radius: 5px; font-size: 13px; background: #16213e; color: #fff; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: #FFB6C1; }
+        .btn-submit-gothic { width: 100%; padding: 15px; background: #e94560; color: #fff; border: none; border-radius: 5px; font-size: 14px; font-weight: 700; cursor: pointer; }
+        .countdown-gothic { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 38px; }
+        .countdown-gothic .item { background: #16213e; border: 1px solid #e94560; padding: 15px; text-align: center; }
+        .countdown-gothic .num { font-size: 28px; font-weight: 700; color: #e94560; display: block; }
+        .countdown-gothic .label { font-size: 10px; color: #FFB6C1; }
+        .footer-gothic { background: #1a1a2e; color: #e94560; text-align: center; padding: 48px 20px; border-top: 3px solid #e94560; }
+        .footer-gothic .heart { font-size: 46px; margin-bottom: 14px; }
+        .footer-gothic .thanks { font-size: 15px; margin-bottom: 14px; }
+        .footer-gothic .sig { font-size: 38px; margin-bottom: 24px; }
+        .share { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+        .share button { padding: 10px 22px; border: none; border-radius: 5px; font-size: 12px; cursor: pointer; }
+        .btn-zalo { background: #0068FF; color: #fff; }
+        .btn-fb { background: #1877F2; color: #fff; }
+        .btn-copy { background: #e94560; color: #fff; }
+        .music-btn { position: fixed; bottom: 30px; right: 30px; width: 52px; height: 52px; border-radius: 50%; background: #e94560; border: none; cursor: pointer; z-index: 1000; }
+        .music-btn i { color: #fff; font-size: 20px; }
+        @media (max-width: 768px) { .couple-gothic { grid-template-columns: 1fr; } .gallery-gothic { grid-template-columns: repeat(2, 1fr); } .gallery-gothic .item:first-child { grid-row: span 1; } .countdown-gothic { grid-template-columns: repeat(2, 1fr); } }
+    </style>
+</head>
+<body>
+    <header class="gothic-header">
+        <div class="gothic-rose">🌹</div>
+        <h1 class="gothic-title">Gothic Romance</h1>
+        <p class="gothic-couple">Lý Văn AV & Phạm Thị AW</p>
+        <p class="gothic-date">21.02.2029</p>
+    </header>
+    <div class="container">
+        <h2 class="section-title">Cô Dâu & Chú Rể</h2>
+        <div class="couple-gothic">
+            <div class="person-gothic">
+                <div class="emoji">🤵</div>
+                <h3 class="name">LÝ VĂN AV</h3>
+                <span class="role">Chú Rể</span>
+                <p class="parents">Con ông: Lý Văn CT<br>Và bà: Phạm Thị CU</p>
+            </div>
+            <div class="heart-gothic">🖤</div>
+            <div class="person-gothic">
+                <div class="emoji">👰</div>
+                <h3 class="name">PHẠM THỊ AW</h3>
+                <span class="role">Cô Dâu</span>
+                <p class="parents">Con ông: Phạm Văn CV<br>Và bà: Lý Thị CW</p>
+            </div>
+        </div>
+        <h2 class="section-title">Thông Tin Tiệc Cưới</h2>
+        <div class="event-gothic">
+            <div class="icon">🏰</div>
+            <h3 class="title">Lâu Đài Bóng Đêm</h3>
+            <p class="info">⏰ 10:30 - 14:00</p>
+            <p class="info">📅 21.02.2029</p>
+            <p class="info">📍 Lâu Đài Cổ</p>
+            <a href="#" class="btn-gothic">📍 Chỉ Đường</a>
+        </div>
+        <h2 class="section-title">Khoảnh Khắc</h2>
+        <div class="gallery-gothic">
+            <div class="item">💕</div>
+            <div class="item">💑</div>
+            <div class="item">💍</div>
+            <div class="item">🌹</div>
+            <div class="item">💖</div>
+        </div>
+        <h2 class="section-title">Xác Nhận Tham Dự</h2>
+        <form class="form-gothic" id="rsvpForm">
+            <div class="form-group"><label>Họ và tên</label><input type="text" placeholder="Nhập họ tên" required></div>
+            <div class="form-group"><label>Số điện thoại</label><input type="tel" placeholder="Nhập số điện thoại" required></div>
+            <div class="form-group"><label>Số người</label><select><option>1 người</option><option>2 người</option><option>3 người</option><option>4 người</option></select></div>
+            <div class="form-group"><label>Lời chúc</label><textarea rows="3" placeholder="Viết lời chúc..."></textarea></div>
+            <button type="submit" class="btn-submit-gothic">💌 Gửi Xác Nhận</button>
+        </form>
+        <h2 class="section-title">Đếm Ngược</h2>
+        <div class="countdown-gothic">
+            <div class="item"><span class="num" id="days">00</span><span class="label">Ngày</span></div>
+            <div class="item"><span class="num" id="hours">00</span><span class="label">Giờ</span></div>
+            <div class="item"><span class="num" id="minutes">00</span><span class="label">Phút</span></div>
+            <div class="item"><span class="num" id="seconds">00</span><span class="label">Giây</span></div>
+        </div>
+    </div>
+    <footer class="footer-gothic">
+        <div class="heart">🦇</div>
+        <p class="thanks">Trân trọng cảm ơn và kính mời!</p>
+        <p class="sig">AV & AW</p>
+        <div class="share">
+            <button class="btn-zalo" onclick="shareToZalo()"><i class="fab fa-zalo"></i> Chia Sẻ</button>
+            <button class="btn-fb" onclick="shareToFacebook()"><i class="fab fa-facebook"></i> Chia Sẻ</button>
+            <button class="btn-copy" onclick="copyLink()"><i class="fas fa-link"></i> Copy Link</button>
+        </div>
+    </footer>
+    <button class="music-btn" onclick="toggleMusic()"><i class="fas fa-music"></i></button>
+    <audio id="weddingMusic" loop><source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg"></audio>
+    <script>
+        const weddingDate = new Date('2029-02-21T10:30:00');
+        function updateCountdown() {
+            const now = new Date();
+            const diff = weddingDate - now;
+            if (diff <= 0) return;
+            document.getElementById('days').textContent = Math.floor(diff / (1000*60*60*24));
+            document.getElementById('hours').textContent = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+            document.getElementById('minutes').textContent = Math.floor((diff % (1000*60*60)) / (1000*60));
+            document.getElementById('seconds').textContent = Math.floor((diff % (1000*60)) / 1000);
+        }
+        setInterval(updateCountdown, 1000);
+        let playing = false;
+        const audio = document.getElementById('weddingMusic');
+        function toggleMusic() { playing ? audio.pause() : audio.play(); playing = !playing; }
+        function shareToZalo() { window.open(`https://zalo.me/share?url=${encodeURIComponent(window.location.href)}`, '_blank'); }
+        function shareToFacebook() { window.open(`https://facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`, '_blank'); }
+        function copyLink() { navigator.clipboard.writeText(window.location.href).then(() => alert('✓ Đã copy link!')); }
+        document.getElementById('rsvpForm').addEventListener('submit', e => {
+            e.preventDefault();
+            alert('✓ Đã gửi xác nhận tham dự Lý Văn AV & Phạm Thị AW!');
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>

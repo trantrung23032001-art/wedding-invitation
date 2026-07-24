@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thiệp Cưới - Lê Minh C & Phạm Thị D</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- GSAP for envelope animation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Montserrat',sans-serif;background:#f8f9fa;overflow-x:hidden}
+        
+        /* Welcome Screen - Real Wooden Door */
+        .welcome-screen{
+            position:fixed;
+            top:0;
+            left:0;
+            width:100%;
+            height:100vh;
+            z-index:9999;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            overflow:hidden;
+            background:#f5f5f5;
+        }
+        
+        .welcome-door{
+            position:absolute;
+            top:0;
+            width:50%;
+            height:100%;
+            /* Realistic dark wood door */
+            background: 
+                /* Vertical wood grain */
+                repeating-linear-gradient(90deg,
+                    #4a3728 0px,
+                    #4a3728 2px,
+                    #3d2f22 3px,
+                    #4a3728 4px,
+                    #524030 5px,
+                    #4a3728 6px),
+                /* Base color */
+                linear-gradient(180deg, #5c4033 0%, #4a3728 50%, #3d2f22 100%);
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            transition:transform 2s cubic-bezier(0.4,0,0.2,1);
+            overflow:hidden;
+            box-shadow: 
+                inset 0 0 60px rgba(0,0,0,0.6),
+                5px 0 30px rgba(0,0,0,0.4);
+        }
+        
+        .welcome-door-left{
+            left:0;
+            border-right: none;
+        }
+        .welcome-door-right{
+            right:0;
+            border-left: none;
+        }
+        
+        /* Center frame - thick vertical divider */
+        .door-frame-center{
+            position:absolute;
+            top:0;
+            left:50%;
+            transform:translateX(-50%);
+            width:80px;
+            height:100%;
+            background: 
+                linear-gradient(90deg,
+                    #2d1f1a 0%,
+                    #4a3728 20%,
+                    #5c4033 50%,
+                    #4a3728 80%,
+                    #2d1f1a 100%);
+            box-shadow: 
+                inset 3px 0 15px rgba(0,0,0,0.5),
+                inset -3px 0 15px rgba(0,0,0,0.5),
+                0 5px 20px rgba(0,0,0,0.3);
+            z-index:10;
+        }
+        
+        /* Door panels - recessed */
+        .door-panel{
+            position:absolute;
+            background: 
+                linear-gradient(135deg, #4a3728 0%, #3d2f22 100%);
+            border: 3px solid #2d1f1a;
+            box-shadow: 
+                inset 0 0 40px rgba(0,0,0,0.7),
+                0 1px 3px rgba(0,0,0,0.3);
+            z-index:2;
+        }
+        
+        .welcome-door-left .door-panel{
+            right: 30px;
+        }
+        
+        .welcome-door-right .door-panel{
+            left: 30px;
+        }
+        
+        .door-panel-top{
+            top: 8%;
+            width: 75%;
+            height: 38%;
+        }
+        
+        .door-panel-middle{
+            top: 48%;
+            width: 75%;
+            height: 8%;
+            background: 
+                repeating-linear-gradient(90deg,
+                    #4a3728 0px,
+                    #4a3728 2px,
+                    #3d2f22 3px,
+                    #4a3728 4px),
+                linear-gradient(180deg, #5c4033 0%, #4a3728 100%);
+        }
+        
+        .door-panel-bottom{
+            bottom: 8%;
+            width: 75%;
+            height: 38%;
+        }
+        
+        /* Door handle - realistic brass knob */
+        .door-handle{
+            position:absolute;
+            width:28px;
+            height:28px;
+            background: 
+                radial-gradient(circle at 30% 30%, #ffd700 0%, #ffb700 40%, #b8860b 100%);
+            border-radius: 50%;
+            box-shadow: 
+                3px 5px 15px rgba(0,0,0,0.5),
+                inset -3px -3px 8px rgba(0,0,0,0.4),
+                inset 2px 2px 6px rgba(255,255,255,0.4);
+            z-index:15;
+        }
+        
+        .door-handle::before{
+            content:'';
+            position:absolute;
+            top:50%;
+            left:50%;
+            transform:translate(-50%, -50%);
+            width:12px;
+            height:12px;
+            background: radial-gradient(circle at 30% 30%, #fff8dc 0%, #daa520 100%);
+            border-radius:50%;
+            box-shadow: inset 0 0 3px rgba(0,0,0,0.3);
+        }
+        
+        .welcome-door-left .door-handle{
+            right: 40px;
+            top: 50%;
+            transform:translateY(-50%);
+        }
+        
+        .welcome-door-right .door-handle{
+            left: 40px;
+            top: 50%;
+            transform:translateY(-50%);
+        }
+        
+        .welcome-door.open-left{
+            transform: perspective(2500px) rotateY(-110deg) translateX(-25%);
+            transform-origin: left center;
+        }
+        
+        .welcome-door.open-right{
+            transform: perspective(2500px) rotateY(110deg) translateX(25%);
+            transform-origin: right center;
+        }
+        
+        /* Click hint */
+        .click-hint{
+            position:absolute;
+            bottom:60px;
+            left:50%;
+            transform:translateX(-50%);
+            color:rgba(255,255,255,0.5);
+            font-size:14px;
+            letter-spacing:2px;
+            text-transform:uppercase;
+            animation:fadeInOut 2s infinite;
+            z-index:30;
+            cursor:pointer;
+        }
+        
+        @keyframes fadeInOut{
+            0%,100%{opacity:0.3;}
+            50%{opacity:1;}
+        }
+        
+        .welcome-door.open-left{
+            transform: perspective(2000px) rotateY(-100deg) translateX(-20%);
+            transform-origin: left center;
+        }
+        
+        .welcome-door.open-right{
+            transform: perspective(2000px) rotateY(100deg) translateX(20%);
+            transform-origin: right center;
+        }
+        
+        .welcome-content{
+            position:relative;
+            z-index:10;
+            text-align:center;
+            color:#fff;
+            transition:opacity 0.8s ease,transform 0.8s ease;
+        }
+        
+        .welcome-content.fade-out{
+            opacity:0;
+            transform:scale(1.1);
+        }
+        
+        .welcome-content{
+            position:relative;
+            z-index:10;
+            text-align:center;
+            color:#fff;
+            transition:opacity 0.8s ease,transform 0.8s ease;
+            background: rgba(0,0,0,0.3);
+            padding: 40px 60px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .welcome-content.fade-out{
+            opacity:0;
+            transform:scale(1.1);
+        }
+        
+        .welcome-hi{
+            font-size:120px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 50%, #FFD700 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 40px rgba(255,215,0,0.5);
+            animation:welcomePulse 1.5s infinite alternate;
+            margin-bottom:10px;
+            letter-spacing: 10px;
+        }
+        
+        @keyframes welcomePulse{
+            from{
+                transform: scale(1);
+                text-shadow: 0 0 30px rgba(255,215,0,0.4);
+            }
+            to{
+                transform: scale(1.05);
+                text-shadow: 0 0 60px rgba(255,215,0,0.8), 0 0 100px rgba(255,215,0,0.4);
+            }
+        }
+        
+        .welcome-title{
+            font-family:'Cinzel',serif;
+            font-size:36px;
+            color:#fff;
+            margin-bottom:20px;
+            text-shadow:2px 2px 4px rgba(0,0,0,0.5);
+            letter-spacing: 3px;
+        }
+        
+        .welcome-couple{
+            font-family:'Cinzel',serif;
+            font-size:28px;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom:25px;
+            letter-spacing:5px;
+            font-weight: 600;
+        }
+        
+        .welcome-date{
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, rgba(255,215,0,0.2), rgba(255,165,0,0.1));
+            backdrop-filter:blur(10px);
+            color:#FFD700;
+            border-radius: 50px;
+            font-size:18px;
+            border: 2px solid rgba(255,215,0,0.4);
+            letter-spacing:2px;
+            box-shadow: 0 0 30px rgba(255,215,0,0.2);
+        }
+        
+        .open-btn{
+            position:absolute;
+            bottom:80px;
+            left:50%;
+            transform:translateX(-50%);
+            background: transparent;
+            color:#FFD700;
+            border: 3px solid #FFD700;
+            width: auto;
+            height: auto;
+            padding: 18px 50px;
+            border-radius: 50px;
+            cursor:pointer;
+            z-index:20;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            gap: 15px;
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            box-shadow: 0 0 30px rgba(255,215,0,0.3);
+            transition:all 0.4s ease;
+            background: linear-gradient(135deg, rgba(255,215,0,0.1), rgba(255,165,0,0.05));
+        }
+        
+        .open-btn:hover{
+            background: linear-gradient(135deg, rgba(255,215,0,0.3), rgba(255,165,0,0.2));
+            box-shadow: 0 0 50px rgba(255,215,0,0.6);
+            transform:translateX(-50%) scale(1.08);
+        }
+        
+        .open-btn i{
+            font-size:24px;
+            animation:arrowPulse 1.5s infinite;
+        }
+        
+        @keyframes arrowPulse{
+            0%, 100%{
+                transform: translateX(0);
+                opacity: 1;
+            }
+            50%{
+                transform: translateX(15px);
+                opacity: 0.7;
+            }
+        }
+        
+        /* Hide main content initially */
+        body.welcome-opened .hero,
+        body.welcome-opened .container,
+        body.welcome-opened .footer-modern{
+            opacity:0;
+            visibility:hidden;
+            transform:translateY(30px);
+            transition:all 1.5s cubic-bezier(0.4,0,0.2,1);
+        }
+        
+        body.welcome-opened.show-content .hero,
+        body.welcome-opened.show-content .container,
+        body.welcome-opened.show-content .footer-modern{
+            opacity:1;
+            visibility:visible;
+            transform:translateY(0);
+        }
+        
+        /* Petals animation */
+        .petals-container{
+            position:fixed;
+            top:0;
+            left:0;
+            width:100%;
+            height:100%;
+            pointer-events:none;
+            z-index:1;
+            overflow:hidden;
+            opacity:0;
+            transition:opacity 1s ease;
+        }
+        
+        .petals-container.visible{opacity:1;}
+        
+        .petal{
+            position:absolute;
+            font-size:18px;
+            color:rgba(192,192,192,0.3);
+            animation:petalFloat 15s infinite linear;
+        }
+        
+        @keyframes petalFloat{
+            0%{transform:translateY(-100px) rotate(0deg) translateX(-100px);opacity:0;}
+            10%{opacity:1;}
+            90%{opacity:1;}
+            100%{transform:translateY(100vh) rotate(720deg) translateX(100px);opacity:0;}
+        }
+        
+        /* Template 002 - White Silver Modern */
+        .hero{height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#fff 0%,#e8e8e8 100%);position:relative}
+        .hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:100px;background:linear-gradient(transparent,#f8f9fa)}
+        .hero-content{text-align:center;z-index:1}
+        .initials{font-family:'Cinzel',serif;font-size:120px;font-weight:700;background:linear-gradient(135deg,#C0C0C0,#fff,#C0C0C0);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:20px;letter-spacing:10px}
+        .hero-title{font-size:18px;letter-spacing:8px;text-transform:uppercase;color:#999;margin-bottom:30px}
+        .hero-date{display:inline-block;padding:20px 50px;border:2px solid #C0C0C0;font-size:16px;letter-spacing:3px;color:#666}
+        
+        .container{max-width:900px;margin:0 auto;padding:100px 20px}
+        .section-head{font-family:'Cinzel',serif;font-size:42px;text-align:center;color:#333;margin-bottom:80px;position:relative}
+        .section-head::after{content:'';display:block;width:60px;height:2px;background:#C0C0C0;margin:30px auto}
+        
+        .couple-modern{display:flex;justify-content:space-between;align-items:center;margin-bottom:100px;gap:50px}
+        .couple-item{flex:1;text-align:center}
+        .couple-img{width:180px;height:180px;border-radius:50%;margin:0 auto 30px;overflow:hidden;border:3px solid #e0e0e0}
+        .couple-img img{width:100%;height:100%;object-fit:cover}
+        .couple-img.placeholder{background:#f0f0f0;display:flex;align-items:center;justify-content:center;font-size:60px}
+        .couple-name{font-family:'Cinzel',serif;font-size:32px;color:#333;margin-bottom:10px}
+        .couple-role{font-size:14px;color:#999;text-transform:uppercase;letter-spacing:2px;margin-bottom:20px}
+        .couple-parents{font-size:14px;color:#666;line-height:2}
+        .couple-divider{font-size:60px;color:#e0e0e0}
+        
+        .timeline{position:relative;max-width:600px;margin:0 auto 100px}
+        .timeline::before{content:'';position:absolute;left:50%;transform:translateX(-50%);width:2px;height:100%;background:#e0e0e0}
+        .timeline-item{display:flex;justify-content:flex-end;padding-right:50px;position:relative;margin-bottom:60px}
+        .timeline-item:nth-child(even){justify-content:flex-start;padding-right:0;padding-left:50px}
+        .timeline-dot{position:absolute;left:50%;transform:translateX(-50%);width:20px;height:20px;background:#fff;border:3px solid #C0C0C0;border-radius:50%;top:0}
+        .timeline-content{background:#fff;padding:30px;border-radius:10px;box-shadow:0 5px 30px rgba(0,0,0,0.08);max-width:300px}
+        .timeline-icon{font-size:40px;margin-bottom:15px}
+        .timeline-title{font-family:'Cinzel',serif;font-size:20px;margin-bottom:10px}
+        .timeline-time{color:#999;font-size:14px;margin-bottom:5px}
+        .timeline-date{color:#666;font-size:14px}
+        
+        .gallery-modern{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:100px}
+        .gallery-modern .item{aspect-ratio:1;background:#e0e0e0;display:flex;align-items:center;justify-content:center;font-size:30px;cursor:pointer;transition:all 0.3s}
+        .gallery-modern .item:hover{transform:scale(1.05);background:#C0C0C0}
+        .gallery-modern .item:first-child{grid-column:span 2;grid-row:span 2;background:#C0C0C0}
+        
+        .rsvp-modern{background:#fff;padding:60px;border-radius:20px;box-shadow:0 10px 50px rgba(0,0,0,0.05);margin-bottom:100px}
+        .rsvp-modern .form-row{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-bottom:25px}
+        .rsvp-modern label{display:block;font-size:12px;text-transform:uppercase;letter-spacing:1px;color:#999;margin-bottom:8px}
+        .rsvp-modern input,.rsvp-modern select,.rsvp-modern textarea{width:100%;padding:15px;border:1px solid #e0e0e0;font-family:'Montserrat',sans-serif;font-size:14px;transition:border 0.3s}
+        .rsvp-modern input:focus,.rsvp-modern select:focus,.rsvp-modern textarea:focus{outline:none;border-color:#C0C0C0}
+        .rsvp-modern textarea{resize:vertical;min-height:100px}
+        .rsvp-modern button{width:100%;padding:20px;background:#333;color:#fff;border:none;font-size:14px;text-transform:uppercase;letter-spacing:2px;cursor:pointer;transition:background 0.3s}
+        .rsvp-modern button:hover{background:#C0C0C0}
+        
+        .countdown-modern{display:flex;justify-content:center;gap:30px;margin-bottom:100px}
+        .countdown-modern .item{text-align:center;padding:40px;background:#fff;border-radius:10px;box-shadow:0 5px 20px rgba(0,0,0,0.05);min-width:100px}
+        .countdown-modern .num{font-family:'Cinzel',serif;font-size:48px;color:#333;display:block}
+        .countdown-modern .label{font-size:12px;text-transform:uppercase;letter-spacing:2px;color:#999;margin-top:10px}
+        
+        .footer-modern{background:#333;color:#fff;text-align:center;padding:80px 20px}
+        .footer-modern .thanks{font-size:18px;margin-bottom:30px;font-weight:300}
+        .footer-modern .sig{font-family:'Cinzel',serif;font-size:48px;margin-bottom:40px;color:#C0C0C0}
+        .footer-modern .share{display:flex;justify-content:center;gap:15px}
+        .footer-modern .share button{padding:15px 30px;border:none;border-radius:50px;font-size:14px;cursor:pointer;transition:transform 0.3s}
+        .footer-modern .share button:hover{transform:translateY(-3px)}
+        .footer-modern .btn-zalo{background:#0068FF;color:#fff}
+        .footer-modern .btn-fb{background:#1877F2;color:#fff}
+        .footer-modern .btn-copy{background:#C0C0C0;color:#333}
+        
+        .music-fab{position:fixed;bottom:30px;right:30px;width:50px;height:50px;border-radius:50%;background:#333;border:none;cursor:pointer;z-index:1000;box-shadow:0 5px 20px rgba(0,0,0,0.2)}
+        .music-fab i{color:#fff;font-size:20px}
+        
+        /* Confetti Canvas */
+        #confetti-canvas{
+            position:fixed;
+            top:0;
+            left:0;
+            width:100%;
+            height:100%;
+            pointer-events:none;
+            z-index:10000;
+        }
+        
+        @media(max-width:768px){
+            .initials{font-size:60px}
+            .couple-modern{flex-direction:column}
+            .timeline::before{left:20px}
+            .timeline-item,.timeline-item:nth-child(even){justify-content:flex-start;padding-left:50px;padding-right:0}
+            .timeline-dot{left:20px}
+            .gallery-modern{grid-template-columns:repeat(2,1fr)}
+            .gallery-modern .item:first-child{grid-column:span 2;grid-row:span 1}
+            .rsvp-modern .form-row{grid-template-columns:1fr}
+            .countdown-modern{flex-wrap:wrap}
+        }
+    </style>
+</head>
+<body>
+    <!-- Welcome Screen - Real Wooden Door -->
+    <div class="welcome-screen" id="welcomeScreen">
+        <div class="door-frame-center"></div>
+        <div class="welcome-door welcome-door-left">
+            <div class="door-panel door-panel-top"></div>
+            <div class="door-panel door-panel-middle"></div>
+            <div class="door-panel door-panel-bottom"></div>
+            <div class="door-handle"></div>
+        </div>
+        <div class="welcome-door welcome-door-right">
+            <div class="door-panel door-panel-top"></div>
+            <div class="door-panel door-panel-middle"></div>
+            <div class="door-panel door-panel-bottom"></div>
+            <div class="door-handle"></div>
+        </div>
+        <p class="click-hint">Click to Open</p>
+    </div>
+    
+    <!-- Petals Container -->
+    <div class="petals-container" id="petalsContainer"></div>
+    
+    <!-- Confetti Canvas -->
+    <canvas id="confetti-canvas"></canvas>
+    
+    <section class="hero">
+        <div class="hero-content">
+            <div class="initials">C & D</div>
+            <p class="hero-title">Wedding Invitation</p>
+            <p class="hero-date">20 . 02 . 2026</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <h2 class="section-head">The Happy Couple</h2>
+        <div class="couple-modern">
+            <div class="couple-item">
+                <div class="couple-img placeholder">🤵</div>
+                <h3 class="couple-name">LÊ MINH C</h3>
+                <p class="couple-role">The Groom</p>
+                <div class="couple-parents">Son of Mr. Lê Văn X<br>And Mrs. Phạm Thị Y</div>
+            </div>
+            <div class="couple-divider">✕</div>
+            <div class="couple-item">
+                <div class="couple-img placeholder">👰</div>
+                <h3 class="couple-name">PHẠM THỊ D</h3>
+                <p class="couple-role">The Bride</p>
+                <div class="couple-parents">Daughter of Mr. Phạm Văn A<br>And Mrs. Đỗ Thị B</div>
+            </div>
+        </div>
+
+        <h2 class="section-head">Wedding Timeline</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-icon">🎊</div>
+                    <h4 class="timeline-title">Engagement Ceremony</h4>
+                    <p class="timeline-time">08:00 - 10:00</p>
+                    <p class="timeline-date">Saturday, 20.02.2026</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-icon">🥂</div>
+                    <h4 class="timeline-title">Wedding Ceremony</h4>
+                    <p class="timeline-time">10:30 - 14:00</p>
+                    <p class="timeline-date">Saturday, 20.02.2026</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-icon">📍</div>
+                    <h4 class="timeline-title">White Palace</h4>
+                    <p class="timeline-time">194 Hoàng Văn Thụ, Phú Nhuận</p>
+                    <p class="timeline-date">TP. Hồ Chí Minh</p>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-head">Our Moments</h2>
+        <div class="gallery-modern">
+            <div class="item">💕</div>
+            <div class="item">💑</div>
+            <div class="item">💍</div>
+            <div class="item">🌹</div>
+            <div class="item">💖</div>
+        </div>
+
+        <div class="rsvp-modern">
+            <h2 class="section-head">RSVP</h2>
+            <form id="rsvpForm">
+                <div class="form-row">
+                    <div>
+                        <label>Full Name</label>
+                        <input type="text" placeholder="Your name" required>
+                    </div>
+                    <div>
+                        <label>Phone Number</label>
+                        <input type="tel" placeholder="Your phone" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div>
+                        <label>Number of Guests</label>
+                        <select>
+                            <option>1 person</option>
+                            <option>2 persons</option>
+                            <option>3 persons</option>
+                            <option>4 persons</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Attendance</label>
+                        <select>
+                            <option value="yes">✓ Will attend</option>
+                            <option value="no">✗ Cannot attend</option>
+                        </select>
+                    </div>
+                </div>
+                <div style="margin-bottom:25px">
+                    <label>Your Wishes</label>
+                    <textarea placeholder="Write your wishes for the couple..."></textarea>
+                </div>
+                <button type="submit">Send RSVP</button>
+            </form>
+        </div>
+
+        <h2 class="section-head">Countdown</h2>
+        <div class="countdown-modern">
+            <div class="item"><span class="num" id="days">00</span><span class="label">Days</span></div>
+            <div class="item"><span class="num" id="hours">00</span><span class="label">Hours</span></div>
+            <div class="item"><span class="num" id="minutes">00</span><span class="label">Minutes</span></div>
+            <div class="item"><span class="num" id="seconds">00</span><span class="label">Seconds</span></div>
+        </div>
+    </div>
+
+    <footer class="footer-modern">
+        <p class="thanks">Thank you for your love and support</p>
+        <p class="sig">C & D</p>
+        <div class="share">
+            <button class="btn-zalo"><i class="fab fa-zalo"></i> Share</button>
+            <button class="btn-fb"><i class="fab fa-facebook"></i> Share</button>
+            <button class="btn-copy"><i class="fas fa-link"></i> Copy Link</button>
+        </div>
+    </footer>
+
+    <button class="music-fab" onclick="toggleMusic()"><i class="fas fa-music"></i></button>
+    <audio id="weddingMusic" loop><source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg"></audio>
+
+    <script>
+        // ============ WELCOME SCREEN OPENING ============
+        let welcomeOpened = false;
+        
+        function openWelcome() {
+            if (welcomeOpened) return;
+            welcomeOpened = true;
+            
+            const tl = gsap.timeline({
+                onComplete: () => {
+                    document.body.classList.add('welcome-opened');
+                    setTimeout(() => {
+                        document.getElementById('welcomeScreen').style.display = 'none';
+                        document.body.classList.add('show-content');
+                        document.getElementById('petalsContainer').classList.add('visible');
+                    }, 1000);
+                    fireConfetti();
+                    // Auto play music
+                    if (!playing) toggleMusic();
+                }
+            });
+            
+            // Open left door
+            tl.to('.welcome-door-left', {
+                rotateY: -100,
+                x: '-20%',
+                duration: 2,
+                ease: 'power2.inOut'
+            }, 'open')
+            
+            // Open right door
+            .to('.welcome-door-right', {
+                rotateY: 100,
+                x: '20%',
+                duration: 2,
+                ease: 'power2.inOut'
+            }, 'open')
+            
+            // Fade out hint
+            .to('.click-hint', {
+                opacity: 0,
+                duration: 0.5
+            }, 'open+0.5');
+        }
+        
+        // Add click handler to welcome screen
+        document.getElementById('welcomeScreen').addEventListener('click', openWelcome);
+        
+        // ============ CREATE PETALS ============
+        function createPetals() {
+            const container = document.getElementById('petalsContainer');
+            const symbols = ['🌸', '💕', '✨'];
+            
+            for (let i = 0; i < 30; i++) {
+                const petal = document.createElement('div');
+                petal.className = 'petal';
+                petal.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                petal.style.left = Math.random() * 100 + '%';
+                petal.style.animationDelay = Math.random() * 15 + 's';
+                petal.style.fontSize = (14 + Math.random() * 10) + 'px';
+                container.appendChild(petal);
+            }
+        }
+        
+        // Initialize petals
+        createPetals();
+        
+        // ============ CONFETTI EFFECT ============
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        
+        const confettiParticles = [];
+        const colors = ['#C0C0C0', '#FFD700', '#FF69B4', '#FF6347', '#9370DB', '#ffffff'];
+        
+        function fireConfetti() {
+            for (let i = 0; i < 150; i++) {
+                confettiParticles.push({
+                    x: window.innerWidth / 2,
+                    y: window.innerHeight / 2,
+                    vx: (Math.random() - 0.5) * 20,
+                    vy: (Math.random() - 0.5) * 20 - 5,
+                    size: Math.random() * 8 + 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    rotation: Math.random() * 360,
+                    rotationSpeed: (Math.random() - 0.5) * 10,
+                    gravity: 0.3,
+                    drag: 0.96
+                });
+            }
+            animateConfetti();
+        }
+        
+        function animateConfetti() {
+            if (confettiParticles.length === 0) return;
+            
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            for (let i = confettiParticles.length - 1; i >= 0; i--) {
+                const p = confettiParticles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += p.gravity;
+                p.vx *= p.drag;
+                p.vy *= p.drag;
+                p.rotation += p.rotationSpeed;
+                
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.rotation * Math.PI / 180);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+                ctx.restore();
+                
+                if (p.y > canvas.height || p.x < 0 || p.x > canvas.width) {
+                    confettiParticles.splice(i, 1);
+                }
+            }
+            
+            requestAnimationFrame(animateConfetti);
+        }
+        
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+        
+        // ============ COUNTDOWN ============
+        const weddingDate = new Date('2026-02-20T10:30:00');
+        function updateCountdown() {
+            const now = new Date();
+            const diff = weddingDate - now;
+            if (diff <= 0) return;
+            document.getElementById('days').textContent = Math.floor(diff / (1000*60*60*24));
+            document.getElementById('hours').textContent = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+            document.getElementById('minutes').textContent = Math.floor((diff % (1000*60*60)) / (1000*60));
+            document.getElementById('seconds').textContent = Math.floor((diff % (1000*60)) / 1000);
+        }
+        setInterval(updateCountdown, 1000);
+        
+        let playing = false;
+        const audio = document.getElementById('weddingMusic');
+        function toggleMusic() { playing ? audio.pause() : audio.play(); playing = !playing; }
+        
+        document.getElementById('rsvpForm').addEventListener('submit', e => {
+            e.preventDefault();
+            alert('✓ RSVP sent for Lê Minh C & Phạm Thị D!');
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>

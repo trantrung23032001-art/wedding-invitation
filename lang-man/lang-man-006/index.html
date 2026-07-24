@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thiệp Cưới - Võ Đình BL & Bùi Thị BM</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Montserrat', sans-serif; background: linear-gradient(180deg, #E0F7FA, #B2EBF2); min-height: 100vh; color: #006064; }
+        .travel-header { background: linear-gradient(135deg, #00BCD4, #26C6DA); padding: 90px 20px; text-align: center; clip-path: polygon(0 0, 100% 0, 100% 85%, 50% 100%, 0 85%); }
+        .travel-plane { font-size: 55px; margin-bottom: 18px; animation: fly 3s infinite; }
+        @keyframes fly { 0%, 100% { transform: translateX(-10px) rotate(-5deg); } 50% { transform: translateX(10px) rotate(5deg); } }
+        .travel-title { font-size: 48px; color: #fff; margin-bottom: 12px; }
+        .travel-couple { font-size: 34px; color: #E0F7FA; margin: 22px 0; }
+        .travel-date { background: #fff; color: #006064; padding: 14px 40px; border-radius: 25px; display: inline-block; font-weight: 700; font-size: 18px; }
+        .container { max-width: 800px; margin: 0 auto; padding: 55px 20px; }
+        .section-title { font-size: 32px; text-align: center; color: #006064; margin-bottom: 42px; }
+        .couple-travel { display: flex; align-items: center; justify-content: center; gap: 35px; margin-bottom: 42px; flex-wrap: wrap; }
+        .person-travel { background: #fff; border-radius: 20px; padding: 28px; text-align: center; flex: 1; min-width: 240px; box-shadow: 0 5px 20px rgba(0,188,212,0.3); }
+        .person-travel .emoji { font-size: 65px; margin-bottom: 14px; }
+        .person-travel .name { font-size: 24px; color: #006064; margin-bottom: 9px; }
+        .person-travel .role { background: linear-gradient(135deg, #00BCD4, #26C6DA); color: #fff; padding: 6px 18px; border-radius: 15px; display: inline-block; margin-bottom: 14px; }
+        .person-travel .parents { font-size: 12px; color: #666; line-height: 1.8; }
+        .heart-travel { font-size: 45px; color: #00BCD4; }
+        .event-travel { background: linear-gradient(135deg, #00BCD4, #26C6DA); color: #fff; border-radius: 20px; padding: 36px; text-align: center; margin-bottom: 32px; }
+        .event-travel .icon { font-size: 48px; margin-bottom: 15px; }
+        .event-travel .title { font-size: 26px; margin-bottom: 13px; }
+        .event-travel .info { margin: 7px 0; }
+        .btn-travel { display: inline-block; margin-top: 17px; padding: 11px 26px; background: #fff; color: #006064; border-radius: 20px; text-decoration: none; font-weight: 700; }
+        .gallery-travel { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; margin-bottom: 36px; }
+        .gallery-travel .item { aspect-ratio: 1; background: #fff; border-radius: 15px; display: flex; align-items: center; justify-content: center; font-size: 35px; }
+        .gallery-travel .item:first-child { grid-row: span 2; }
+        .form-travel { background: #fff; border-radius: 20px; padding: 36px; margin-bottom: 36px; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; color: #006064; font-weight: 600; margin-bottom: 7px; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 11px; border: 2px solid #B2EBF2; border-radius: 12px; font-size: 13px; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: #00BCD4; }
+        .btn-submit-travel { width: 100%; padding: 14px; background: linear-gradient(135deg, #00BCD4, #26C6DA); color: #fff; border: none; border-radius: 18px; font-size: 14px; font-weight: 700; cursor: pointer; }
+        .countdown-travel { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; margin-bottom: 36px; }
+        .countdown-travel .item { background: #fff; border-radius: 15px; padding: 14px; text-align: center; }
+        .countdown-travel .num { font-size: 26px; font-weight: 700; color: #006064; display: block; }
+        .countdown-travel .label { font-size: 9px; color: #666; }
+        .footer-travel { background: linear-gradient(135deg, #00BCD4, #26C6DA); color: #fff; text-align: center; padding: 46px 20px; }
+        .footer-travel .heart { font-size: 44px; margin-bottom: 13px; }
+        .footer-travel .thanks { font-size: 14px; margin-bottom: 13px; }
+        .footer-travel .sig { font-size: 36px; margin-bottom: 23px; }
+        .share { display: flex; justify-content: center; gap: 9px; flex-wrap: wrap; }
+        .share button { padding: 9px 20px; border: none; border-radius: 18px; font-size: 11px; cursor: pointer; }
+        .btn-zalo { background: #0068FF; color: #fff; }
+        .btn-fb { background: #1877F2; color: #fff; }
+        .btn-copy { background: #fff; color: #006064; }
+        .music-btn { position: fixed; bottom: 30px; right: 30px; width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, #00BCD4, #26C6DA); border: none; cursor: pointer; z-index: 1000; }
+        .music-btn i { color: #fff; font-size: 19px; }
+        @media (max-width: 768px) { .couple-travel { flex-direction: column; } .gallery-travel { grid-template-columns: repeat(2, 1fr); } .gallery-travel .item:first-child { grid-row: span 1; } .countdown-travel { grid-template-columns: repeat(2, 1fr); } }
+    </style>
+</head>
+<body>
+    <header class="travel-header">
+        <div class="travel-plane">✈️</div>
+        <h1 class="travel-title">Love Journey</h1>
+        <p class="travel-couple">Võ Đình BL & Bùi Thị BM</p>
+        <p class="travel-date">19.04.2029</p>
+    </header>
+    <div class="container">
+        <h2 class="section-title">Cô Dâu & Chú Rể</h2>
+        <div class="couple-travel">
+            <div class="person-travel">
+                <div class="emoji">🤵</div>
+                <h3 class="name">VÕ ĐÌNH BL</h3>
+                <span class="role">Chú Rể</span>
+                <p class="parents">Con ông: Võ Đình DZ<br>Và bà: Bùi Thị EA</p>
+            </div>
+            <div class="heart-travel">💙</div>
+            <div class="person-travel">
+                <div class="emoji">👰</div>
+                <h3 class="name">BÙI THỊ BM</h3>
+                <span class="role">Cô Dâu</span>
+                <p class="parents">Con ông: Bùi Văn EB<br>Và bà: Võ Thị EC</p>
+            </div>
+        </div>
+        <h2 class="section-title">Thông Tin Tiệc Cưới</h2>
+        <div class="event-travel">
+            <div class="icon">🏝️</div>
+            <h3 class="title">Hòn Ngọc Tình Yêu</h3>
+            <p class="info">⏰ 10:30 - 14:00</p>
+            <p class="info">📅 19.04.2029</p>
+            <p class="info">📍 Bãi Biển Thiên Đường</p>
+            <a href="#" class="btn-travel">📍 Chỉ Đường</a>
+        </div>
+        <h2 class="section-title">Khoảnh Khắc</h2>
+        <div class="gallery-travel">
+            <div class="item">💕</div>
+            <div class="item">💑</div>
+            <div class="item">💍</div>
+            <div class="item">🌹</div>
+            <div class="item">💖</div>
+        </div>
+        <h2 class="section-title">Xác Nhận Tham Dự</h2>
+        <form class="form-travel" id="rsvpForm">
+            <div class="form-group"><label>Họ và tên</label><input type="text" placeholder="Nhập họ tên" required></div>
+            <div class="form-group"><label>Số điện thoại</label><input type="tel" placeholder="Nhập số điện thoại" required></div>
+            <div class="form-group"><label>Số người</label><select><option>1 người</option><option>2 người</option><option>3 người</option><option>4 người</option></select></div>
+            <div class="form-group"><label>Lời chúc</label><textarea rows="3" placeholder="Viết lời chúc..."></textarea></div>
+            <button type="submit" class="btn-submit-travel">💌 Gửi Xác Nhận</button>
+        </form>
+        <h2 class="section-title">Đếm Ngược</h2>
+        <div class="countdown-travel">
+            <div class="item"><span class="num" id="days">00</span><span class="label">Ngày</span></div>
+            <div class="item"><span class="num" id="hours">00</span><span class="label">Giờ</span></div>
+            <div class="item"><span class="num" id="minutes">00</span><span class="label">Phút</span></div>
+            <div class="item"><span class="num" id="seconds">00</span><span class="label">Giây</span></div>
+        </div>
+    </div>
+    <footer class="footer-travel">
+        <div class="heart">🌊</div>
+        <p class="thanks">Trân trọng cảm ơn và kính mời!</p>
+        <p class="sig">BL & BM</p>
+        <div class="share">
+            <button class="btn-zalo" onclick="shareToZalo()"><i class="fab fa-zalo"></i> Chia Sẻ</button>
+            <button class="btn-fb" onclick="shareToFacebook()"><i class="fab fa-facebook"></i> Chia Sẻ</button>
+            <button class="btn-copy" onclick="copyLink()"><i class="fas fa-link"></i> Copy Link</button>
+        </div>
+    </footer>
+    <button class="music-btn" onclick="toggleMusic()"><i class="fas fa-music"></i></button>
+    <audio id="weddingMusic" loop><source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg"></audio>
+    <script>
+        const weddingDate = new Date('2029-04-19T10:30:00');
+        function updateCountdown() {
+            const now = new Date();
+            const diff = weddingDate - now;
+            if (diff <= 0) return;
+            document.getElementById('days').textContent = Math.floor(diff / (1000*60*60*24));
+            document.getElementById('hours').textContent = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+            document.getElementById('minutes').textContent = Math.floor((diff % (1000*60*60)) / (1000*60));
+            document.getElementById('seconds').textContent = Math.floor((diff % (1000*60)) / 1000);
+        }
+        setInterval(updateCountdown, 1000);
+        let playing = false;
+        const audio = document.getElementById('weddingMusic');
+        function toggleMusic() { playing ? audio.pause() : audio.play(); playing = !playing; }
+        function shareToZalo() { window.open(`https://zalo.me/share?url=${encodeURIComponent(window.location.href)}`, '_blank'); }
+        function shareToFacebook() { window.open(`https://facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`, '_blank'); }
+        function copyLink() { navigator.clipboard.writeText(window.location.href).then(() => alert('✓ Đã copy link!')); }
+        document.getElementById('rsvpForm').addEventListener('submit', e => {
+            e.preventDefault();
+            alert('✓ Đã gửi xác nhận tham dự Võ Đình BL & Bùi Thị BM!');
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>

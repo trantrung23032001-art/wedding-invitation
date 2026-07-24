@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thiệp Cưới - Phạm Văn V & Nguyễn Thị W</title>
+    <link href="https://fonts.googleapis.com/css2?family=Verdana&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Verdana', sans-serif; background: linear-gradient(180deg, #FFF8DC, #F4A460); min-height: 100vh; }
+        .sand-header { background: linear-gradient(135deg, #F4A460, #DEB887); padding: 85px 20px; text-align: center; }
+        .sand-shell { font-size: 50px; margin-bottom: 15px; }
+        .sand-title { font-size: 46px; color: #fff; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.2); }
+        .sand-couple { font-size: 32px; color: #FFF8DC; margin: 20px 0; }
+        .sand-date { background: #FFF8DC; color: #8B4513; padding: 12px 35px; border-radius: 20px; display: inline-block; font-weight: 600; }
+        .container { max-width: 760px; margin: 0 auto; padding: 50px 20px; }
+        .section-title { font-size: 30px; text-align: center; color: #8B4513; margin-bottom: 38px; }
+        .couple-sand { display: flex; align-items: center; justify-content: center; gap: 32px; margin-bottom: 38px; flex-wrap: wrap; }
+        .person-sand { background: #fff; border-radius: 22px; padding: 26px; text-align: center; flex: 1; min-width: 220px; box-shadow: 0 8px 22px rgba(244,164,96,0.25); }
+        .person-sand .emoji { font-size: 62px; margin-bottom: 13px; }
+        .person-sand .name { font-size: 24px; color: #8B4513; margin-bottom: 9px; }
+        .person-sand .role { background: #DEB887; color: #fff; padding: 5px 18px; border-radius: 17px; display: inline-block; margin-bottom: 13px; }
+        .person-sand .parents { font-size: 12px; color: #666; line-height: 1.8; }
+        .heart-sand { font-size: 45px; color: #DEB887; }
+        .event-sand { background: linear-gradient(135deg, #F4A460, #DEB887); color: #fff; border-radius: 22px; padding: 35px; text-align: center; margin-bottom: 30px; }
+        .event-sand .icon { font-size: 46px; margin-bottom: 15px; }
+        .event-sand .title { font-size: 25px; margin-bottom: 13px; }
+        .event-sand .info { margin: 7px 0; }
+        .btn-sand { display: inline-block; margin-top: 17px; padding: 11px 26px; background: #fff; color: #8B4513; border-radius: 22px; text-decoration: none; font-weight: 600; }
+        .gallery-sand { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; margin-bottom: 36px; }
+        .gallery-sand .item { aspect-ratio: 1; background: #DEB887; border-radius: 17px; display: flex; align-items: center; justify-content: center; font-size: 34px; }
+        .gallery-sand .item:first-child { grid-row: span 2; }
+        .form-sand { background: #fff; border-radius: 22px; padding: 36px; box-shadow: 0 8px 28px rgba(244,164,96,0.2); margin-bottom: 36px; }
+        .form-group { margin-bottom: 17px; }
+        .form-group label { display: block; color: #8B4513; font-weight: 600; margin-bottom: 7px; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px; border: 2px solid #DEB887; border-radius: 16px; font-size: 13px; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: #8B4513; }
+        .btn-submit-sand { width: 100%; padding: 15px; background: #F4A460; color: #fff; border: none; border-radius: 22px; font-size: 14px; font-weight: 600; cursor: pointer; }
+        .countdown-sand { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; margin-bottom: 36px; }
+        .countdown-sand .item { background: #fff; border-radius: 17px; padding: 15px; text-align: center; }
+        .countdown-sand .num { font-size: 27px; font-weight: 700; color: #8B4513; display: block; }
+        .countdown-sand .label { font-size: 10px; color: #888; }
+        .footer-sand { background: #8B4513; color: #fff; text-align: center; padding: 48px 20px; }
+        .footer-sand .heart { font-size: 44px; margin-bottom: 13px; }
+        .footer-sand .thanks { font-size: 15px; margin-bottom: 13px; }
+        .footer-sand .sig { font-size: 36px; margin-bottom: 23px; }
+        .share { display: flex; justify-content: center; gap: 9px; flex-wrap: wrap; }
+        .share button { padding: 9px 20px; border: none; border-radius: 18px; font-size: 12px; cursor: pointer; }
+        .btn-zalo { background: #0068FF; color: #fff; }
+        .btn-fb { background: #1877F2; color: #fff; }
+        .btn-copy { background: #DEB887; color: #8B4513; }
+        .music-btn { position: fixed; bottom: 30px; right: 30px; width: 50px; height: 50px; border-radius: 50%; background: #F4A460; border: none; cursor: pointer; z-index: 1000; }
+        .music-btn i { color: #fff; font-size: 19px; }
+        @media (max-width: 768px) { .couple-sand { flex-direction: column; } .gallery-sand { grid-template-columns: repeat(2, 1fr); } .gallery-sand .item:first-child { grid-row: span 1; } .countdown-sand { grid-template-columns: repeat(2, 1fr); } }
+    </style>
+</head>
+<body>
+    <header class="sand-header">
+        <div class="sand-shell">🐚</div>
+        <h1 class="sand-title">Beach Sand Wedding</h1>
+        <p class="sand-couple">Phạm Văn V & Nguyễn Thị W</p>
+        <p class="sand-date">25.11.2026</p>
+    </header>
+    <div class="container">
+        <h2 class="section-title">Cô Dâu & Chú Rể</h2>
+        <div class="couple-sand">
+            <div class="person-sand">
+                <div class="emoji">🤵</div>
+                <h3 class="name">PHẠM VĂN V</h3>
+                <span class="role">Chú Rể</span>
+                <p class="parents">Con ông: Phạm Văn AT<br>Và bà: Nguyễn Thị AU</p>
+            </div>
+            <div class="heart-sand">🧡</div>
+            <div class="person-sand">
+                <div class="emoji">👰</div>
+                <h3 class="name">NGUYỄN THỊ W</h3>
+                <span class="role">Cô Dâu</span>
+                <p class="parents">Con ông: Nguyễn Văn AV<br>Và bà: Phạm Thị AW</p>
+            </div>
+        </div>
+        <h2 class="section-title">Thông Tin Tiệc Cưới</h2>
+        <div class="event-sand">
+            <div class="icon">🏖️</div>
+            <h3 class="title">Bãi Biển Nha Trang</h3>
+            <p class="info">⏰ 10:30 - 14:00</p>
+            <p class="info">📅 25.11.2026</p>
+            <p class="info">📍 Bãi Biển Nha Trang</p>
+            <a href="#" class="btn-sand">📍 Chỉ Đường</a>
+        </div>
+        <h2 class="section-title">Khoảnh Khắc</h2>
+        <div class="gallery-sand">
+            <div class="item">💕</div>
+            <div class="item">💑</div>
+            <div class="item">💍</div>
+            <div class="item">🌹</div>
+            <div class="item">💖</div>
+        </div>
+        <h2 class="section-title">Xác Nhận Tham Dự</h2>
+        <form class="form-sand" id="rsvpForm">
+            <div class="form-group"><label>Họ và tên</label><input type="text" placeholder="Nhập họ tên" required></div>
+            <div class="form-group"><label>Số điện thoại</label><input type="tel" placeholder="Nhập số điện thoại" required></div>
+            <div class="form-group"><label>Số người</label><select><option>1 người</option><option>2 người</option><option>3 người</option><option>4 người</option></select></div>
+            <div class="form-group"><label>Lời chúc</label><textarea rows="3" placeholder="Viết lời chúc..."></textarea></div>
+            <button type="submit" class="btn-submit-sand">💌 Gửi Xác Nhận</button>
+        </form>
+        <h2 class="section-title">Đếm Ngược</h2>
+        <div class="countdown-sand">
+            <div class="item"><span class="num" id="days">00</span><span class="label">Ngày</span></div>
+            <div class="item"><span class="num" id="hours">00</span><span class="label">Giờ</span></div>
+            <div class="item"><span class="num" id="minutes">00</span><span class="label">Phút</span></div>
+            <div class="item"><span class="num" id="seconds">00</span><span class="label">Giây</span></div>
+        </div>
+    </div>
+    <footer class="footer-sand">
+        <div class="heart">🐚</div>
+        <p class="thanks">Trân trọng cảm ơn và kính mời!</p>
+        <p class="sig">V & W</p>
+        <div class="share">
+            <button class="btn-zalo" onclick="shareToZalo()"><i class="fab fa-zalo"></i> Chia Sẻ</button>
+            <button class="btn-fb" onclick="shareToFacebook()"><i class="fab fa-facebook"></i> Chia Sẻ</button>
+            <button class="btn-copy" onclick="copyLink()"><i class="fas fa-link"></i> Copy Link</button>
+        </div>
+    </footer>
+    <button class="music-btn" onclick="toggleMusic()"><i class="fas fa-music"></i></button>
+    <audio id="weddingMusic" loop><source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg"></audio>
+    <script>
+        const weddingDate = new Date('2026-11-25T10:30:00');
+        function updateCountdown() {
+            const now = new Date();
+            const diff = weddingDate - now;
+            if (diff <= 0) return;
+            document.getElementById('days').textContent = Math.floor(diff / (1000*60*60*24));
+            document.getElementById('hours').textContent = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+            document.getElementById('minutes').textContent = Math.floor((diff % (1000*60*60)) / (1000*60));
+            document.getElementById('seconds').textContent = Math.floor((diff % (1000*60)) / 1000);
+        }
+        setInterval(updateCountdown, 1000);
+        let playing = false;
+        const audio = document.getElementById('weddingMusic');
+        function toggleMusic() { playing ? audio.pause() : audio.play(); playing = !playing; }
+        function shareToZalo() { window.open(`https://zalo.me/share?url=${encodeURIComponent(window.location.href)}`, '_blank'); }
+        function shareToFacebook() { window.open(`https://facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`, '_blank'); }
+        function copyLink() { navigator.clipboard.writeText(window.location.href).then(() => alert('✓ Đã copy link!')); }
+        document.getElementById('rsvpForm').addEventListener('submit', e => {
+            e.preventDefault();
+            alert('✓ Đã gửi xác nhận tham dự Phạm Văn V & Nguyễn Thị W!');
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>

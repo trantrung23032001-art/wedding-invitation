@@ -1,0 +1,740 @@
+/* Invitation Detail Page Styles */
+
+/* Base Styles */
+.invitation-body {
+    font-family: 'Roboto', sans-serif;
+    background: linear-gradient(180deg, #FFF9FB 0%, #FFF5F8 100%);
+    color: var(--text-color);
+    overflow-x: hidden;
+}
+
+/* Music Fixed Button */
+.music-fixed {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+#musicToggle {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(139, 21, 56, 0.4);
+    animation: pulse 2s infinite;
+    transition: transform 0.3s ease;
+}
+
+#musicToggle:hover {
+    transform: scale(1.1);
+}
+
+#musicToggle.playing {
+    animation: rotate 3s linear infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Header Invitation */
+.invitation-header {
+    position: relative;
+    height: 100vh;
+    min-height: 600px;
+    background: linear-gradient(rgba(139, 21, 56, 0.7), rgba(139, 21, 56, 0.7)),
+                url('https://images.unsplash.com/photo-1519741497674-611481863552?w=1200') center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+}
+
+.header-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(ellipse at center, transparent 0%, rgba(0,0,0,0.5) 100%);
+}
+
+.header-content {
+    position: relative;
+    z-index: 2;
+    padding: 40px;
+    animation: fadeInUp 1.5s ease;
+}
+
+.wedding-ring {
+    font-size: 60px;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.ring-decoration {
+    position: absolute;
+    top: -10px;
+    right: -20px;
+    font-size: 30px;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.invitation-text {
+    font-size: 16px;
+    letter-spacing: 3px;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 20px;
+}
+
+.couple-names-preview {
+    font-family: 'Great Vibes', cursive;
+    font-size: 64px;
+    color: var(--white);
+    margin: 20px 0;
+    line-height: 1.2;
+}
+
+.couple-names-preview .and-symbol {
+    color: var(--secondary-color);
+    font-size: 40px;
+}
+
+.wedding-date-preview {
+    font-size: 24px;
+    color: var(--secondary-color);
+    font-weight: 500;
+    margin-top: 20px;
+    letter-spacing: 2px;
+}
+
+/* Section Base */
+.section {
+    padding: 80px 20px;
+}
+
+.section-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    text-align: center;
+    color: var(--primary-color);
+    margin-bottom: 50px;
+    position: relative;
+}
+
+.section-heading::after {
+    content: '💕';
+    display: block;
+    font-size: 24px;
+    margin-top: 15px;
+}
+
+/* Welcome Section */
+.welcome-section {
+    background: var(--white);
+}
+
+.welcome-card {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 40px;
+}
+
+.bismillah {
+    margin-bottom: 30px;
+}
+
+.bismillah p {
+    font-size: 28px;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.bismillah .vietnamese {
+    font-size: 16px;
+    color: #666;
+    font-style: italic;
+}
+
+.quran-verse {
+    background: linear-gradient(135deg, #FFF9FB, #FFF5F8);
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    border: 2px solid var(--secondary-color);
+}
+
+.quran-verse .arabic {
+    font-size: 24px;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    direction: rtl;
+}
+
+.quran-verse .translation {
+    font-size: 16px;
+    color: #555;
+    font-style: italic;
+    line-height: 1.8;
+    margin-bottom: 10px;
+}
+
+.quran-verse .reference {
+    font-size: 14px;
+    color: #888;
+    font-weight: 500;
+}
+
+.welcome-text p {
+    font-size: 18px;
+    color: #555;
+    margin: 10px 0;
+    line-height: 1.8;
+}
+
+/* Couple Section */
+.couple-section {
+    background: linear-gradient(180deg, #FFF5F8 0%, var(--white) 100%);
+}
+
+.couple-card {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    max-width: 1000px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+}
+
+.groom-info, .bride-info {
+    flex: 1;
+    min-width: 280px;
+    text-align: center;
+    padding: 30px;
+}
+
+.avatar-placeholder {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 50px;
+    color: var(--white);
+    box-shadow: 0 10px 30px rgba(139, 21, 56, 0.3);
+}
+
+.person-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.person-role {
+    font-size: 18px;
+    color: var(--secondary-color);
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.parents-info p {
+    font-size: 16px;
+    color: #666;
+    margin: 8px 0;
+}
+
+.parents-info strong {
+    color: var(--primary-color);
+}
+
+.heart-divider {
+    font-size: 50px;
+    animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    10%, 30% { transform: scale(1.1); }
+    20%, 40% { transform: scale(1); }
+}
+
+/* Event Section */
+.event-section {
+    background: var(--white);
+}
+
+.event-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.event-card {
+    background: linear-gradient(135deg, #FFF9FB, #FFF5F8);
+    padding: 40px 30px;
+    border-radius: 20px;
+    text-align: center;
+    border: 2px solid rgba(139, 21, 56, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.event-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(139, 21, 56, 0.2);
+}
+
+.event-card.main {
+    border-color: var(--secondary-color);
+    background: linear-gradient(135deg, var(--primary-color), #6B0F2A);
+    color: var(--white);
+}
+
+.event-card.main h3,
+.event-card.main p {
+    color: var(--white);
+}
+
+.event-card.main .event-icon {
+    background: var(--secondary-color);
+}
+
+.event-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 20px;
+    background: var(--primary-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    color: var(--white);
+}
+
+.event-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+.event-card p {
+    font-size: 16px;
+    color: #666;
+    margin: 10px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.event-location {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.btn-map {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 30px;
+    background: var(--secondary-color);
+    color: var(--white);
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-map:hover {
+    background: var(--white);
+    color: var(--primary-color);
+    transform: scale(1.05);
+}
+
+/* Gallery Section */
+.gallery-section {
+    background: linear-gradient(180deg, var(--white) 0%, #FFF5F8 100%);
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.gallery-item {
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.gallery-item:hover {
+    transform: scale(1.05);
+}
+
+.gallery-item.large {
+    grid-column: span 2;
+    grid-row: span 2;
+}
+
+.photo-placeholder {
+    aspect-ratio: 1;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+    font-size: 50px;
+}
+
+.photo-placeholder p {
+    font-size: 16px;
+    margin-top: 10px;
+}
+
+/* RSVP Section */
+.rsvp-section {
+    background: var(--white);
+}
+
+.rsvp-card {
+    max-width: 600px;
+    margin: 0 auto;
+    background: linear-gradient(135deg, #FFF9FB, #FFF5F8);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(139, 21, 56, 0.15);
+}
+
+.rsvp-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-size: 16px;
+    color: var(--primary-color);
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    padding: 15px;
+    border: 2px solid rgba(139, 21, 56, 0.2);
+    border-radius: 10px;
+    font-size: 16px;
+    font-family: inherit;
+    transition: border-color 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.btn-submit {
+    padding: 15px 30px;
+    background: linear-gradient(135deg, var(--primary-color), #6B0F2A);
+    color: var(--white);
+    border: none;
+    border-radius: 30px;
+    font-size: 18px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+.btn-submit:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(139, 21, 56, 0.4);
+}
+
+/* Gift Section */
+.gift-section {
+    background: linear-gradient(180deg, #FFF5F8 0%, var(--white) 100%);
+}
+
+.gift-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.gift-card {
+    background: var(--white);
+    padding: 40px 30px;
+    border-radius: 20px;
+    text-align: center;
+    border: 2px solid rgba(212, 175, 55, 0.3);
+    transition: all 0.3s ease;
+}
+
+.gift-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(139, 21, 56, 0.2);
+    border-color: var(--primary-color);
+}
+
+.gift-card i {
+    font-size: 50px;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+.gift-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+.gift-card p {
+    font-size: 16px;
+    color: #666;
+    margin: 8px 0;
+    line-height: 1.6;
+}
+
+/* Countdown Section */
+.countdown-section {
+    background: linear-gradient(135deg, var(--primary-color), #6B0F2A);
+    color: var(--white);
+}
+
+.countdown-section .section-heading {
+    color: var(--white);
+}
+
+.countdown-section .section-heading::after {
+    content: '⏰';
+}
+
+.countdown-timer {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.countdown-item {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    min-width: 120px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.countdown-number {
+    display: block;
+    font-size: 48px;
+    font-weight: bold;
+    color: var(--secondary-color);
+    font-family: 'Playfair Display', serif;
+}
+
+.countdown-label {
+    display: block;
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.8);
+    margin-top: 10px;
+}
+
+/* Footer Invitation */
+.invitation-footer {
+    background: #1a1a1a;
+    color: var(--white);
+    padding: 60px 20px 40px;
+    text-align: center;
+}
+
+.footer-decoration {
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+.thank-you {
+    font-size: 20px;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 20px;
+    font-style: italic;
+}
+
+.couple-signature {
+    font-family: 'Great Vibes', cursive;
+    font-size: 48px;
+    color: var(--secondary-color);
+    margin: 30px 0;
+}
+
+.created-by {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.5);
+    margin-bottom: 30px;
+}
+
+.share-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn-share {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-share:first-child {
+    background: #0068FF;
+    color: white;
+}
+
+.btn-share:nth-child(2) {
+    background: #1877F2;
+    color: white;
+}
+
+.btn-share:nth-child(3) {
+    background: var(--secondary-color);
+    color: var(--primary-color);
+}
+
+.btn-share:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .couple-names-preview {
+        font-size: 42px;
+    }
+    
+    .section {
+        padding: 50px 15px;
+    }
+    
+    .section-heading {
+        font-size: 28px;
+    }
+    
+    .couple-card {
+        gap: 20px;
+    }
+    
+    .heart-divider {
+        order: -1;
+        width: 100%;
+        text-align: center;
+    }
+    
+    .gallery-item.large {
+        grid-column: span 1;
+        grid-row: span 1;
+    }
+    
+    .countdown-timer {
+        gap: 15px;
+    }
+    
+    .countdown-item {
+        min-width: 80px;
+        padding: 20px 15px;
+    }
+    
+    .countdown-number {
+        font-size: 32px;
+    }
+    
+    .share-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .btn-share {
+        width: 100%;
+        max-width: 250px;
+        justify-content: center;
+    }
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Scroll Animation Classes */
+.fade-in-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.fade-in-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+}

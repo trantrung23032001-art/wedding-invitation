@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Quang Trung Wedding</title>
+    <link rel="stylesheet" href="../styles.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: #f5f5f5;
+            min-height: 100vh;
+            padding-top: 80px;
+        }
+
+        .dashboard-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        .dashboard-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .dashboard-header h1 {
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+
+        .dashboard-header p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+
+        .logout-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .feature-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .feature-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        .templates-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .templates-section h2 {
+            font-size: 22px;
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .templates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .template-item {
+            background: #f8f9fa;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .template-item:hover {
+            transform: scale(1.03);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        .template-item img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+
+        .template-info {
+            padding: 15px;
+        }
+
+        .template-info h4 {
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 5px;
+            text-transform: capitalize;
+        }
+
+        .template-info p {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .template-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .template-actions button {
+            flex: 1;
+            padding: 8px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-edit {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-edit:hover {
+            background: #5a67d8;
+        }
+
+        .btn-view {
+            background: #22c55e;
+            color: white;
+        }
+
+        .btn-view:hover {
+            background: #16a34a;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="dashboard-header">
+            <div>
+                <h1>🎛️ Admin Dashboard</h1>
+                <p>Quản lý Website Wedding Invitation</p>
+            </div>
+            <button class="logout-btn" onclick="Auth.logout()">🚪 Đăng xuất</button>
+        </div>
+
+        <!-- Features -->
+        <div class="features-grid">
+            <!-- Video Slideshow Feature -->
+            <div class="feature-card">
+                <div class="feature-icon">🎬</div>
+                <h3>Video Slideshow Pro</h3>
+                <p>Tạo video slideshow chuyên nghiệp từ ảnh cưới với hiệu ứng, nhạc nền và transitions</p>
+                <button class="feature-btn" onclick="window.location.href='slideshow.html'">
+                    ✨ Tạo Video Ngay
+                </button>
+            </div>
+
+            <!-- Template Editor Feature -->
+            <div class="feature-card" onclick="window.location.href='editor.html'" style="cursor: pointer;">
+                <div class="feature-icon">🎨</div>
+                <h3>Template Editor</h3>
+                <p>Chỉnh sửa template với JSON config + Preview realtime</p>
+                <button class="feature-btn" onclick="event.stopPropagation(); window.location.href='editor.html'">
+                    ✏️ Tạo Template
+                </button>
+            </div>
+
+            <!-- RSVP Manager Feature -->
+            <div class="feature-card">
+                <div class="feature-icon">📋</div>
+                <h3>RSVP Manager</h3>
+                <p>Quản lý danh sách khách mời và phản hồi RSVP</p>
+                <button class="feature-btn" onclick="alert('Coming soon!')">
+                    📊 Quản Lý (Soon)
+                </button>
+            </div>
+        </div>
+
+        <!-- Templates List -->
+        <div class="templates-section">
+            <h2>📦 Danh Sách Templates</h2>
+            <div class="templates-grid" id="templatesGrid">
+                <!-- Templates will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script>
+        // Load templates from JSON
+        async function loadTemplates() {
+            try {
+                const response = await fetch('../templates.json');
+                const templates = await response.json();
+                
+                const grid = document.getElementById('templatesGrid');
+                grid.innerHTML = templates.map((t, i) => `
+                    <div class="template-item">
+                        <img src="${t.image || '../Img/default.jpg'}" alt="${t.name}">
+                        <div class="template-info">
+                            <h4>${t.name}</h4>
+                            <p>${t.category || 'Uncategorized'}</p>
+                            <div class="template-actions">
+                                <button class="btn-edit" onclick="editTemplate(${i})">✏️ Sửa</button>
+                                <button class="btn-view" onclick="viewTemplate('${t.id || i}')">👁️ Xem</button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading templates:', error);
+                document.getElementById('templatesGrid').innerHTML = '<p>Không thể tải templates</p>';
+            }
+        }
+
+        function editTemplate(index) {
+            window.location.href = `editor.html?template=${index}`;
+        }
+
+        function viewTemplate(id) {
+            window.open(`../template.html?id=${id}`, '_blank');
+        }
+
+        // Initialize
+        loadTemplates();
+    </script>
+</body>
+</html>

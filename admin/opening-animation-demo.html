@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Invitation - Opening Animation Demo</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;700&family=Cinzel:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; overflow: hidden; background: #000; }
+        
+        /* =====================
+           SCENE 1: LOADING SCREEN
+           ===================== */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(135deg, #1a0a0a 0%, #2d1f1f 50%, #1a0a0a 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+        }
+        
+        .loading-heart {
+            font-size: 80px;
+            animation: heartbeat 1s infinite;
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            10% { transform: scale(1.2); }
+            20% { transform: scale(1); }
+            30% { transform: scale(1.15); }
+            40% { transform: scale(1); }
+        }
+        
+        .loading-text {
+            margin-top: 30px;
+            font-family: 'Great Vibes', cursive;
+            font-size: 32px;
+            color: #FFD700;
+            letter-spacing: 3px;
+            opacity: 0.7;
+            animation: loadingFade 2s infinite;
+        }
+        
+        @keyframes loadingFade {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 1; }
+        }
+        
+        .loading-progress {
+            margin-top: 50px;
+            width: 200px;
+            height: 3px;
+            background: rgba(255, 215, 0, 0.2);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        
+        .loading-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #FFD700, #FFA500, #FFD700);
+            width: 0%;
+            animation: progressAnimation 2s ease-in-out forwards;
+        }
+        
+        @keyframes progressAnimation {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+        
+        /* =====================
+           SCENE 2: INTRO TEXT
+           ===================== */
+        .intro-text-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            opacity: 0;
+            visibility: hidden;
+        }
+        
+        .intro-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            color: #fff;
+            text-align: center;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+        }
+        
+        .intro-text span {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        /* =====================
+           SCENE 3: ENVELOPE OPENING
+           ===================== */
+        .envelope-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(135deg, #2c1810 0%, #4a2c2a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9998;
+            opacity: 0;
+            visibility: hidden;
+        }
+        
+        .envelope-container {
+            position: relative;
+            width: 400px;
+            height: 300px;
+            perspective: 1000px;
+        }
+        
+        .envelope {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+        }
+        
+        .envelope-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #8B4513 0%, #A0522D 100%);
+            border-radius: 10px;
+        }
+        
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: linear-gradient(135deg, #A0522D 0%, #8B4513 100%);
+            clip-path: polygon(0 0, 50% 100%, 100% 0);
+            transform-origin: top;
+            border-radius: 10px 10px 0 0;
+        }
+        
+        .envelope-front {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 60%;
+            background: linear-gradient(135deg, #8B4513 0%, #A0522D 100%);
+            clip-path: polygon(0 0, 50% 100%, 100% 0);
+            border-radius: 0 0 10px 10px;
+        }
+        
+        .envelope-seal {
+            position: absolute;
+            top: 45%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 50px;
+            background: radial-gradient(circle, #FFD700 0%, #B8860B 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            z-index: 10;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        
+        .invitation-card {
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            width: calc(100% - 40px);
+            height: calc(100% - 60px);
+            background: linear-gradient(135deg, #FFF8F0 0%, #FFE4C4 100%);
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+        
+        .invitation-card h2 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 36px;
+            color: #8B4513;
+            margin-bottom: 10px;
+        }
+        
+        .invitation-card p {
+            font-family: 'Playfair Display', serif;
+            font-size: 14px;
+            color: #555;
+            text-align: center;
+        }
+        
+        /* =====================
+           SCENE 4: CURTAIN REVEAL
+           ===================== */
+        .curtain-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: #1a1a1a;
+            z-index: 9997;
+            overflow: hidden;
+        }
+        
+        .curtain-left, .curtain-right {
+            position: absolute;
+            top: 0;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(135deg, #8B0000 0%, #5c0000 100%);
+            overflow: hidden;
+        }
+        
+        .curtain-left {
+            left: 0;
+            background: repeating-linear-gradient(
+                90deg,
+                #8B0000,
+                #8B0000 20px,
+                #5c0000 20px,
+                #5c0000 40px
+            );
+        }
+        
+        .curtain-right {
+            right: 0;
+            background: repeating-linear-gradient(
+                90deg,
+                #5c0000,
+                #5c0000 20px,
+                #8B0000 20px,
+                #8B0000 40px
+            );
+        }
+        
+        .curtain-fringe {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 30px;
+            background: repeating-linear-gradient(
+                90deg,
+                #FFD700 0px,
+                #FFD700 10px,
+                transparent 10px,
+                transparent 20px
+            );
+        }
+        
+        /* =====================
+           SCENE 5: HEART EXPAND
+           ===================== */
+        .heart-expand-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(135deg, #FFB6C1 0%, #FF69B4 50%, #FF1493 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9996;
+            opacity: 0;
+            visibility: hidden;
+        }
+        
+        .heart-expand {
+            font-size: 100px;
+            transform: scale(0);
+        }
+        
+        /* =====================
+           MAIN CONTENT
+           ===================== */
+        .main-content {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(135deg, #fff 0%, #f5f5f5 50%, #e8e8e8 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 1;
+            opacity: 0;
+            visibility: hidden;
+        }
+        
+        .hero-initials {
+            font-family: 'Great Vibes', cursive;
+            font-size: 120px;
+            background: linear-gradient(135deg, #C0C0C0, #666, #C0C0C0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 20px;
+            opacity: 0;
+            transform: scale(0.5);
+        }
+        
+        .hero-title {
+            font-family: 'Cinzel', serif;
+            font-size: 20px;
+            letter-spacing: 10px;
+            text-transform: uppercase;
+            color: #888;
+            margin-top: 20px;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .hero-date {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 15px 40px;
+            border: 2px solid #C0C0C0;
+            font-family: 'Cinzel', serif;
+            font-size: 16px;
+            letter-spacing: 4px;
+            color: #666;
+            background: #fff;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        /* =====================
+           CLICK TO START BUTTON
+           ===================== */
+        .click-to-start {
+            position: fixed;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            border: none;
+            border-radius: 50px;
+            font-family: 'Cinzel', serif;
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            color: #1a0a0a;
+            cursor: pointer;
+            z-index: 10001;
+            opacity: 0;
+            visibility: hidden;
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.4);
+            transition: all 0.3s ease;
+        }
+        
+        .click-to-start:hover {
+            transform: translateX(-50%) translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 215, 0, 0.6);
+        }
+        
+        /* =====================
+           FALLING PETALS
+           ===================== */
+        .petals-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5000;
+        }
+        
+        .petal {
+            position: absolute;
+            font-size: 20px;
+            animation: petalFall linear forwards;
+        }
+        
+        @keyframes petalFall {
+            to {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- SCENE 1: Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-heart">💕</div>
+        <div class="loading-text">Our Love Story Begins...</div>
+        <div class="loading-progress">
+            <div class="loading-progress-bar"></div>
+        </div>
+    </div>
+    
+    <!-- SCENE 2: Intro Text -->
+    <div class="intro-text-screen" id="introTextScreen">
+        <div class="intro-text" id="introText"></div>
+    </div>
+    
+    <!-- SCENE 3: Envelope Opening -->
+    <div class="envelope-screen" id="envelopeScreen">
+        <div class="envelope-container">
+            <div class="envelope">
+                <div class="envelope-back"></div>
+                <div class="envelope-flap" id="envelopeFlap"></div>
+                <div class="invitation-card" id="invitationCard">
+                    <h2>You're Invited</h2>
+                    <p>To celebrate our wedding</p>
+                </div>
+                <div class="envelope-front"></div>
+                <div class="envelope-seal" id="envelopeSeal">💍</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- SCENE 4: Curtain Reveal -->
+    <div class="curtain-screen" id="curtainScreen">
+        <div class="curtain-left" id="curtainLeft">
+            <div class="curtain-fringe"></div>
+        </div>
+        <div class="curtain-right" id="curtainRight">
+            <div class="curtain-fringe"></div>
+        </div>
+    </div>
+    
+    <!-- SCENE 5: Heart Expand -->
+    <div class="heart-expand-screen" id="heartExpandScreen">
+        <div class="heart-expand" id="heartExpand">❤️</div>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="main-content" id="mainContent">
+        <h1 class="hero-initials" id="heroInitials">C & D</h1>
+        <p class="hero-title">Wedding Invitation</p>
+        <div class="hero-date" id="heroDate">February 20, 2026</div>
+    </div>
+    
+    <!-- Click to Start Button -->
+    <button class="click-to-start" id="clickToStart" onclick="startAnimation()">
+        ✨ Open Invitation ✨
+    </button>
+    
+    <!-- Falling Petals -->
+    <div class="petals-container" id="petalsContainer"></div>
+    
+    <script>
+        // =====================
+        // ANIMATION SEQUENCE
+        // =====================
+        let animationStarted = false;
+        
+        // Show click to start button after loading
+        setTimeout(() => {
+            document.getElementById('clickToStart').style.opacity = '1';
+            document.getElementById('clickToStart').style.visibility = 'visible';
+        }, 2500);
+        
+        function startAnimation() {
+            if (animationStarted) return;
+            animationStarted = true;
+            
+            // Hide click to start button
+            gsap.to('#clickToStart', {
+                opacity: 0,
+                visibility: 'hidden',
+                duration: 0.5
+            });
+            
+            // Run animation sequence
+            runAnimationSequence();
+        }
+        
+        function runAnimationSequence() {
+            const tl = gsap.timeline();
+            
+            // SCENE 1: Loading Screen (already visible, wait then fade out)
+            tl.to('#loadingScreen', {
+                opacity: 0,
+                visibility: 'hidden',
+                duration: 1,
+                delay: 0.5
+            })
+            
+            // SCENE 2: Intro Text
+            .to('#introTextScreen', {
+                opacity: 1,
+                visibility: 'visible',
+                duration: 0.5
+            }, '-=0.5')
+            .add(() => {
+                // Create typewriter effect for intro text
+                const introText = document.getElementById('introText');
+                const text = "We're Getting Married";
+                text.split('').forEach((char, i) => {
+                    const span = document.createElement('span');
+                    span.textContent = char === ' ' ? '\u00A0' : char;
+                    introText.appendChild(span);
+                    
+                    gsap.to(span, {
+                        opacity: 1,
+                        y: 0,
+                        duration: 0.05,
+                        delay: i * 0.08
+                    });
+                });
+            })
+            .to('#introTextScreen', {
+                opacity: 0,
+                visibility: 'hidden',
+                duration: 1,
+                delay: 1
+            })
+            
+            // SCENE 3: Envelope Opening
+            .to('#envelopeScreen', {
+                opacity: 1,
+                visibility: 'visible',
+                duration: 0.5
+            }, '-=0.5')
+            .to('#envelopeSeal', {
+                scale: 0,
+                duration: 0.3,
+                ease: 'back.in(1.7)'
+            }, '+=0.5')
+            .to('#envelopeFlap', {
+                rotationX: 180,
+                duration: 0.8,
+                transformOrigin: 'top'
+            }, '+=0.2')
+            .to('#invitationCard', {
+                y: -100,
+                duration: 1,
+                ease: 'power2.out'
+            }, '-=0.5')
+            .to('#envelopeScreen', {
+                opacity: 0,
+                visibility: 'hidden',
+                duration: 0.5
+            }, '+=0.5')
+            
+            // SCENE 4: Curtain Reveal
+            .to('#curtainScreen', {
+                opacity: 1,
+                visibility: 'visible',
+                duration: 0.3
+            }, '-=0.3')
+            .to('#curtainLeft', {
+                x: '-100%',
+                duration: 1.5,
+                ease: 'power2.inOut'
+            }, '+=0.2')
+            .to('#curtainRight', {
+                x: '100%',
+                duration: 1.5,
+                ease: 'power2.inOut'
+            }, '-=1.5')
+            .to('#curtainScreen', {
+                opacity: 0,
+                visibility: 'hidden',
+                duration: 0.5
+            }, '+=0.3')
+            
+            // SCENE 5: Heart Expand
+            .to('#heartExpandScreen', {
+                opacity: 1,
+                visibility: 'visible',
+                duration: 0.3
+            }, '-=0.3')
+            .to('#heartExpand', {
+                scale: 1,
+                duration: 0.8,
+                ease: 'back.out(1.7)'
+            }, '+=0.2')
+            .to('#heartExpand', {
+                scale: 3,
+                opacity: 0,
+                duration: 0.5,
+                ease: 'power2.in'
+            }, '+=0.5')
+            .to('#heartExpandScreen', {
+                opacity: 0,
+                visibility: 'hidden',
+                duration: 0.3
+            }, '-=0.3')
+            
+            // MAIN CONTENT: Hero Section
+            .to('#mainContent', {
+                opacity: 1,
+                visibility: 'visible',
+                duration: 0.5
+            }, '-=0.3')
+            .to('#heroInitials', {
+                opacity: 1,
+                scale: 1,
+                duration: 1.5,
+                ease: 'back.out(1.7)'
+            }, '-=0.3')
+            .to('.hero-title', {
+                opacity: 1,
+                y: 0,
+                duration: 0.8
+            }, '-=1')
+            .to('.hero-date', {
+                opacity: 1,
+                y: 0,
+                duration: 0.8
+            }, '-=0.6')
+            .add(() => {
+                // Start falling petals
+                startFallingPetals();
+            }, '-=0.5');
+        }
+        
+        function startFallingPetals() {
+            const container = document.getElementById('petalsContainer');
+            const petalEmojis = ['🌸', '🌺', '🌹', '💕', '✨', '🌷'];
+            
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const petal = document.createElement('div');
+                    petal.className = 'petal';
+                    petal.textContent = petalEmojis[Math.floor(Math.random() * petalEmojis.length)];
+                    petal.style.left = Math.random() * 100 + 'vw';
+                    petal.style.animationDuration = (5 + Math.random() * 5) + 's';
+                    petal.style.fontSize = (15 + Math.random() * 20) + 'px';
+                    petal.style.opacity = 0.5 + Math.random() * 0.5;
+                    container.appendChild(petal);
+                    
+                    // Remove petal after animation
+                    setTimeout(() => petal.remove(), 10000);
+                }, i * 300);
+            }
+            
+            // Continue creating petals
+            setInterval(() => {
+                const petal = document.createElement('div');
+                petal.className = 'petal';
+                petal.textContent = petalEmojis[Math.floor(Math.random() * petalEmojis.length)];
+                petal.style.left = Math.random() * 100 + 'vw';
+                petal.style.animationDuration = (5 + Math.random() * 5) + 's';
+                petal.style.fontSize = (15 + Math.random() * 20) + 'px';
+                petal.style.opacity = 0.5 + Math.random() * 0.5;
+                container.appendChild(petal);
+                setTimeout(() => petal.remove(), 10000);
+            }, 500);
+        }
+        
+        // Auto-start animation after 3 seconds (optional - for demo purposes)
+        // Uncomment the line below to auto-start
+        // setTimeout(startAnimation, 3000);
+    </script>
+</body>
+</html>
